@@ -1,3 +1,12 @@
+# v0.70 candidate — Hearths and Homecoming
+Four owner-supplied films replace Homes/Market/Growth cards and add earned homecoming parade. Three original recordings added at their actual durations; Menu films/music replay. Matching italic captions retained, cinematic queue/restore guards. No new generation/credits. Future larger buildings/zoom/gameplay direction recorded separately; narrator voiceovers pending. See docs/MILESTONE70.md.
+
+# v0.69 candidate — Settlement Cinema
+Uniform italic video subtitles without dark strips. Building-local road route preview and guarded confirmation, live workplace needs and Keep settlement goals. Optional homes/market/growth clip hooks retain cards until approved Leonardo footage arrives; new anthem also pending. No new media or credits spent. See docs/MILESTONE69.md. Owner/Claude retain merge/release decisions.
+
+# v0.68 candidate — First Winter
+Optional guided settlement charter at the Keep: live readiness, three single-use resource decisions and a recoverable assessment after about24 active minutes. Progress travels with native schema18 backups; older saves remain supported. Existing media reused, no Leonardo spending. Pending owner/Claude release approval; see docs/MILESTONE68.md.
+
 # v0.60.0 — A Slower Frontier (candidate)
 
 Resources, construction and recruitment now take three times longer. A warned local frontier brings real raids and Keep commands to defend home or attack the rival outpost. Direct ship orders, richer fishing grounds, first-contact trade agreements, a larger sea and winding river complete the preceding naval work. Includes current Advisor Tester instructions and an optional quick raid save. [Scope and limits](docs/MILESTONE60.md). Local checks are recorded separately from pending GitHub CI; no verified release claimed.

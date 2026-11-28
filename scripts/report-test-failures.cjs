@@ -1,0 +1,3 @@
+// Expose existing failed-test evidence as GitHub annotations; never changes the test step's result.
+const fs=require('node:fs');const escape=s=>String(s).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');
+try{const lines=fs.readFileSync(process.argv[2],'utf8').split('\n').filter(Boolean);let count=0;for(const line of lines){const e=JSON.parse(line);if(e.type!=='test:fail')continue;count++;console.log('::error title=Failed regression::'+escape(e.name+': '+(e.error||'See verification evidence.')));}console.log('Reported '+count+' failed tests from existing runner evidence.');}catch(e){console.log('::warning title=Test diagnostics unavailable::'+escape(e.message));}

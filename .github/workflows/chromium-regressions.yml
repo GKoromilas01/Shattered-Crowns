@@ -49,6 +49,9 @@ jobs:
       - run: npx playwright install-deps chromium
       - name: Full regression and pipeline suite
         run: npm test
+      - name: Report failing tests in GitHub annotations
+        if: failure()
+        run: node scripts/report-test-failures.cjs test-results/all/events.jsonl
       - name: Package exact verified source
         run: npm run build:site
       - name: Validate packaged artifact
