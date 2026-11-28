@@ -18,6 +18,8 @@ test('A real thirty-minute food shortage still produces a valid restorable check
 });
 test('Expanded workplace controls remain visually above the Pause card on phones',async t=>{
  const p=await game(t,'saffron-3');assert.equal(await p.evaluate(()=>scCityEconomy.inspect(scCityEconomy.snapshot().workforce.sites.find(s=>s.type==='farm').id)),true);const button=p.locator('#sc19Workplace');await button.waitFor({state:'visible'});await p.locator('#sc1311PauseOverlay').waitFor({state:'visible'});
+ // The Needs section can move the action below the Pause card. Scroll the real inspector to exercise actual overlapping layers.
+ await button.evaluate(e=>{const panel=e.closest('#scCityInspection'),card=document.querySelector('#sc1311PauseOverlay .sc1311PauseCard'),r=e.getBoundingClientRect(),c=card.getBoundingClientRect();panel.scrollTop+=(r.top+r.height/2)-(c.top+c.height/2);});
  const paint=await button.evaluate(e=>{const overlay=document.getElementById('sc1311PauseOverlay'),card=overlay.querySelector('.sc1311PauseCard'),r=e.getBoundingClientRect(),c=card.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;const old=overlay.style.pointerEvents;try{overlay.style.pointerEvents='auto';return {overlap:x>=c.left&&x<=c.right&&y>=c.top&&y<=c.bottom,above:e.contains(document.elementFromPoint(x,y))};}finally{overlay.style.pointerEvents=old;}});
  assert.equal(paint.overlap,true,'Fixture must exercise the area covered by the Pause card');assert.equal(paint.above,true,'Pause text must not obscure the expanded workplace action');assert.equal(await p.evaluate(()=>scCitySave.status().paused),true);
 });

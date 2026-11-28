@@ -1,5 +1,5 @@
 ## URGENT CREDIT-LIMIT HANDOFF
-Owner requested immediate ZIP/checkpoint. Read [START-HERE-CLAUDE.md](../START-HERE-CLAUDE.md) for complete status, media, remaining checks and continuation.0.70 is not yet on Sand Labs; no protected release.
+Owner requested immediate ZIP/checkpoint. Read [START-HERE-CLAUDE.md](../START-HERE-CLAUDE.md) for complete status, media, remaining checks and continuation.Sand Labs now hosts the 0.70 development checkpoint; protected release remains separate. See validation/v070-ci-repair.md for the CI fixture repair.
 
 ## v0.70 Hearths and Homecoming candidate —28 November2026
 Owner supplied four real films and three unique MP3s. Branch `feat/owner-cinematics` continues0.69; see [MILESTONE70.md](MILESTONE70.md), assets/v070/inventory.json and [future graphics/gameplay direction](FUTURE_VISUAL_GAMEPLAY_UPGRADES.md). First two tracks have owner-approved neutral titles Crown Anthem I/II; actual lengths120s/120s/170s. No new credits. Subtitle voiceovers still need narrator media; major renderer/gameplay upgrades are future work, not claimed complete. No selfmerge/protected game release.
