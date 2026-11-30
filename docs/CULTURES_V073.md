@@ -7,3 +7,6 @@ Interim (earlier today, superseded where it conflicts): Bell Shoal → Argos (Gr
 Art plan: the medieval timber-frame set built so far (house_a, house_b, keep, ...) fits the Celts/Gaul (medieval France). Roman, Greek, Ottoman, Viking, Arab and Chinese each need their own set (houses, keep/monument, flag + logo, soldier and worker dress, story, music). Ids stay unchanged for saves; renames land with the tests that mention old names (living-maps, origins, governors).
 
 Research each culture accurately (see FUTURE_WORLD_DIRECTION.md); no stereotypes. Egyptians and Incas are held for later.
+
+## Music mapping (owner, 30 Nov 2026 13:42)
+Seven styles, seven continents. Byzantine belongs to the **Greeks** (ancient Greece + Byzantium). **Ottomans** are their own culture on their own continent (not Byzantine). Oriental / Egyptian music is **shared by Arabs and Ottomans**. Celtic → Celts, Roman → Romans, Greek + Byzantine → Greeks, Silk Road (oriental) → Chinese. **Vikings still need a new original track.** At first every track plays in every culture; the split per continent comes after the continents exist (v0.74+). Existing tracks: assets/v048, v062 (byzantine, celtic, crown, greek, host, nile, silkroad), v070 (crown_anthem_i/ii, roman_rebuilding).
