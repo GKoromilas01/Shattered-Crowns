@@ -10,3 +10,5 @@ Research each culture accurately (see FUTURE_WORLD_DIRECTION.md); no stereotypes
 
 ## Music mapping (owner, 30 Nov 2026 13:42)
 Seven styles, seven continents. Byzantine belongs to the **Greeks** (ancient Greece + Byzantium). **Ottomans** are their own culture on their own continent (not Byzantine). Oriental / Egyptian music is **shared by Arabs and Ottomans**. Celtic → Celts, Roman → Romans, Greek + Byzantine → Greeks, Silk Road (oriental) → Chinese. **Vikings still need a new original track.** At first every track plays in every culture; the split per continent comes after the continents exist (v0.74+). Existing tracks: assets/v048, v062 (byzantine, celtic, crown, greek, host, nile, silkroad), v070 (crown_anthem_i/ii, roman_rebuilding).
+
+Owner reminder (13:44): each of the 7 cultures should have 3 songs (Romans included, only 1 exists). Remind the owner when planning v0.74/music.
