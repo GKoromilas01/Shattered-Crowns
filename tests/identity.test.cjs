@@ -21,7 +21,7 @@ for(const width of [390,1440])test('Kingdom dossiers expose all settlements with
 });
 test('Identity browsing keeps keyboard focus and resumes the existing running city',async t=>{
  const p=await game(t);await p.locator('#sc154Pause').click();await p.evaluate(()=>scKingdomUI.openWorld());const before=await p.evaluate(()=>scCitySave.capture());
- await p.locator('#scAtlasIdentity').focus();await p.keyboard.press('Enter');const b=p.locator('[data-world-place="brookstead"]');await b.focus();await p.keyboard.press('Space');assert.match(await p.locator('#scSettlementIdentity').innerText(),/Brookstead/);await p.waitForTimeout(1150);assert.equal(await b.evaluate(e=>e===document.activeElement),true);await p.keyboard.press('q');await p.keyboard.press('w');assert.deepEqual((await p.evaluate(()=>scCitySave.capture())).state,before.state);
+ await p.locator('#scAtlasIdentity').focus();await p.keyboard.press('Enter');const b=p.locator('[data-world-place="brookstead"]');await b.focus();await p.keyboard.press('Space');assert.match(await p.locator('#scSettlementIdentity').innerText(),/Lijiang/);await p.waitForTimeout(1150);assert.equal(await b.evaluate(e=>e===document.activeElement),true);await p.keyboard.press('q');await p.keyboard.press('w');assert.deepEqual((await p.evaluate(()=>scCitySave.capture())).state,before.state);
  await p.keyboard.press('Escape');assert.equal(await p.locator('#scKingdomPanel').isVisible(),false);assert.equal(await p.evaluate(()=>scCitySave.status().paused),false);await p.waitForTimeout(200);assert.ok((await p.evaluate(()=>scCitySave.capture())).state.clock.elapsed>before.state.clock.elapsed);
 });
 test('Title dossiers return only to existing choices and restore clears transient world selection',async t=>{

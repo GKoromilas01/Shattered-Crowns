@@ -371,7 +371,7 @@ const scCityOrigins=scFreezeOrigins([
   "settlementId": "home",
   "kingdomId": "marches",
   "biome": "meadow",
-  "name": "Marches home",
+  "name": "Mediolanum (Roman)",
   "description": "An open starting site with the original resources and six units. Build your first neighborhood.",
   "gold": 260,
   "wood": 240,
@@ -384,7 +384,7 @@ const scCityOrigins=scFreezeOrigins([
   "settlementId": "brookstead",
   "kingdomId": "marches",
   "biome": "meadow",
-  "name": "Brookstead village",
+  "name": "Lijiang (Chinese)",
   "description": "A farm, house, well and three road tiles beside your keep. Nearby deposits are arranged for the village; start with 200 gold, 90 wood, 30 stone and 110 food.",
   "gold": 240,
   "wood": 220,
@@ -397,7 +397,7 @@ const scCityOrigins=scFreezeOrigins([
   "settlementId": "briar-3",
   "kingdomId": "briar",
   "biome": "woodland",
-  "name": "Thornmere village",
+  "name": "Roskilde (Viking)",
   "description": "Briarwatch woodland village: 10 residents, a farm, house, well, lumberyard and connected road. Abundant nearby timber; expand food and housing carefully.",
   "gold": 220,
   "wood": 280,
@@ -529,7 +529,7 @@ const scCityOrigins=scFreezeOrigins([
   "settlementId": "saffron-3",
   "kingdomId": "saffron",
   "biome": "dryland",
-  "name": "Datehaven village",
+  "name": "Al-Qāhira (Arab)",
   "description": "Saffron Expanse dryland village: 8 residents, a farm, house, well and roads. Sparse date groves, plentiful stone and a limited timber reserve encourage careful construction.",
   "gold": 240,
   "wood": 210,
@@ -633,7 +633,7 @@ const scCityOrigins=scFreezeOrigins([
   "settlementId": "stormhaven-2",
   "kingdomId": "stormhaven",
   "biome": "coastal",
-  "name": "Bell Shoal village",
+  "name": "Mystras (Greek)",
   "description": "Stormhaven coastal village: 14 residents, two houses, a well, fishery, granary, market and roads. Feed a larger population with coastal fishing, then diversify production.",
   "gold": 230,
   "wood": 250,
@@ -926,7 +926,7 @@ if(scScenario==='city'&&scNewOriginIds.includes(scOriginId)){
  for(const item of [...buildings,...units]){item.x+=cx-620;item.y+=cy-310;}
  for(const [type,x,y] of p.buildings)addBuilding(0,type,x,y);
  nodes=p.deposits.map(([type,x,y,amount])=>({type,x,y,amount,radius:18,renew:0}));
- // v0.38: pull far deposits closer to the keep so every kingdom reaches stone and gold in a short walk (Brookstead-like opening).
+ // v0.38: pull far deposits closer to the keep so every kingdom reaches stone and gold in a short walk (Lijiang-like opening).
  for(const n of nodes){const dx=n.x-cx,dy=n.y-cy,d=Math.hypot(dx,dy);if(d>190){const k=(190+(d-190)*.4)/d;n.x=cx+dx*k;n.y=cy+dy*k;}}
  {const kept=[];for(const n of nodes)if(kept.every(o=>Math.hypot(n.x-o.x,n.y-o.y)>=n.radius+o.radius+2))kept.push(n);nodes=kept;}
  gold=p.gold;wood=p.wood;stone=p.stone;food=p.food;population=p.population;
@@ -4114,7 +4114,7 @@ function scRegionalMilestone(id){
 }
 function scRegionalEligibility(){
  const s=citySnapshot(),owned=cityOwned(),reasons=[];
- if(scScenario!=='city'||!['home','brookstead'].includes(scOriginId))reasons.push('This introductory route is available to Marches home and Brookstead cities.');
+ if(scScenario!=='city'||!['home','brookstead'].includes(scOriginId))reasons.push('This introductory route is available to Mediolanum and Lijiang cities.');
  if(!scTradePolicyReady())reasons.push('Return to an active city with a living Keep.');
  if(!s.housing.houses.some(h=>h.occupancy>0&&h.water&&h.access)||s.housing.displaced)reasons.push('Provide an occupied, watered, road-serviced home with nobody displaced.');
  if(!scChapterFood(s))reasons.push('Cover measured food demand without shortage and keep four current demand cycles in reserve.');
@@ -4345,7 +4345,7 @@ function scTownUpgrade(marketId){
 function scTownComplete(site){const q=scTownState;if(!q||site.type!=='loadingyard')return;const link=q.upgrades.find(x=>x.siteId===site.id);if(link){q.yards=q.yards.filter(x=>x.marketId!==link.marketId);q.yards.push({marketId:link.marketId,yardId:site.id});q.upgrades=q.upgrades.filter(x=>x!==link);scTownChanged();}}
 function scTownCancel(site,remainder){const q=scTownState;if(!q)return;const link=q.upgrades.find(x=>x.siteId===site.id);if(link){q.planks+=link.planks*remainder;q.upgrades=q.upgrades.filter(x=>x!==link);scTownChanged();}}
 function scTownUndo(ids){if(!scTownState)return;for(const link of scTownState.yards.filter(x=>ids.has(x.yardId))){scTownState.planks+=8;scTownState.yards=scTownState.yards.filter(x=>x!==link);}scTownChanged();}
-function scTownSnapshot(){const q=scTownState||scTownFresh(),reasons=[];if(!scTownSupported())reasons.push('Supplier agreements are available in Marches home and Brookstead.');else if(scRegional?.followup?.phase!=='complete')reasons.push('Finish Ironmere’s existing first shipment and follow-up first.');else reasons.push(...scRegionalEligibility().reasons);return {...scClone(q),supported:scTownSupported(),ready:reasons.length===0,reasons,hasYard:scTownHasYard(),legacySupported:['home','brookstead'].includes(scOriginId),charterReady:scTownCharterReady(),charterSigned:scEnvoyState?.phase==='signed',frontierActive:!!scFrontierState,townReady:scGrowthTradeReady(),townEarned:!!scGrowthState,yardUnlocked:!!scGrowthState||q.stage===3||scEnvoyState?.phase==='signed'||scFrontierHasIntro(),saleBaskets:tradeGoods,wood,gold,stone};}
+function scTownSnapshot(){const q=scTownState||scTownFresh(),reasons=[];if(!scTownSupported())reasons.push('Supplier agreements are available in Mediolanum and Lijiang.');else if(scRegional?.followup?.phase!=='complete')reasons.push('Finish Ironmere’s existing first shipment and follow-up first.');else reasons.push(...scRegionalEligibility().reasons);return {...scClone(q),supported:scTownSupported(),ready:reasons.length===0,reasons,hasYard:scTownHasYard(),legacySupported:['home','brookstead'].includes(scOriginId),charterReady:scTownCharterReady(),charterSigned:scEnvoyState?.phase==='signed',frontierActive:!!scFrontierState,townReady:scGrowthTradeReady(),townEarned:!!scGrowthState,yardUnlocked:!!scGrowthState||q.stage===3||scEnvoyState?.phase==='signed'||scFrontierHasIntro(),saleBaskets:tradeGoods,wood,gold,stone};}
 function scTownPrepare(q,data){
  const fail=()=>{throw Error('Invalid workshop, reservation or supplier checkpoint. Your city has not changed.');};
  const exact=(o,fields)=>{if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==fields.length||Object.keys(o).some(k=>!fields.includes(k)))fail();};
@@ -6204,7 +6204,7 @@ document.addEventListener('keydown',e=>{if(e.key==='F4'&&!e.ctrlKey&&!e.altKey){
  if(!canvas||!vp)return;
  // Set initial camera to the friendly Royal Keep; do not run a continuous camera correction.
  function home(){
-   // Brookstead's engine initializer already positions its own village view.
+   // Lijiang's engine initializer already positions its own village view.
    if(window.scCampaign?.status().originId!=='home')return true;
    const keep=(window.scHoverBuildings||[]).find(b=>b&&b.team===0&&b.type==='keep'&&b.hp>0);
    if(!keep)return false;
@@ -9024,7 +9024,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  {id:'ironmere',name:'Ironmere',x:80,y:23,icon:'🏰',ruler:'Lady Elowen',relations:'Unmet neighboring lord',strength:'Fortified mountain seat',trade:'Stone and metalworking are potential future trade interests.',description:'A distant castle guarding the eastern mountain road. Its forces are not simulated inside your city.'},
  {id:'ashford',name:'Ashford',x:80,y:76,icon:'🏰',ruler:'Lord Caelan',relations:'Unmet neighboring lord',strength:'River-border garrison',trade:'River grain and timber are potential future trade interests.',description:'A riverside lordship beyond the southern crossing. No treaty, trade contract or war is active.'},
  {id:'valewatch',name:'Valewatch',x:45,y:18,icon:'🏰',ruler:'Warden Mira',relations:'Unmet neighboring lord',strength:'Woodland watch',trade:'Forest products are potential future trade interests.',description:'A watchful stronghold overlooking the northern woodland. Its place on this overview is informational.'},
- {id:'brookstead',name:'Brookstead',x:48,y:68,icon:'🏘',ruler:'Village council',relations:'Independent village',strength:'Small rural settlement',trade:'Food and craft exchange are possible future connections.',description:'A farming village on the road between your city and the river. Detailed village simulation comes later.'}
+ {id:'brookstead',name:'Lijiang',x:48,y:68,icon:'🏘',ruler:'Village council',relations:'Independent village',strength:'Small rural settlement',trade:'Food and craft exchange are possible future connections.',description:'A farming village on the road between your city and the river. Detailed village simulation comes later.'}
  ];
  const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
  const continents=[{id:'aurelia',name:'Aurelia',x:22.7,y:32.9,description:'Temperate forests, river valleys and mountain passes. The Marches is your current playable kingdom.'},{id:'emberreach',name:'Emberreach',x:75.3,y:61.2,description:'A dry southern continent of long coasts and upland basins. Its kingdoms are future regions.'},{id:'frostward',name:'Frostward',x:48.4,y:14.1,description:'Northern islands beneath the ice, with sheltered fjords and high ridges. Its kingdoms are future regions.'}];
@@ -9061,7 +9061,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "Ironmere",
    "Ashford",
    "Valewatch",
-   "Brookstead",
+   "Lijiang",
    "Willowcross",
    "Dawnquay",
    "Ashgrove"
@@ -9281,7 +9281,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   "placeNames": [
    "Briar Hall",
    "Honeycross",
-   "Thornmere",
+   "Roskilde",
    "Oak Lantern",
    "Fernwell",
    "Beechford",
@@ -9429,7 +9429,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   "placeNames": [
    "Saffron Wells",
    "Copper Oasis",
-   "Datehaven",
+   "Al-Qāhira",
    "Windstone",
    "Amber Dune",
    "Sen Crossing",
@@ -9539,7 +9539,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   ],
   "placeNames": [
    "Stormhaven",
-   "Bell Shoal",
+   "Mystras",
    "Anchor Key",
    "Mastwatch",
    "Tern Harbor",
@@ -9711,7 +9711,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  window.scWorldAtlas=freeze({version:2,continents,kingdoms,settlements:allSettlements,landmarks,geography});
  let scope='region',continentId='aurelia',landmarkId=null,detailKey='',worldKey='';
- function displayPlace(place){const homeId=engine.governor().settlementId;if(place.id===homeId)return {...place,kind:engine.governor().tier,ruler:'You',relations:'Your home settlement',description:homeId==='brookstead'?'Your playable Brookstead village. Return to city to manage its real farm, homes, services and roads.':place.description};if(place.id==='home')return {...place,name:'Marches Landing',ruler:'Local stewards',relations:'Neighboring settlement',strength:'An informational neighboring settlement',trade:'Potential future exchange; no active contract.',description:'The original landing in the Marches. Your active home is elsewhere; this location is informational.'};return place;}
+ function displayPlace(place){const homeId=engine.governor().settlementId;if(place.id===homeId)return {...place,kind:engine.governor().tier,ruler:'You',relations:'Your home settlement',description:homeId==='brookstead'?'Your playable Lijiang (Chinese). Return to city to manage its real farm, homes, services and roads.':place.description};if(place.id==='home')return {...place,name:'Marches Landing',ruler:'Local stewards',relations:'Neighboring settlement',strength:'An informational neighboring settlement',trade:'Potential future exchange; no active contract.',description:'The original landing in the Marches. Your active home is elsewhere; this location is informational.'};return place;}
  const regionArt=`<svg class="scAtlasArt" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="scLand" x2=".3" y2="1"><stop stop-color="#849566"/><stop offset="1" stop-color="#536f50"/></linearGradient><linearGradient id="scSea" x2=".8" y2="1"><stop stop-color="#244e5b"/><stop offset="1" stop-color="#163541"/></linearGradient><g id="scPine"><path d="M0 5L-9 23H-5L-12 33H12L5 23H9Z" fill="#294e40" stroke="#73906a" stroke-width="1"/><path d="M0 32V38" stroke="#53523b" stroke-width="3"/></g><g id="scPeak"><path d="M-34 30L0-29 39 30Z" fill="#526760" stroke="#aab397" stroke-width="1.4"/><path d="M0-29L2 30H39Z" fill="#344d49"/><path d="M-12-8L0-29 15-7 4-12-2-5-7-11Z" fill="#d5d4b9"/></g></defs>
  <rect width="700" height="460" fill="url(#scSea)"/><g fill="none" stroke="#82a9a1" opacity=".23"><path d="M15 422Q150 390 290 430T680 405M0 438Q160 405 300 446T700 426M530 380Q600 350 700 370"/></g>
@@ -10046,7 +10046,7 @@ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>mo
  const start=document.getElementById('sc1310Welcome'),status=document.getElementById('scStartReady');
  if(!window.scCityEconomy||!window.sc140UI||!window.scAudio){status.textContent='Your city could not finish loading. Please reload the page.';return;}
  start.dataset.ready='true';const settlement=document.getElementById('scStartSettlement'),description=document.createElement('p');description.id='scStartOriginDescription';description.setAttribute('aria-live','polite');settlement.after(description);
- const profiles=window.scCampaign.origins(),explain=()=>{const p=profiles.find(p=>p.id===settlement.querySelector('input:checked')?.value)||profiles[0],k=window.scWorldAtlas.kingdoms.find(k=>k.id===p.kingdomId),c=window.scWorldAtlas.continents.find(c=>c.id===k.continentId);description.textContent=p.description;document.getElementById('scStartKingdom').textContent=k.name;document.getElementById('scStartContinent').textContent=c.name;let flag=document.getElementById('scStartBanner');if(!flag){flag=document.createElement('div');flag.id='scStartBanner';document.querySelector('.scStartRegion').before(flag);}flag.innerHTML=window.scKingdomUI.bannerFor(k.id);document.getElementById('scStartAvailability').textContent='Five playable homes. Marches home and Brookstead retain their existing starts; three additional governors are available. Other locations are inspection only, not playable yet.';};
+ const profiles=window.scCampaign.origins(),explain=()=>{const p=profiles.find(p=>p.id===settlement.querySelector('input:checked')?.value)||profiles[0],k=window.scWorldAtlas.kingdoms.find(k=>k.id===p.kingdomId),c=window.scWorldAtlas.continents.find(c=>c.id===k.continentId);description.textContent=p.description;document.getElementById('scStartKingdom').textContent=k.name;document.getElementById('scStartContinent').textContent=c.name;let flag=document.getElementById('scStartBanner');if(!flag){flag=document.createElement('div');flag.id='scStartBanner';document.querySelector('.scStartRegion').before(flag);}flag.innerHTML=window.scKingdomUI.bannerFor(k.id);document.getElementById('scStartAvailability').textContent='Five playable homes. Mediolanum and Lijiang retain their existing starts; three additional governors are available. Other locations are inspection only, not playable yet.';};
  for(const profile of profiles){const label=document.createElement('label');label.className='scHomeCard';const input=document.createElement('input');input.type='radio';input.name='scStartOrigin';input.id='scStartOrigin-'+profile.id;input.value=profile.id;input.checked=profile.id==='home';const caption=document.createElement('span'),name=document.createElement('strong'),stock=document.createElement('small');name.textContent=profile.name;stock.textContent=profile.gold+' gold · '+profile.wood+' wood · '+profile.stone+' stone · '+profile.food+' food';caption.append(name,stock);label.append(input,caption);settlement.append(label);}
  settlement.addEventListener('change',explain);explain();
  for(const id of ['scStartChoose','sc1310Skip','sc1310Try'])document.getElementById(id).disabled=false;
@@ -10333,14 +10333,14 @@ body.sc22Interlude :is(#sc1311PauseOverlay,#scResponsiveHud,#scHudNotices,#sc140
 <script id="sc23ChapterPresentation">
 (()=>{'use strict';
  const label=document.createElement('label');label.id='sc23OptLabel';
- const opt=document.createElement('input');opt.type='checkbox';opt.id='sc23OptIn';label.append(opt,document.createTextNode('Play First Charter — optional new Brookstead chapter; objectives in Advisor'));
+ const opt=document.createElement('input');opt.type='checkbox';opt.id='sc23OptIn';label.append(opt,document.createTextNode('Play First Charter — optional new Lijiang chapter; objectives in Advisor'));
  document.getElementById('scStartGovern').before(label);
  function entry(){const enabled=document.querySelector('input[name="scStartOrigin"]:checked')?.value==='brookstead';opt.disabled=!enabled;if(!enabled)opt.checked=false;}
  document.getElementById('scStartSettlement').addEventListener('change',entry);entry();
  window.scFirstCharterUI={wantsNewChapter:()=>!opt.disabled&&opt.checked};
  const root=document.createElement('section');root.id='sc23Chapter';root.hidden=true;root.setAttribute('aria-label','First Charter objectives');
- const title=document.createElement('h3');title.textContent="Brookstead's First Charter";
- const brief=document.createElement('p');brief.textContent='A new governor has arrived in Brookstead. The village has a farm, a well, and a few roofs, but no agreed plan for what comes next. Before its first charter is written, the households ask you to welcome newcomers—and decide what they will build together.';
+ const title=document.createElement('h3');title.textContent="Lijiang's First Charter";
+ const brief=document.createElement('p');brief.textContent='A new governor has arrived in Lijiang. The village has a farm, a well, and a few roofs, but no agreed plan for what comes next. Before its first charter is written, the households ask you to welcome newcomers—and decide what they will build together.';
  const goal=document.createElement('p'),progress=document.createElement('progress'),detail=document.createElement('p'),choices=document.createElement('div'),status=document.createElement('p');
  goal.id='sc23Goal';progress.max=6;progress.setAttribute('aria-label','Consecutive supplied food cycles');detail.id='sc23Detail';choices.id='sc23Choices';status.id='sc23Status';status.setAttribute('role','status');
  function choice(id,text,value){const b=document.createElement('button');b.type='button';b.id=id;b.textContent=text;b.dataset.choice=value;choices.append(b);return b;}
@@ -10369,7 +10369,7 @@ body.sc22Interlude :is(#sc1311PauseOverlay,#scResponsiveHud,#scHudNotices,#sc140
   if(q.stage==='project')text=(q.choice==='granary'?'Build a new Granary to add physical storage. Existing logistics rules still apply.':'Build a new Garden within 175 map units of an occupied home so it contributes beauty.')+' Use the ordinary Construction controls. Earlier projects do not count. Keep your new home serviced and food sustainable; cancellation uses normal refunds.';
   if(q.stage==='complete')text='Read the permanent outcome in Chronicle → History. Continue growing freely. The record describes this completed chapter, not a promise that later food or services remain healthy.';
   put(detail,text);
-  if(q.outcome){const o=q.outcome;put(account,(o.choice==='granary'?'Brookstead’s first charter reserved space for grain. The shared granary was completed.':'Brookstead’s first charter made room for common ground. A common garden now served a settled neighbourhood.')+' Recorded at '+Math.floor(o.completedAt)+' game seconds: '+o.population+' residents and '+Math.floor(o.food)+' food. This history is saved with the city.');}
+  if(q.outcome){const o=q.outcome;put(account,(o.choice==='granary'?'Lijiang’s first charter reserved space for grain. The shared granary was completed.':'Lijiang’s first charter made room for common ground. A common garden now served a settled neighbourhood.')+' Recorded at '+Math.floor(o.completedAt)+' game seconds: '+o.population+' residents and '+Math.floor(o.food)+' food. This history is saved with the city.');}
  }
  for(const e of ['sc-city-started','sc-city-restored'])window.addEventListener(e,()=>{epoch++;status.textContent='';refresh();});
  for(const e of ['sc-charter-changed','sc-charter-completed'])window.addEventListener(e,refresh);
