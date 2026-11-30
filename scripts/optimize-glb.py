@@ -19,9 +19,10 @@ bc=pbr['baseColorTexture']['index'];im=img(tex[bc]['source']);im.thumbnail((base
 if 'normalTexture' in mat:
     im=img(tex[mat['normalTexture']['index']]['source']);im.thumbnail((norm_px,norm_px),Image.LANCZOS);newimgs.append(('image/jpeg',enc(im,'JPEG',88),'n'))
 # rebuild buffer: geometry bufferViews (those with target) kept, then new images
-geo=[v for v in bv if 'target' in v];out=bytearray();nbv=[];remap={}
+imgviews={im['bufferView'] for im in j.get('images',[])}
+geo=[v for k,v in enumerate(bv) if k not in imgviews];out=bytearray();nbv=[];remap={}
 for k,v in enumerate(bv):
-    if 'target' in v:
+    if k not in imgviews:
         s=binb[v['byteOffset']:v['byteOffset']+v['byteLength']];off=len(out);out+=s
         while len(out)%4:out+=b'\0'
         nv=dict(v);nv['byteOffset']=off;remap[k]=len(nbv);nbv.append(nv)
@@ -33,7 +34,7 @@ for mime,data,tag in newimgs:
 for a in j['accessors']:a['bufferView']=remap[a['bufferView']]
 nm={'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'metallicFactor':0.0,'roughnessFactor':0.85,'baseColorTexture':{'index':tid['bc'],'texCoord':0}},'alphaMode':'OPAQUE','doubleSided':True}
 if 'n' in tid:nm['normalTexture']={'index':tid['n'],'texCoord':0}
-j['materials']=[nm];j['images']=imgs;j['textures']=texs;j['samplers']=[j['samplers'][0]];j['bufferViews']=nbv;j['buffers']=[{'byteLength':len(out)}]
+j['materials']=[nm];j['images']=imgs;j['textures']=texs;j['samplers']=[(j.get('samplers') or [{}])[0]];j['bufferViews']=nbv;j['buffers']=[{'byteLength':len(out)}]
 js=json.dumps(j,separators=(',',':')).encode()
 while len(js)%4:js+=b' '
 g=struct.pack('<4sII','glTF'.encode(),2,12+8+len(js)+8+len(out))+struct.pack('<II',len(js),0x4E4F534A)+js+struct.pack('<II',len(out),0x004E4942)+bytes(out)

@@ -6,6 +6,7 @@ export function startGame3D(THREE, o) {
   const { viewport, field, W, H } = o;
   const kit = makeKit(THREE, { glb: o.glb });
   const { MAT, Parts, BUILD, GLB, treeGeo, cyl, boxG } = kit;
+  for (const k of Object.keys(GLB)) if (!/^house_/.test(k)) BUILD[k] = () => ({ name: k, r: GLB[k].userData.r, glb: k }); // a Meshy model named after a kit type replaces it
   const { WebGLRenderer, Scene, OrthographicCamera, Vector3, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, ShadowMaterial, PlaneGeometry, CanvasTexture,
     SRGBColorSpace, DirectionalLight, HemisphereLight, PCFSoftShadowMap, ACESFilmicToneMapping, IcosahedronGeometry, SphereGeometry, ConeGeometry, Box3, DoubleSide } = THREE;
   const PHI = 52 * Math.PI / 180, SIN = Math.sin(PHI), COS = Math.cos(PHI);
