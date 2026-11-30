@@ -30,7 +30,7 @@ input[type=range]{width:100%}
 <div id="load"><img src="${logo}" alt="Shattered Crowns"><div class="bar"><i></i></div><p id="lt">Loading the 3D world…</p></div>
 <div id="hud"><div class="card"><h1>Shattered Crowns — 3D (first preview)</h1><small>Left-drag: move the map · Right-drag or Shift+drag: rotate and tilt · Wheel: zoom · WASD/arrows move · Q/E rotate · R/F tilt · Click a building to select it.</small>
 <div class="row"><button id="bDay">Time of day</button></div><input id="tod" type="range" min="0" max="1" step="0.01" value="0.30" aria-label="Time of day">
-<small style="margin-top:8px">Build (click the ground to place):</small><div class="row" id="bl"></div></div></div>
+<small style="margin-top:8px">Build: pick a building, then click the ground to place it.</small><div class="row" id="bl"></div><div class="row"><button id="bStop" style="display:none;background:#8a3a2f">✕ Stop building (or press Esc)</button></div></div></div>
 <div id="info" class="card"><h1 id="in">–</h1><small id="id"></small></div><div id="toast"></div><div id="fps"></div>
 <script>
 const CORE=${JSON.stringify(core)},MOD=${JSON.stringify(mod)};
@@ -53,10 +53,10 @@ const b64buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
   onSelect(d){const i=document.getElementById('info');if(!d){i.style.display='none';return}i.style.display='block';document.getElementById('in').textContent=d.name;document.getElementById('id').textContent='Footprint radius '+d.r.toFixed(1)+' m'}});
  const tod=document.getElementById('tod');tod.oninput=()=>api.setTime(+tod.value);
  let dir=1;document.getElementById('bDay').onclick=()=>{const t=+tod.value;tod.value=t<.5?.95:.3;api.setTime(+tod.value)};
- const bl=document.getElementById('bl');let cur=null;
+ const bl=document.getElementById('bl'),bStop=document.getElementById('bStop');let cur=null;const stop=()=>{cur=null;api.setMode(null);bStop.style.display='none';bl.querySelectorAll('button').forEach(x=>x.classList.remove('on'))};bStop.onclick=stop;
  const names={house_a:'House (Meshy 3D)',house:'House',cottage:'Cottage',longhouse:'Longhouse',bakery:'Bakery',granary:'Granary',workshop:'Workshop',lumberyard:'Lumber yard',well:'Well',market:'Market',farm:'Farm',windmill:'Windmill',tower:'Tower',chapel:'Chapel',garden:'Garden'};
- for(const t of api.types){const b=document.createElement('button');b.textContent=names[t]||t;b.onclick=()=>{if(cur===t){cur=null;api.setMode(null);b.classList.remove('on');return}cur=t;api.setMode(t);bl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bl.appendChild(b)}
- addEventListener('keydown',e=>{if(e.key==='Escape'){cur=null;api.setMode(null);bl.querySelectorAll('button').forEach(x=>x.classList.remove('on'))}});
+ for(const t of api.types){const b=document.createElement('button');b.textContent=names[t]||t;b.onclick=()=>{if(cur===t){stop();return}cur=t;api.setMode(t);bStop.style.display='block';bl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bl.appendChild(b)}
+ addEventListener('keydown',e=>{if(e.key==='Escape')stop()});document.getElementById('view').addEventListener('dblclick',()=>{if(cur)stop()});
  const L=document.getElementById('load');L.style.opacity=0;setTimeout(()=>L.remove(),650);
 })().catch(e=>{document.getElementById('lt').textContent='Error: '+e.message;console.error(e)});
 </script></body></html>`;
