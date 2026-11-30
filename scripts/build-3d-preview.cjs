@@ -4,6 +4,7 @@ const dir=process.argv[2]||'/tmp/three/build',out=process.argv[3]||'dist/city3d-
 const b64=f=>fs.readFileSync(f).toString('base64');
 const core=fs.readFileSync(path.join(dir,'three.core.js'),'utf8'),mod=fs.readFileSync(path.join(dir,'three.module.js'),'utf8');
 const app=fs.readFileSync('src/v073/city3d.js','utf8');
+const glbDir='assets/v073/glb';const GLBS={};if(fs.existsSync(glbDir))for(const f of fs.readdirSync(glbDir))if(f.endsWith('.glb'))GLBS[f.slice(0,-4)]=b64(path.join(glbDir,f));
 const logo='data:image/png;base64,'+b64('docs/visual-concepts/shattered-crowns-logo.png');
 const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shattered Crowns — 3D city (v0.73 first preview)</title>
 <style>
@@ -34,6 +35,8 @@ input[type=range]{width:100%}
 <script>
 const CORE=${JSON.stringify(core)},MOD=${JSON.stringify(mod)};
 const APP=${JSON.stringify(app)};
+const GLBS=${JSON.stringify(GLBS)};const GLBW={house_a:5.6};
+const b64buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 (async()=>{
  const lt=document.getElementById('lt');
  const coreUrl=URL.createObjectURL(new Blob([CORE],{type:'text/javascript'}));
@@ -43,14 +46,15 @@ const APP=${JSON.stringify(app)};
  lt.textContent='Building the town…';await new Promise(r=>setTimeout(r,30));
  const {startCity3D}=await import(appUrl);
  const toast=document.getElementById('toast');let tt;
- const api=startCity3D(THREE,document.getElementById('view'),{
+ const glb={};for(const k in GLBS)glb[k]={buf:b64buf(GLBS[k]),width:GLBW[k]||5};
+ const api=startCity3D(THREE,document.getElementById('view'),{glb,
   onToast(s){toast.textContent=s;toast.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>toast.style.opacity=0,1800)},
   onFps(f){document.getElementById('fps').textContent=f+' fps'},
   onSelect(d){const i=document.getElementById('info');if(!d){i.style.display='none';return}i.style.display='block';document.getElementById('in').textContent=d.name;document.getElementById('id').textContent='Footprint radius '+d.r.toFixed(1)+' m'}});
  const tod=document.getElementById('tod');tod.oninput=()=>api.setTime(+tod.value);
  let dir=1;document.getElementById('bDay').onclick=()=>{const t=+tod.value;tod.value=t<.5?.95:.3;api.setTime(+tod.value)};
  const bl=document.getElementById('bl');let cur=null;
- const names={house:'House',cottage:'Cottage',longhouse:'Longhouse',bakery:'Bakery',granary:'Granary',workshop:'Workshop',lumberyard:'Lumber yard',well:'Well',market:'Market',farm:'Farm',windmill:'Windmill',tower:'Tower',chapel:'Chapel',garden:'Garden'};
+ const names={house_a:'House (Meshy 3D)',house:'House',cottage:'Cottage',longhouse:'Longhouse',bakery:'Bakery',granary:'Granary',workshop:'Workshop',lumberyard:'Lumber yard',well:'Well',market:'Market',farm:'Farm',windmill:'Windmill',tower:'Tower',chapel:'Chapel',garden:'Garden'};
  for(const t of api.types){const b=document.createElement('button');b.textContent=names[t]||t;b.onclick=()=>{if(cur===t){cur=null;api.setMode(null);b.classList.remove('on');return}cur=t;api.setMode(t);bl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bl.appendChild(b)}
  addEventListener('keydown',e=>{if(e.key==='Escape'){cur=null;api.setMode(null);bl.querySelectorAll('button').forEach(x=>x.classList.remove('on'))}});
  const L=document.getElementById('load');L.style.opacity=0;setTimeout(()=>L.remove(),650);
