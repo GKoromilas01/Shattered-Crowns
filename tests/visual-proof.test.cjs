@@ -31,7 +31,7 @@ for(const width of [390,1440])test('Visual proof preserves old city state during
 for(const action of ['new village','restored save'])test('Delayed startup camera cannot replace '+action+' view',async t=>{
  const {page:p}=await browserPage(t,browser,{viewport:{width:1440,height:900}});await p.goto(url);await p.waitForFunction(()=>window.__visualProofInitialCamera);
  if(action==='new village')await p.evaluate(()=>scCampaign.start('city','brookstead'));
- // A home-origin fixture exercises the identity guard; Brookstead also has a separate home() skip.
+ // A home-origin fixture exercises the identity guard; Lijiang also has a separate home() skip.
  else {const save=JSON.parse(fs.readFileSync('tests/fixtures/city-v070.json'));assert.equal((await p.evaluate(s=>scCitySave.restore(s),save)).ok,true);assert.equal(await p.evaluate(()=>scCampaign.status().originId),'home');}
  // Settle restore-driven layout before taking the camera baseline. The startup
  // callback is intercepted by this fixture, so it cannot run during these frames.
