@@ -115,6 +115,7 @@ function houseParts(P, w, d, hgt, opt = {}) {
   return { chimney: chimney ? new Vector3(w * .28, bh + hgt + r + .9, -d * .2) : null, top: bh + hgt + r };
 }
 BUILD.house = P => { const w = 3.4 + rnd() * 1.4, d = 3.2 + rnd() * .8; const roofs = [MAT.tile, MAT.tile, MAT.thatch, MAT.slate]; const o = houseParts(P, w, d, 2.1 + rnd() * .5, { roof: roofs[(rnd() * 4) | 0], floors: rnd() > .5 ? 2 : 1 }); return { smoke: o.chimney, name: 'House', r: 3.4 }; };
+BUILD.house_b = P => { if (!GLB.house_b) return BUILD.house(P); return { name: 'Stone cottage (Meshy 3D)', r: GLB.house_b.userData.r, glb: 'house_b' }; };
 BUILD.house_a = P => { if (!GLB.house_a) return BUILD.house(P); return { name: 'House (Meshy 3D)', r: GLB.house_a.userData.r, glb: 'house_a' }; };
 BUILD.cottage = P => { const o = houseParts(P, 3, 2.8, 1.8, { roof: MAT.thatch, beams: false, wall: MAT.stone, base: MAT.stone }); return { smoke: o.chimney, name: 'Cottage', r: 3 }; };
 BUILD.longhouse = P => { const o = houseParts(P, 7.4, 3.6, 2.4, { roof: MAT.tile, floors: 2 }); return { smoke: o.chimney, name: 'Longhouse', r: 5 }; };
@@ -261,7 +262,7 @@ const ring = new Mesh(new THREE.RingGeometry(1, 1.12, 40).rotateX(-Math.PI / 2),
 function ndc(e) { const r = dom.getBoundingClientRect(); return new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); }
 function groundPoint(e) { ray.setFromCamera(ndc(e), camera); const o = ray.ray.origin, d = ray.ray.direction; let t = 0; for (let i = 0; i < 400; i++) { const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t; if (y <= H(x, z)) return new Vector3(x, H(x, z), z); t += Math.max(.6, (y - H(x, z)) * .5); if (t > 1200) break; } return null; }
 function hoverPick(e) { if (mode) { const p = groundPoint(e); if (p) { ring.visible = true; ring.position.set(p.x, p.y + .2, p.z); const r = BUILD_R[mode] || 3; ring.scale.set(r, 1, r); ring.material.color.set(free(p.x, p.z, r) ? 0x9cff8a : 0xff6a5a); } } }
-const BUILD_R = { house_a: 3.4, house: 3.6, cottage: 3, longhouse: 5, bakery: 4, granary: 5, workshop: 5, lumberyard: 5.5, well: 1.6, market: 6.5, farm: 7, windmill: 3.4, tower: 3, chapel: 6, garden: 3 };
+const BUILD_R = { house_b: 3.4, house_a: 3.4, house: 3.6, cottage: 3, longhouse: 5, bakery: 4, granary: 5, workshop: 5, lumberyard: 5.5, well: 1.6, market: 6.5, farm: 7, windmill: 3.4, tower: 3, chapel: 6, garden: 3 };
 function pickClick(e) { if (mode) { const p = groundPoint(e); if (!p) return; const r = BUILD_R[mode] || 3; if (!free(p.x, p.z, r)) { toast('Not enough space here'); return; } const b = place(mode, p.x, p.z, rnd() * Math.PI * 2); b.scale.setScalar(.01); b.userData.pop = 0; toast('Built: ' + b.userData.name); return; }
   ray.setFromCamera(ndc(e), camera); const hits = ray.intersectObjects(buildingsGroup.children, true); if (hits.length) { let o = hits[0].object; while (o && !o.userData.name) o = o.parent; select(o); } else select(null); }
 function select(o) { selected = o; if (!o) { ring.visible = false; opts.onSelect?.(null); return; } ring.visible = true; ring.position.set(o.position.x, o.position.y + .25, o.position.z); ring.scale.set(o.userData.r * 1.05, 1, o.userData.r * 1.05); opts.onSelect?.(o.userData); }

@@ -35,7 +35,7 @@ input[type=range]{width:100%}
 <script>
 const CORE=${JSON.stringify(core)},MOD=${JSON.stringify(mod)};
 const APP=${JSON.stringify(app)};
-const GLBS=${JSON.stringify(GLBS)};const GLBW={house_a:5.6};
+const GLBS=${JSON.stringify(GLBS)};const GLBW={house_a:5.6,house_b:5.2};
 const b64buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 (async()=>{
  const lt=document.getElementById('lt');
@@ -54,7 +54,7 @@ const b64buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
  const tod=document.getElementById('tod');tod.oninput=()=>api.setTime(+tod.value);
  let dir=1;document.getElementById('bDay').onclick=()=>{const t=+tod.value;tod.value=t<.5?.95:.3;api.setTime(+tod.value)};
  const bl=document.getElementById('bl'),bStop=document.getElementById('bStop');let cur=null;const stop=()=>{cur=null;api.setMode(null);bStop.style.display='none';bl.querySelectorAll('button').forEach(x=>x.classList.remove('on'))};bStop.onclick=stop;
- const names={house_a:'House (Meshy 3D)',house:'House',cottage:'Cottage',longhouse:'Longhouse',bakery:'Bakery',granary:'Granary',workshop:'Workshop',lumberyard:'Lumber yard',well:'Well',market:'Market',farm:'Farm',windmill:'Windmill',tower:'Tower',chapel:'Chapel',garden:'Garden'};
+ const names={house_a:'House A (Meshy)',house_b:'House B (Meshy)',house:'House',cottage:'Cottage',longhouse:'Longhouse',bakery:'Bakery',granary:'Granary',workshop:'Workshop',lumberyard:'Lumber yard',well:'Well',market:'Market',farm:'Farm',windmill:'Windmill',tower:'Tower',chapel:'Chapel',garden:'Garden'};
  for(const t of api.types){const b=document.createElement('button');b.textContent=names[t]||t;b.onclick=()=>{if(cur===t){stop();return}cur=t;api.setMode(t);bStop.style.display='block';bl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bl.appendChild(b)}
  addEventListener('keydown',e=>{if(e.key==='Escape')stop()});document.getElementById('view').addEventListener('dblclick',()=>{if(cur)stop()});
  const L=document.getElementById('load');L.style.opacity=0;setTimeout(()=>L.remove(),650);
