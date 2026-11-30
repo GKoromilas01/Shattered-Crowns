@@ -1,16 +1,9 @@
-# Cultures per village (owner decisions, 30 Nov 2026, final 12:23)
+# Cultures and continents (owner decisions, 30 Nov 2026, latest 12:50)
 
-Long-term: each continent has its own civilisations (architecture, flags, monuments, stories, soldier dress, music). For testing now, the five existing villages on Aurelia each get one culture, shown in brackets after the name. When the map is expanded the same art moves to continents.
+**Seven styles, each tied to a continent:** Roman, Greek, Celts, Ottoman, Vikings, Arabs, Chinese. The world map should have 6 continents; if one is missing it is built on the map in a later version (owner). From now on the game **starts with 7 cities**, one per style, and we play from the cities for now. The owner will supply the 7 city names (not chosen yet; do not invent final names).
 
-| Village (current id) | Biome | Culture | New display name |
-|---|---|---|---|
-| Marches home (`home`) | meadow | Romans | keep "Marches home" (Roman style) |
-| Thornmere (`briar-3`) | woodland | Vikings | keep "Thornmere" (owner wrote Thornmill; confirm) |
-| Bell Shoal (`stormhaven-2`) | coastal | Greeks | **Argos** |
-| Datehaven (`saffron-3`) | dryland | Arabs | **Wadi al-Sheikh** (proposal) |
-| Brookstead (`brookstead`) | meadow | Chinese | **Longquan** (proposal, "Dragon Spring") |
-| future sixth village | - | Celts (Gaul/France) | to be named |
+Interim (earlier today, superseded where it conflicts): Bell Shoal → Argos (Greek); Datehaven → Arab; Brookstead → Chinese; Thornmere → Vikings; Marches home → Roman; Celts village Alesia (proposal). The game currently has only 5 villages, so 2 new ones are needed (Ottoman and one of the others).
 
-Aztecs dropped, Egyptians/Incas held for later continents. Ids stay unchanged for save compatibility; only display names change. Renames land in the v0.73 build together with the tests that mention the old names (living-maps, origins, governors).
+Art plan: the medieval timber-frame set built so far (house_a, house_b, keep, ...) fits the Celts/Gaul (medieval France). Roman, Greek, Ottoman, Viking, Arab and Chinese each need their own set (houses, keep/monument, flag + logo, soldier and worker dress, story, music). Ids stay unchanged for saves; renames land with the tests that mention old names (living-maps, origins, governors).
 
-Each culture needs: house variants, keep/monument, flag + logo, soldier and worker dress, short story, music. Meshy prompts per culture follow after the 3D base is approved. Research cultures accurately (see FUTURE_WORLD_DIRECTION.md).
+Research each culture accurately (see FUTURE_WORLD_DIRECTION.md); no stereotypes. Egyptians and Incas are held for later.
