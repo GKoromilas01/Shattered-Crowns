@@ -1,3 +1,4 @@
+require('./ensure-index.cjs')();
 const fs=require('node:fs');const path=require('node:path');const {spawnSync,spawn}=require('node:child_process');const {chromium}=require('playwright');const {prunePassedTraces,writeJUnit}=require('./artifacts.cjs');
 (async()=>{
  const mode=process.argv[2]||'all';const root=path.resolve(__dirname,'..');process.chdir(root);
