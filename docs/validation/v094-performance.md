@@ -21,3 +21,6 @@ One PR97 CI observation: head c42c860, quick CANCELLED, verify IN_PROGRESS, live
 - Offline recovery from committed web: `python scripts/join-web.py web index.html` or `node scripts/ensure-index.cjs` when root index is absent.
 
 See v094-performance.json for hashes and structured evidence. The generated root index.html is ignored and must never be pushed.
+
+## Delivery fallback
+Owner screenshots show the100MB ZIP artifact download itself failing; the earlier Save as menu guidance was incorrect for this client. No configured HTTP/SSH portal exists. A149KB standalone updater at `/workspace/deliverables/update-shattered-crowns-0.94.html` reads the owner's local0.93 index.html and downloads a new0.94 HTML without uploading or modifying the original. Playwright verified that its downloaded148,558,978-byte output exactly matches the tested0.94 standalone SHA-256. Client delivery of the smaller helper still needs owner confirmation.

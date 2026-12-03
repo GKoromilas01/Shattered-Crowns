@@ -42,5 +42,11 @@
     "GitHub push while CI runs",
     "merge",
     "Sand Labs publication"
-  ]
+  ],
+  "delivery_update": {
+    "large_zip_download": "Owner screenshot: Could not download artifact; cause not verified",
+    "offline_updater": "/workspace/deliverables/update-shattered-crowns-0.94.html",
+    "updater_bytes": 149649,
+    "verification": "Playwright selected original owner0.93 HTML, updater downloaded new0.94 HTML; SHA256 exactly equal to tested candidate standalone148558978 bytes. No network/GitHub publication or original-file mutation."
+  }
 }
