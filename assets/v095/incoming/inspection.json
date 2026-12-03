@@ -1,0 +1,12 @@
+{
+  "source": "Meshy_AI_The_Woodland_Sentinel_20261203_generate_low_poly.glb",
+  "sha256": "4e349aae6cb9d1dfa97e073b4350bdb370c890b52b7784eafab22dfb84b050ca",
+  "bytes": 4267068,
+  "triangles": 4480,
+  "base_color_texture": false,
+  "vertex_colors": false,
+  "normal_texture": true,
+  "skins": 0,
+  "animations": 0,
+  "status": "incoming only; not integrated; obtain existing colored variant before creating more assets"
+}

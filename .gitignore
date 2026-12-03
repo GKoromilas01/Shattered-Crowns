@@ -8,3 +8,4 @@ release-approval.json
 /index.html
 /node_modules
 __pycache__/
+/assets/v095/worker-pilot/*.blend*

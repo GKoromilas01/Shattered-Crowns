@@ -29,3 +29,10 @@ v047: dawn, hearth, march, road. v062: byzantine, celtic, crown, greek, host, ni
 ## 6. VIDEOS — `assets/v047/video` (9: attack, calm, dawn, hill, house, march, market, raiders, village), `assets/v062/video` (4: chapel, school, shipyard, theater), `assets/v070/video` (4 owner films: Homes/Market/Growth/Parade), intro films in `assets/v026`..`v028`.
 
 ## 7. Six peoples decision (1 Dec 2026) — see docs/CULTURES_V073.md: Romans, Greeks, Celts, Vikings, Arabs, Chinese; Ottomans removed.
+
+## Owner upload — Woodland Sentinel low-poly (4 December 2026)
+`assets/v095/incoming/woodland_sentinel_low_poly.glb`: owner-generated Meshy7.5 asset,4,480 triangles,4,267,068 bytes. Inspected GLB material graph: only a normal texture; white baseColorFactor, no baseColorTexture or vertex colors. No skeleton/animations yet. NOT integrated. Need inspect the existing colored sibling from the same Meshy generation; do not generate a duplicate character. SHA256/inspection in incoming/inspection.json. Owner-approved direction: one worker keeps his appearance and changes tools/animations by job, including hunting.
+
+Colored sibling received: `assets/v095/incoming/woodland_sentinel_textured.glb`; 865204 triangles, 32660656 bytes, 0 skins, 0 animations. Material graph and hash: incoming/textured-inspection.json. Incoming only, not integrated.
+
+Texture transfer completed locally: `assets/v095/worker-pilot/woodland-worker-colored.glb` has the existing4,480-triangle low mesh with transferred original color,1024 normal/color textures,1,713,324 bytes. Source/read-only originals preserved. Static pilot only: rig/animations still pending, not in the game. Existing inventory includes reusable Walking/Running/chop/mine/carry/hammer clips and archer shoot_bow, to inspect/reuse after skeleton setup instead of generating duplicates.

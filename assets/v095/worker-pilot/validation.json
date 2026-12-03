@@ -1,0 +1,12 @@
+{
+  "bytes": 1713324,
+  "sha256": "3800be300b27704da7d0a8de92d172ee0735a6accb1d09dd8d6aff0a17bd9989",
+  "triangles": 4480,
+  "color_texture": true,
+  "normal_texture": true,
+  "texture_sizes": [
+    1024,
+    1024
+  ],
+  "status": "colored static pilot only; rig and animations pending; no game code change; no new paid AI generation"
+}
