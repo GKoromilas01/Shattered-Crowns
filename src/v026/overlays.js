@@ -159,8 +159,14 @@ const sc1328PreviewSize=(type)=>{
  if(type==='road')return dims;
  const typeScale=type==='house'?.58:['garden','plaza','clinic'].includes(type)?.48:.78;
  const scale=factor*typeScale;
- return [Math.max(16,Math.round(dims[0]*scale)),Math.max(15,Math.round(dims[1]*scale))];
+ const out=[Math.max(16,Math.round(dims[0]*scale)),Math.max(15,Math.round(dims[1]*scale))];
+ return type==='wall'&&window.scWallRot?[out[1],out[0]]:out;
 };
+if(mode==='wall'&&drag&&Math.hypot(drag.x-drag.xx,drag.y-drag.yy)>=80&&window.scWallBoxPoints){
+ ctx.save();const pts=scWallBoxPoints({x:drag.x,y:drag.y},{x:drag.xx,y:drag.yy});
+ pts.forEach((q,i)=>{const ok=canPlace('wall',q,{x:q.x,y:q.y});const vw=q.rot?29:54,vh=q.rot?54:29;ctx.globalAlpha=.75;ctx.fillStyle=ok?'#b7c8b5':'#da6b64';ctx.fillRect(q.x-vw/2,q.y-vh/2,vw,vh)});
+ ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(pts.length+' pieces · '+(pts.length*30)+' wood, '+(pts.length*60)+' stone',drag.xx+12,drag.yy-12);ctx.restore();
+}
 if(mode==='road'&&drag){
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  const pts=roadPlan({x:drag.x,y:drag.y},{x:drag.xx,y:drag.yy},true);
@@ -243,7 +249,7 @@ if(mode!=='road'&&Object.hasOwn(scConstructionRadii,mode)){
  ctx.setLineDash([]);ctx.strokeStyle=valid?'rgba(213,249,183,.8)':'rgba(255,179,168,.8)';
  ctx.beginPath();ctx.ellipse(preview.x,preview.y+6,scConstructionRadii[mode],scConstructionRadii[mode]*.55,0,0,Math.PI*2);ctx.stroke();ctx.restore();
 }
-if(!(mode==='road'&&drag)){ctx.save();ctx.globalAlpha=.7;const [previewW,previewH]=sc1328PreviewSize(mode);ctx.fillStyle=valid?'#b7c8b5':'#da6b64';ctx.fillRect(preview.x-previewW/2,preview.y-previewH/2,previewW,previewH);ctx.strokeStyle=valid?'#d5f9b7':'#ffb3a8';ctx.lineWidth=3;ctx.strokeRect(preview.x-previewW/2,preview.y-previewH/2,previewW,previewH);ctx.globalAlpha=1;ctx.font='bold 13px system-ui';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(valid?(mode==='fishery'?'✓ FISHERY — CLICK TO BUILD':mode==='road'?'DRAG TO DRAW ROAD':'CLICK TO BUILD'):(mode==='fishery'?'NO FREE COASTAL SPACE':'✕ BLOCKED'),preview.x,preview.y-36);
+if(!(mode==='road'&&drag)&&!(mode==='wall'&&drag&&Math.hypot(drag.x-drag.xx,drag.y-drag.yy)>=80)){ctx.save();ctx.globalAlpha=.7;const [previewW,previewH]=sc1328PreviewSize(mode);ctx.fillStyle=valid?'#b7c8b5':'#da6b64';ctx.fillRect(preview.x-previewW/2,preview.y-previewH/2,previewW,previewH);ctx.strokeStyle=valid?'#d5f9b7':'#ffb3a8';ctx.lineWidth=3;ctx.strokeRect(preview.x-previewW/2,preview.y-previewH/2,previewW,previewH);ctx.globalAlpha=1;ctx.font='bold 13px system-ui';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(valid?(mode==='fishery'?'✓ FISHERY — CLICK TO BUILD':mode==='road'?'DRAG TO DRAW ROAD':'CLICK TO BUILD'):(mode==='fishery'?'NO FREE COASTAL SPACE':'✕ BLOCKED'),preview.x,preview.y-36);
 if(mode==='fishery'){ctx.strokeStyle=valid?'#b5f9a7':'#ffb3a8';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(wallPointer.x,wallPointer.y);ctx.lineTo(preview.x,preview.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#e5fff0';ctx.font='bold 13px system-ui';ctx.fillText('FISHING DOCK',preview.x,preview.y+30)}ctx.restore()}}
 if(false && showMinimap){
  const mx=W-220,my=12,mw=205,mh=127,sx=mw/W,sy=mh/H;

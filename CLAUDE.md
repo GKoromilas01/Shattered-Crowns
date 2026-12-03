@@ -1,3 +1,8 @@
+> **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
+
+# Current candidate: v0.74 real 3D world
+Read docs/V074_HANDOFF.md first (branch work/v073-3d). Gameplay untouched, only graphics replaced; ZIP builds only for owner review, no Sand Labs publication of the game yet.
+
 # Current candidate: First Winter0.68
 Read docs/MILESTONE68.md and docs/validation/v068-first-winter.md. Continue feat/first-winter; owner/Claude owns merge and release. Prior checkpoints below are historical.
 

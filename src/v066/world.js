@@ -37,7 +37,7 @@ function level(b){const v=levels()[b.id];return v===2||v===3?v:1}
 function setLevel(b,v){const all=loadAll(),id=String(W.cityId()||'');all[id]=Object.assign({},all[id],{[b.id]:v});try{localStorage.setItem(KEY,JSON.stringify(all))}catch(_){}curCity=null;levels()}
 function costText(c){return Object.entries(c).map(([k,v])=>v+' '+k).join(', ')}
 function can(c){const r=W.res();return Object.entries(c).every(([k,v])=>(r[k]||0)>=v)}
-function eligible(b){return !!TIERS[b.type]&&b.team===0&&b.hp>0&&W.scenario()==='city'&&!(b.type==='keep'&&b.max<1500)}
+function eligible(b){return b.type!=='house'&&!!TIERS[b.type]&&b.team===0&&b.hp>0&&W.scenario()==='city'&&!(b.type==='keep'&&b.max<1500)}
 function upgrade(b){
  const t=TIERS[b.type];if(!t||!eligible(b))return {ok:false,reason:'not here'};
  const lv=level(b);if(lv>=3)return {ok:false,reason:'already at the highest look'};

@@ -1,3 +1,5 @@
+> **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
+
 # START HERE — Shattered Crowns0.70 handoff
 
 **Owner requested immediate ZIP/checkpoint before chat credits expire (28 November2026). This is a playable development checkpoint, NOT a fully verified production release.** Read AGENTS.md and this file before acting. User authorizes integration of these supplied files; do not ask again whether to add them. No protected game merge/deployment approved.

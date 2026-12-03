@@ -1,3 +1,5 @@
+> **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
+
 # Working agreement for AI agents (Codex, ChatGPT, Claude)
 
 Project: Shattered Crowns, a browser RTS and city builder by Sand Labs (owner: Giannis). It is sold commercially, so everything must be original and legally usable. Read `docs/HANDOFF.md`, `docs/ROADMAP_IDEAS.md`, `docs/ART_DIRECTION.md`, `docs/ASSET_LOG.md` and `RELEASE_NOTES.md` first.
