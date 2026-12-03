@@ -40,7 +40,7 @@ Live base: https://gkoromilas01.github.io/Sand-Labs-Public/ . App pages: `apps/<
 | Shattered Crowns (`shattered-crowns`) | live 0.83.18; newest 0.92.0 | 0.83.18 published; 0.84.0-0.92.0 implemented but NOT published to the hub | 4.44 first real-3D version (0.73), 4.45 0.73.1, 4.46 0.83.17 web build, 4.47 0.83.18 (animal legs, smoother deer). Then (this Claude session) 0.84 to 0.92: bridge/hunting fixes, farm types and pop-up, left-drag pans map + Shift-drag box select, Full screen button, autosave fix, sounds -15%, proverbs every 6 min, farm fences and seasons (0.91), smaller fields/pens, no-build zones, crop choice before building, smaller houses, event card fixes (0.92). Exact detail per version: `docs/V074_HANDOFF.md` and `docs/CODEX_HANDOFF.md` on branch `release/v0.83.17-web`. | ZIPs of every version were delivered to the owner only. Publishing 0.92.0 needs the owner's go-ahead (he previously said everything built for Sand Labs apps should also be published there). |
 | Zoetica (`zoetica`) | 0.9 | Published | Adaptation paths (4.15). | Do not change the 0.30 evolution pace or generate media without direction. |
 
-**Flag, Pitch Lab schedule:** older private notes say "no scheduled refresh / workflow_dispatch only". The CURRENT public workflow `.github/workflows/pitchlab-provider.yml` has cron triggers (`17 * * * *`, `47 * * * *`, `5 5-10 * * *`) and has been running (runs on 2026-12-03 at about 16:45, 17:32, 18:09 UTC, all successful). Ask the owner which is intended before changing it either way. No AI calls, no real bets.
+**(Resolved, see the late-evening update) Flag, Pitch Lab schedule:** older private notes say "no scheduled refresh / workflow_dispatch only". The CURRENT public workflow `.github/workflows/pitchlab-provider.yml` has cron triggers (`17 * * * *`, `47 * * * *`, `5 5-10 * * *`) and has been running (runs on 2026-12-03 at about 16:45, 17:32, 18:09 UTC, all successful). Ask the owner which is intended before changing it either way. No AI calls, no real bets.
 
 ### Hub releases (public repo, non-bot, newest first; hub version in the subject)
 | Commit | Date | Subject |
@@ -113,6 +113,25 @@ Live base: https://gkoromilas01.github.io/Sand-Labs-Public/ . App pages: `apps/<
 
 (Live Pages deploys for 38c9540 and earlier were `success` on 2026-12-03. A bot commits "Pitch Lab daily run" data files; ignore them when reading history.)
 
+## UPDATE 2026-12-03 late evening — owner decisions and what was done (supersedes earlier lines in this file)
+- **Shattered Crowns 0.92.0 is now PUBLISHED**: Sand-Labs-Public PR #91 squash-merged as bd78abf ("Sand Labs 4.49"); Pages deploy for bd78abf finished `success`. Hub pageVersion 4.49; `previews/shattered-crowns-0.83/` (folder name kept on purpose) is a straight copy of the game repo web build, branch `release/v0.83.17-web` commit 82a4640; iframe `apps/shattered-crowns/index.html?...?v=0.92.0`. Live bytes were NOT fetched from this workspace (the sandbox cannot reach the live site); confirm in a browser.
+- **Pitch Lab schedule decided by the owner: ONE run per day at 03:00 Greek time.** Workflow `.github/workflows/pitchlab-provider.yml` now has only `cron: '0 1 * * *'` (01:00 UTC = 03:00 GMT+2 in winter; GitHub cron is UTC-only so it runs at 04:00 local in Greek summer time) plus manual dispatch. `scripts/pitchlab-daily.cjs` selects the day's matches at the first run after 03:00 Athens time (was 07:00); hub/app texts say 03:00 GMT+2. Risk to tell the owner: GitHub sometimes skips scheduled runs, and a dated entry can only be created before kickoff, so a skipped run can lose that day; start the workflow manually (Actions tab, Run workflow) if needed. This replaces the hourly schedule flagged above.
+- **Account-saves SQL migration:** the owner says he ran everything Claude asked. NOT verifiable from this workspace (Supabase is unreachable here). Verification query for the owner (Supabase SQL editor, read-only): `select to_regclass('public.sand_app_saves') as table_ok, (select count(*) from pg_proc where proname='sand_app_save') as rpc_count, (select count(*) from storage.buckets where id='sand-account-files') as bucket_count;` Expected: `sand_app_saves`, 1, 1. Then sign in on two devices and check a Bios draft appears on both.
+- **Chess/Go two-real-accounts online test: postponed** by the owner (do it later). **Pig GLB (Meshy): postponed** (owner has not tested it; look at it with Codex/Atlas or later with Claude).
+- **Sound effects source:** https://opengameart.org/content/100-cc0-metal-and-wood-sfx — title "100 CC0 metal and wood SFX", author rubberduck, license CC0 (public domain), verified on the page 2026-12-03. Keep this attribution note in the asset inventory even though CC0 does not require it.
+- **Google login and Supabase redirect URLs:** still need the owner's steps in `docs/google-signin-setup.md`; a plain-language Greek walkthrough was given in chat (see below). Not verified as done.
+- **Owner idea (not built):** several different rock and gold-ore models (size/texture/structure, like the different trees) plus a mining animation/effects when a worker digs.
+- Owner works with Claude and Atlas in parallel and does not know when Claude's credits end: if Claude stops mid-task, Atlas must read the newest commits/branches (`release/v0.83.17-web` in the game repo, Sand-Labs-Public `main`) and the files above, not the chat.
+
+### How Atlas synchronises the private records (do this first, about 30 minutes, no new features)
+1. Clone `GKoromilas01/Sand-Labs-Public` main and `GKoromilas01/sand-labs-applications` main. Public is the truth for what is live; private is the source/handoff archive that fell behind (private says hub 4.39, public says 4.49 now).
+2. Compare `projects.json` of both. Copy versions and `pageVersion` from public into private `projects.json` and the embedded `<script id="project-data">` in private `index.html`, then run `python3 scripts/sync-projects.py` and `python3 scripts/make-handoff-index.py`.
+3. Compare the app folders `apps/<slug>/` between the repos (public contains only the allowlisted client files; private contains sources and tests). For each app whose public files are newer (Bios 0.7 first screen and account buttons, Pitch Lab 0.14.3 and `scripts/pitchlab-*.cjs`, `apps/shared/*`, `apps/shattered-crowns/`), port the newer public files into the private repo in one reviewed PR; do not delete private-only files (`private-assets/`, `docs/private/`, tests).
+4. Add one block to private `CHANGELOG.md`, `HANDOFF.md` and `docs/CONTINUE-HERE.md` listing hub 4.40 to 4.49 from the table in section 2 (commit subjects are the evidence) and Shattered Crowns 0.84 to 0.92.
+5. Check private open PRs #94, #86, #70 and public #67: close or merge only with the owner's decision.
+6. Verify, do not assume: open the live hub, check each of the 12 cards launches and the Pitch Lab workflow ran at about 01:00 UTC.
+7. Write one new top-of-file entry in this file saying the sync is done, with the commit hashes.
+
 ## 3. Live links (verify with a browser before claiming)
 - Hub: https://gkoromilas01.github.io/Sand-Labs-Public/?v=4.48
 - Apps: `.../apps/<slug>/index.html?v=<version>` (slugs in section 2).
@@ -150,7 +169,7 @@ Sand Labs: keep the simple 12-card gallery; protect old saves/keys (for example 
 - Unrelated local dirty Pavlos/Zoetica files mentioned in older notes were not touched.
 
 ## Needs the owner
-1. Decide whether to publish Shattered Crowns 0.92.0 to the hub (then bump hub, `projects.json`, public AI continuation).
+1. (Done) Publish Shattered Crowns 0.92.0: published as hub 4.49.
 2. Confirm whether the account-saves SQL migration was run; run it if not (`account-setup.html`), then test two real accounts and a second device.
 3. Google login setup (optional) and Supabase redirect URLs.
 4. Test real two-player Chess/Go online.
