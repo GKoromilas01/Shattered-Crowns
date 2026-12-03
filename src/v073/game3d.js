@@ -236,7 +236,7 @@ diffuseColor.rgb=base;
     const o2 = u.order, tt = o2 && o2.target && o2.target.type;
     if (u.hp <= 0) return has(r, /dead|fall/i);
     if (u._hit && performance.now() - u._hit < 650) return has(r, /chop|hammer|shoot|attack|slash|combo|hook/i) || has(r, /^idle/i);
-    if (moving) return (u.carry > 0 && has(r, /carry/i)) || has(r, /^Walking$/);
+    if (moving) return ((u.carry > 0 || u._meat) && has(r, /carry/i)) || has(r, /^Walking$/);
     if (o2 && o2.type === 'attack' && (u.cool > 0 || u.target)) return has(r, /shoot|attack|slash|combo|punch|hook/i);
     if (o2 && o2.type === 'build') return has(r, /hammer/i) || has(r, /^idle/i);
     if (o2 && o2.type === 'gather') return (tt === 'tree' ? has(r, /chop/i) : has(r, /mine/i)) || has(r, /hammer/i) || has(r, /^idle/i);
@@ -368,7 +368,7 @@ diffuseColor.rgb=base;
     });
     if (waterMat.map) waterMat.map.offset.set((time * .004) % 1, (time * .002) % 1);
     if (mixers.size) { const dtm = Math.min(.1, Math.max(.001, (performance.now() - (lastMix || performance.now())) / 1000)); lastMix = performance.now(); for (const mx of mixers) mx.update(dtm); if (nframe % 90 === 0) for (const mx of [...mixers]) { let n = mx.getRoot(); while (n && n !== scene) n = n.parent; if (!n) mixers.delete(mx); } }
-    decorTick(); faunaTick(); shakeTick(s); huntTick(); puffTick(); renderer.render(scene, cam); drawHud(s, v, Math.min(window.devicePixelRatio || 1, 2)); nframe++;
+    decorTick(); faunaTick(); shakeTick(s); huntTick(); carryTick(); puffTick(); renderer.render(scene, cam); drawHud(s, v, Math.min(window.devicePixelRatio || 1, 2)); nframe++;
     if (!pending) { pending = true; queueMicrotask(grabOverlay); } // the game paints its own overlays after this call returns: copy them for the next frame
     return true;
   }
@@ -393,10 +393,10 @@ diffuseColor.rgb=base;
       else if (t === 'pointerup') pan = null;
       return;
     }
-    if (t === 'pointerdown' && e.button === 2 && fauna) { try { const sel = (window.scRTSSelected || []).filter(u => u.team === 0 && u.type === 'worker' && u.hp > 0); if (sel.length) { let best = null, bd = 46; for (const a of fauna.list) { if (a.k !== 'deer' || a.dead) continue; const sp = window.sc73Screen(a.x, a.z); if (!sp) continue; const dd = Math.hypot(sp.x - e.clientX, sp.y - 10 - e.clientY); if (dd < bd) { bd = dd; best = a; } } if (best) { e.stopImmediatePropagation(); e.preventDefault(); huntStart(best, sel); return; } } } catch (_) { } }
+    if (t === 'pointerdown' && e.button === 2 && fauna) { try { const sel = (window.scRTSSelected || []).filter(u => u.team === 0 && u.type === 'worker' && u.hp > 0); if (sel.length) { let best = null, bd = 46; for (const a of fauna.list) { if (a.k !== 'deer' || (a.dead && !(a.meat > 0))) continue; const sp = window.sc73Screen(a.x, a.z); if (!sp) continue; const dd = Math.hypot(sp.x - e.clientX, sp.y - 10 - e.clientY); if (dd < bd) { bd = dd; best = a; } } if (best) { e.stopImmediatePropagation(); e.preventDefault(); if (best.dead) { const sh = Math.max(1, Math.round(best.meat / Math.min(3, sel.length))); let k = 0; for (const w of sel.slice(0, 3)) { if (w._meat) continue; if (carryStart(w, best, sh)) k++; } try { window.scHuntMsg && window.scHuntMsg(k ? k + ' worker(s) are carrying the meat to storage.' : 'No Keep or Granary to deliver the meat to.'); } catch (_) { } } else huntStart(best, sel); return; } } } catch (_) { } }
     if (t === 'pointerdown' && decor && window.scSpawnNode) { try { const g0 = groundAt(e.clientX, e.clientY, v); if (g0) { let best = null, bd = 22; for (const m of decor.meshes) { const n = Math.min(m.im.count, m.list.length); for (let i = 0; i < n; i++) { const it = m.list[i]; if (it.hid) continue; const d = Math.hypot(it.x - g0.x, it.z - g0.y); if (d < bd) { bd = d; best = it; } } } /* v0.83.7: any forest tree you click becomes a real, choppable tree (smaller yield than the starting trees) */ if (best && window.scSpawnNode(best.x, best.z, 'tree', 140)) best.hid = true; } } catch (_) { } }
-      { const nearOwn = t === 'pointerdown' && (() => { try { for (const u of window.sc73.last.units) { if (u.team !== 0 || !(u.hp > 0)) continue; const sp = window.sc73Screen(u.x, u.y); if (sp && Math.hypot(sp.x - e.clientX, sp.y - e.clientY) < 42) return true; } } catch (_) { } return false; })(); /* v0.83.7: left-drag on the ground always moves the map; a box starts on a person or with Shift */
-      const canPan = keysDown.has(' ') || !nearOwn && !(window.scBuildArmed && window.scBuildArmed()) && !window.scBoxSelectionMode && !e.shiftKey ;
+      { const nearOwn = t === 'pointerdown' && (() => { try { for (const u of window.sc73.last.units) { if (u.team !== 0 || !(u.hp > 0)) continue; const sp = window.sc73Screen(u.x, u.y); if (sp && Math.hypot(sp.x - e.clientX, sp.y - e.clientY) < 70) return true; } } catch (_) { } return false; })(); /* v0.83.7: left-drag on the ground always moves the map; a box starts on a person or with Shift */
+      const canPan = keysDown.has(' ') || !nearOwn && !(window.scBuildArmed && window.scBuildArmed()) && !window.scBoxSelectionMode && !e.shiftKey; /* v0.86.1: left-drag pans the map; a drag that STARTS on/near your people (or with Shift) draws the selection rectangle */
       if (t === 'pointerdown' && e.button === 0 && canPan) { lp = { x: e.clientX, y: e.clientY, ev: e, g: groundAt(e.clientX, e.clientY, v), moved: false }; e.stopImmediatePropagation(); try { origCapture(e.pointerId); } catch (_) { } return; }
       if (lp && t === 'pointermove') { e.stopImmediatePropagation(); if (!lp.moved && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 8) lp.moved = true; if (lp.moved && lp.g) { const g2 = groundAt(e.clientX, e.clientY, v); if (g2) { userMoved = true; tx = clamp(tx + lp.g.x - g2.x, 0, W); ty = clamp(ty + lp.g.y - g2.y, 0, H); pushScroll(v); } } return; }
       if (lp && t === 'pointerup' && e.button === 0) { const L = lp; lp = null; if (L.moved) { e.stopImmediatePropagation(); swallowUntil = now + 400; return; }
@@ -502,7 +502,7 @@ diffuseColor.rgb=base;
     const kinds = ['cow', 'sheep', 'chicken', 'deer', 'horse'].filter(k => GLB[k]); if (!kinds.length || !reg.b.size) return;
     let cx = 0, cz = 0, c = 0; for (const e of reg.b.values()) { cx += e.root.position.x; cz += e.root.position.z; c++; } cx /= c; cz /= c;
     const hash = (a, b) => { const s = Math.sin(a * 91.7 + b * 17.3) * 43758.5453; return s - Math.floor(s); };
-    const list = [], plan = [['sheep', 3, 150, 300], ['cow', 2, 170, 330], ['chicken', 3, 90, 200], ['horse', 1, 190, 320], ['deer', 4, 380, 620]];
+    const list = [], plan = [['horse', 1, 190, 320], ['deer', 4, 380, 620]];
     for (const [k, n, r0, r1] of plan) {
       if (!GLB[k]) continue;
       for (let i = 0; i < n; i++) {
@@ -518,14 +518,56 @@ diffuseColor.rgb=base;
     }
     fauna = { list, cx, cz }; faunaLast = performance.now();
   }
+  /* v0.84: farm animals live at farms only (sheep, cows or chickens per farm, in turn); wild deer and the odd horse stay outside */
+  const herds = new Map(); let herdN = 0, herdAt = 0;
+  /* v0.87: crop fields for Wheat / Cornfield farms (the type is chosen in the farm's own panel) */
+  const fields = new Map();
+  const ftOf = b => { try { return window.scFarmType ? window.scFarmType(b) : null; } catch (_) { return null; } };
+  function fieldSync(id, b, ty) {
+    const cur = fields.get(id); if (cur && cur.ty === ty) return;
+    if (cur) { scene.remove(cur.g); fields.delete(id); }
+    if (ty !== 'wheat' && ty !== 'corn') return;
+    const wheat = ty === 'wheat', nx = 13, nz = 8, sx = 7, sz = 7, ox = b.x - (nx - 1) * sx / 2, oz = b.y + 66, grp = new THREE.Group();
+    const cy = hAt(b.x, oz + 16); if (cy < WL + 4) return;
+    const soil = new THREE.Mesh(new THREE.BoxGeometry(nx * sx + 8, 1.4, nz * sz + 8), new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 })); soil.position.set(b.x, cy + .2, oz + (nz - 1) * sz / 2); soil.receiveShadow = true; grp.add(soil);
+    const geo = new THREE.BoxGeometry(1.3, 1, 1.3); geo.translate(0, .5, 0); const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: wheat ? 0xe3bb45 : 0x5fa332, roughness: .85 }), nx * nz * 4); im.castShadow = true; im.receiveShadow = true;
+    const hg = new THREE.BoxGeometry(wheat ? 2.1 : 1.9, wheat ? 2.6 : 3.2, wheat ? 2.1 : 1.9); hg.translate(0, wheat ? 1.3 : 0, 0); const im2 = new THREE.InstancedMesh(hg, new THREE.MeshStandardMaterial({ color: wheat ? 0xc4912a : 0xe6c13a, roughness: .8 }), nx * nz * 4); im2.castShadow = true; const d = new THREE.Object3D(); let n = 0, rnd = (p, q) => { const v = Math.sin(p * 12.9898 + q * 78.233 + id) * 43758.5453; return v - Math.floor(v); };
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) for (let k = 0; k < 4; k++) { const x = ox + i * sx + (k % 2 ? 1.6 : -1.6) + (rnd(i, j + k) - .5) * 1.2, z = oz + j * sz + (k < 2 ? 1.6 : -1.6) + (rnd(j, i + k) - .5) * 1.2; d.position.set(x, cy + .9, z); d.scale.set(1, (wheat ? 5 : 10) + rnd(i + k, j) * (wheat ? 3 : 5), 1); d.rotation.y = rnd(i, k) * 3; const sy = d.scale.y; d.updateMatrix(); im.setMatrixAt(n, d.matrix); d.position.y = cy + .9 + sy * (wheat ? 1 : .65); d.scale.set(1, 1, 1); d.updateMatrix(); im2.setMatrixAt(n++, d.matrix); }
+    grp.add(im); grp.add(im2);
+    { const wood = new THREE.MeshStandardMaterial({ color: 0x6a4a2a, roughness: 1 }), sx0 = ox - 9, sz0 = oz + (nz - 1) * sz / 2, pole = new THREE.Mesh(new THREE.BoxGeometry(1.2, 17, 1.2), wood), arm = new THREE.Mesh(new THREE.BoxGeometry(13, 1.1, 1.1), wood), hat = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 5.5), new THREE.MeshStandardMaterial({ color: 0x2f2a22, roughness: 1 })), body = new THREE.Mesh(new THREE.BoxGeometry(5, 7, 3), new THREE.MeshStandardMaterial({ color: wheat ? 0x8a3b2c : 0x3b5f8a, roughness: .95 }));
+      pole.position.set(sx0, cy + 8.5, sz0); arm.position.set(sx0, cy + 13, sz0); hat.position.set(sx0, cy + 18.4, sz0); body.position.set(sx0, cy + 10.5, sz0); for (const m of [pole, arm, hat, body]) { m.castShadow = true; grp.add(m); }
+      const hay = new THREE.MeshStandardMaterial({ color: 0xd9b44f, roughness: 1 }); for (let q = 0; q < 2; q++) { const bale = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 6, 10), hay); bale.rotation.z = Math.PI / 2; bale.position.set(ox + nx * sx + 6, cy + 4.4 + q * 0, sz0 - 6 + q * 9); bale.castShadow = true; grp.add(bale); } }
+    grp.position.set(b.x, 0, oz + (nz - 1) * sz / 2); for (const ch of grp.children) { ch.position.x -= b.x; ch.position.z -= oz + (nz - 1) * sz / 2; } scene.add(grp); fields.set(id, { ty, g: grp, ph: id * 1.7 });
+  }
+  function farmTick() {
+    const now = performance.now(); if (now - herdAt < 1000) return; herdAt = now;
+    const farms = new Map(); for (const e of reg.b.values()) { const b = e.b; if (b && b.type === 'farm' && b.hp > 0) farms.set(b.id, b); }
+    for (const [id, fl] of fields) if (!farms.has(id)) { scene.remove(fl.g); fields.delete(id); }
+    for (const [id, h] of herds) if (!farms.has(id) || ftOf(farms.get(id)) !== 'animals') { for (const a of h) { scene.remove(a.m); const ix = fauna.list.indexOf(a); if (ix >= 0) fauna.list.splice(ix, 1); } herds.delete(id); }
+    for (const [id, b] of farms) {
+      const fty = ftOf(b); fieldSync(id, b, fty); if (fty !== 'animals') continue;
+      if (herds.has(id)) continue;
+      const k = ['sheep', 'cow', 'chicken'][herdN++ % 3]; if (!GLB[k]) { herds.set(id, []); continue; }
+      const n = k === 'cow' ? 2 : k === 'sheep' ? 3 : 4, h = []; const hash = (p, q) => { const s = Math.sin(p * 91.7 + q * 17.3) * 43758.5453; return s - Math.floor(s); };
+      for (let i = 0; i < n; i++) for (let t = 0; t < 30; t++) {
+        const an = hash(i * 7 + id, t + 3) * 6.283, r = 58 + hash(t + 5, i * 3 + id) * 32, x = b.x + Math.cos(an) * r, z = b.y + 8 + Math.sin(an) * r;
+        if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 5) continue;
+        let clear = true; for (const e of reg.b.values()) { const dx = x - e.root.position.x, dz = z - e.root.position.z, rr = 30 + (e.width || 60) * .5; if (dx * dx + dz * dz < rr * rr) { clear = false; break; } } if (!clear) continue;
+        const m = GLB[k].clone(), gU = gaitify(m); m.scale.setScalar(k === 'chicken' ? 7 : 9); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); m.position.set(x, hAt(x, z), z); scene.add(m);
+        const a = { m, gU, gt: 0, k, x, z, hx: b.x, hz: b.y + 8, tx: x, tz: z, wait: hash(i, t) * 4, sp: k === 'chicken' ? 5 : 7, ph: hash(t, i) * 6.28, off: k === 'chicken' ? Math.PI : 0, farm: id }; fauna.list.push(a); h.push(a); break;
+      }
+      herds.set(id, h);
+    }
+  }
   function faunaTick() {
     const now = performance.now();
+    if (fauna) { try { farmTick(); } catch (e) { console.warn('farm animals skipped', e); herdAt = now + 1e9; } }
     if (!fauna) { if (now - faunaTry > 1500) { faunaTry = now; try { faunaBuild(); } catch (e) { console.warn('animals skipped', e); faunaTry = now + 1e9; } } return; }
     const dt = Math.min(.1, (now - faunaLast) / 1000); faunaLast = now;
     const obs = []; for (const e of reg.b.values()) obs.push(e.root.position.x, e.root.position.z, 34 + (e.width || 60) * .5);
     const blocked = (x, z) => { if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 4) return true; for (let j = 0; j < obs.length; j += 3) { const dx = x - obs[j], dz = z - obs[j + 1]; if (dx * dx + dz * dz < obs[j + 2] * obs[j + 2]) return true; } return false; };
     for (const a of fauna.list) {
-      if (a.dead) { const age = now - a.deadAt; if (age > 14000 && a.m.visible) a.m.visible = false; if (age > 100000) { a.dead = false; a.hunted = false; a.sta = 5; a.x = a.hx; a.z = a.hz; a.tx = a.x; a.tz = a.z; a.m.visible = true; a.m.rotation.set(0, a.m.rotation.y, 0); a.m.position.set(a.x, hAt(a.x, a.z), a.z); } continue; }
+      if (a.dead) { const age = now - a.deadAt; if ((age > 14000 || (a.meat <= 0 && age > 2500)) && a.m.visible) a.m.visible = false; if (age > 100000) { a.dead = false; a.hunted = false; a.sta = 5; a.x = a.hx; a.z = a.hz; a.tx = a.x; a.tz = a.z; a.m.visible = true; a.m.rotation.set(0, a.m.rotation.y, 0); a.m.position.set(a.x, hAt(a.x, a.z), a.z); } continue; }
       if (a.k === 'deer' && a.hunted && huntFlee(a, dt, blocked, now)) continue;
       const dx = a.tx - a.x, dz = a.tz - a.z, d = Math.hypot(dx, dz);
       if (a.wait > 0) a.wait -= dt;
@@ -567,9 +609,27 @@ diffuseColor.rgb=base;
     let n = 0; for (const u of workers.slice(0, 3)) { const old = hunts.findIndex(h => h.u === u); if (old >= 0) hunts.splice(old, 1); const o = { type: 'move', x: a.x, y: a.z }; u.order = o; u.target = null; hunts.push({ u, a, o, t: 0, hitAt: 0 }); n++; }
     a.hunted = true; if (a.sta === undefined || a.sta <= 0) a.sta = 4; if (a.hp === undefined) a.hp = 3; try { window.scHuntMsg && window.scHuntMsg(n + ' worker(s) are hunting the deer. It takes 3 hits.'); } catch (_) { }
   }
-  function huntKill(a) {
-    a.dead = true; a.deadAt = performance.now(); a.hunted = false; a.m.rotation.set(0, a.m.rotation.y, 0); a.m.rotateX(1.5); a.m.position.y = hAt(a.x, a.z) + 2; dust(a.x, a.z, 5);
-    try { window.scHuntFood && window.scHuntFood(18); } catch (_) { }
+  const carries = [];
+  function carryStart(u, a, share) {
+    let best = null, bd = 1e9; for (const b of (window.scHoverBuildings || [])) { if (!b || b.hp <= 0 || b.team !== 0 || (b.type !== 'granary' && b.type !== 'keep')) continue; const d = Math.hypot(b.x - u.x, b.y - u.y) - (b.type === 'granary' ? 150 : 0); if (d < bd) { bd = d; best = b; } }
+    if (!best || !u || !(u.hp > 0)) return false;
+    const prop = new THREE.Mesh(new THREE.BoxGeometry(5, 3.4, 3.4), new THREE.MeshStandardMaterial({ color: 0x8a3b2c, roughness: .8 })); prop.castShadow = true; scene.add(prop);
+    const o = { type: 'move', x: best.x, y: best.y + 42 }; u.order = o; u.target = null; a.meat = Math.max(0, (a.meat || 0) - (share || 18)); u._meat = true; carries.push({ u, o, prop, t: 0, food: share || 18, to: best }); return true;
+  }
+  function carryTick() {
+    const now = performance.now(); for (const [, fl] of fields) { fl.g.rotation.z = Math.sin(now * .0016 + fl.ph) * .018; fl.g.rotation.x = Math.cos(now * .0013 + fl.ph) * .012; } /* v0.88: crops sway in the wind */
+    const dt = Math.min(.1, (now - (carryTick.l || now)) / 1000); carryTick.l = now;
+    for (let i = carries.length - 1; i >= 0; i--) {
+      const c = carries[i], u = c.u; c.t += dt;
+      const oo = u.order, done = Math.hypot(u.x - c.to.x, u.y - c.to.y) < 62 || c.t > 60 || !(u.hp > 0) || (oo && oo !== c.o && oo.type !== 'move');
+      c.prop.position.set(u.x - 2, hAt(u.x, u.y) + 12 + Math.abs(Math.sin(now * .012)) * .6, u.y); c.prop.rotation.y = now * .0003;
+      if (u.order !== c.o && !done) u.order = c.o;
+      if (done) { scene.remove(c.prop); u._meat = false; if (u.order === c.o) u.order = null; carries.splice(i, 1); if (u.hp > 0) { try { window.scHuntFood && window.scHuntFood(c.food); } catch (_) { } } }
+    }
+  }
+  function huntKill(a, hunter) {
+    a.dead = true; a.meat = 18; a.deadAt = performance.now(); a.hunted = false; a.m.rotation.set(0, a.m.rotation.y, 0); a.m.rotateX(1.5); a.m.position.y = hAt(a.x, a.z) + 2; dust(a.x, a.z, 5);
+    { const hs = hunts.filter(h => h.a === a && h.u.hp > 0).map(h => h.u); if (hunter && hs.indexOf(hunter) < 0) hs.push(hunter); const sh = Math.max(1, Math.round(18 / Math.max(1, hs.length))); let ok = 0; for (const w of hs) if (carryStart(w, a, sh)) ok++; if (!ok) { try { window.scHuntFood && window.scHuntFood(18); } catch (_) { } } }
   }
   function deerBars(g, v) {
     if (!fauna) return; for (const a of fauna.list) { if (a.k !== 'deer' || a.dead || a.hp === undefined || a.hp >= 3 && !a.hunted) continue; const p = proj(a.x, hAt(a.x, a.z) + 17, a.z, v); if (!p) continue; const w = Math.max(22, 30 * p.f), x = p.x - w / 2, y = p.y; g.globalAlpha = 1; g.fillStyle = '#382f2b'; g.fillRect(x - 1, y - 1, w + 2, 7); g.fillStyle = '#d65a3c'; g.fillRect(x, y, w * Math.max(0, a.hp / 3), 5); }
@@ -596,15 +656,16 @@ diffuseColor.rgb=base;
       const oo = u.order, userCmd = oo && oo !== h.o && (oo.type !== 'move' || Math.hypot(oo.x - a.x, oo.y - a.z) > 80);
       if (!(u.hp > 0) || a.dead || h.t > 120 || userCmd) { hlog.push([userCmd ? 'user' : a.dead ? 'dead' : h.t > 120 ? 'time' : 'hp', Math.round(now)]); if (hlog.length > 20) hlog.shift(); hunts.splice(i, 1); continue; }
       if (u.order !== h.o) u.order = h.o; h.o.x = a.x; h.o.y = a.z; u.target = null;
-      if (Math.hypot(u.x - a.x, u.y - a.z) < 22 && now - h.hitAt > 1100) {
+      const hd = Math.hypot(u.x - a.x, u.y - a.z); if (hd < 70) h.near = (h.near || 0) + dt; else h.near = 0; /* v0.86.2: cornered deer at the water: close enough for 2.5 s counts as a hit */
+      if ((hd < 22 || h.near > 2.5 && hd < 70) && now - h.hitAt > 1100) { h.near = 0;
         h.hitAt = now; u._hit = now; a.hp = (a.hp === undefined ? 3 : a.hp) - 1; a.sta = Math.max(a.sta || 0, 3.5); a.fleeT = now + 5000; a.fleeX = u.x; a.fleeY = u.y; a.hunted = true; dust(a.x, a.z, 2);
         try { window.dispatchEvent(new CustomEvent('sc-work-hit', { detail: { type: 'tree', near: clamp(1 - Math.hypot((tx || 0) - a.x, (ty || 0) - a.z) / 650, .3, 1) } })); } catch (_) { }
-        if (a.hp <= 0) { huntKill(a); for (let j = hunts.length - 1; j >= 0; j--) if (hunts[j].a === a) { if (hunts[j].u.order === hunts[j].o) hunts[j].u.order = null; hunts.splice(j, 1); } break; }
+        if (a.hp <= 0) { huntKill(a, u); for (let j = hunts.length - 1; j >= 0; j--) if (hunts[j].a === a) { if (hunts[j].u.order === hunts[j].o && !hunts[j].u._meat) hunts[j].u.order = null; hunts.splice(j, 1); } break; }
       }
     }
   }
   function setVisible(vis) { cv.style.display = vis ? 'block' : 'none'; ov.style.display = vis ? 'block' : 'none'; field.style.opacity = vis ? '0' : ''; syncUi(); }
-  window.sc73HeightAt = hAt; window.sc73Hunt = { fauna: () => fauna, hunts, log: hlog };
+  window.sc73HeightAt = hAt; window.sc73Hunt = { fauna: () => fauna, hunts, log: hlog, herds, carries, fields };
   window.sc73Screen = (x, y) => { const v = view(), p = proj(x, hAt(x, y), y, v); return p ? { x: v.vr.left + p.x, y: v.vr.top + p.y } : null; };
   return { frame, focus(x, y) { tx = clamp(x, 0, W); ty = clamp(y, 0, H); userMoved = true; }, setVisible, dispose() { clearInterval(uiTimer); for (const t of EVT) vp.removeEventListener(t, onEv, true); ui.remove(); ov.remove(); field.style.opacity = ''; renderer.dispose(); cv.remove(); }, stats: () => ({ b: reg.b.size, n: reg.n.size, u: reg.u.size, s: reg.s.size }), renderer, debug: { rmc, U, gcv, ovc, field, get t() { return [tx, ty, lastSL, lastST, lastScale, centredOn, initUntil, performance.now()]; }, reg, rig, goal, scene, renderer, hAt, groundAt: (x, y) => groundAt(x, y, view()), cam } };
 }

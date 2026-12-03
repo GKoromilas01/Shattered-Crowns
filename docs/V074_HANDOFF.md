@@ -296,3 +296,36 @@ Loading splash crown replaced with owner Leonardo image (shattered crown, assets
 - Observed (not a bug): hunters cannot cross rivers, so a deer on the far bank is not reachable.
 - Still open: hunter with spear/bow (needs an asset), farm animals only near farms, harbour/water look (Sea of Conquest target), Meshy-rigged quadruped if the shader legs look poor.
 - ASSET_INVENTORY.md section 1 heading is outdated: the rigged characters ARE wired since 0.77.
+
+## v0.84.0 (3 Dec 2026) — bridges only, farm herds, carried meat
+- **River rule** (index.html, game core): `move()` is now a wrapper around `scMoveCore()`. Land units of every team cross the river only on the bridge corridor (x 458-542, y 292-338; river centre/width from `scRiverRule`, same formula as the painted river). Different-bank orders route unit -> bridge entrance (444/556, 315) -> exit -> target; units never end inside the water (push-back slide). `window.scRiverRule.wet(x,y)` / `onBridge` for tests. Ships and y>=785 (sea) are exempt; `u.scNoRiver=true` opts a unit out.
+- **Carried meat** (game3d.js `carryStart/carryTick`): on a deer kill the last striker walks (Carry_Heavy_Object_Walk clip, `u._meat`) with a small meat bundle to the nearest Granary (preferred) or Keep, and the 18 food is added on arrival (old instant award if no storage).
+- **Farm herds** (game3d.js `farmTick`): sheep/cow/chicken no longer wander the whole town; each Farm gets a herd in turn (sheep 3, cow 2, chicken 4) that roams around it and disappears with the farm. Wild deer and one horse stay outside. No pig model exists yet (candidate for a Meshy pilot together with the spear hunter).
+- Not done yet (see docs/OWNER_IDEAS_NEXT.md): hunter with spear/bow (archer_rigged.glb has shoot_bow; spear needs a new asset), separate crop farms, world-map redesign.
+
+## v0.85.0 (2026-12-03)
+Autosave fix (scLabel non-enumerable); all hunters carry a share of the 18 food; right-click on a dead deer with workers selected sends them to carry the remaining meat (a.meat). Tested: t_hunt9 (employed worker, real hunt, food +18), t_hunt10 (carcass click). NOT done: farm types, new graphics, spear/bow hunter.
+
+## v0.86.0 (2026-12-03) controls
+Age of Empires style: left-drag on the ground = box select (canPan only with Space held). Pan: screen edges, WASD/arrows, middle-drag, Space+left-drag. Right-drag rotates. Tested t_box.py: drag rectangle selected units (6 in the box). Supersedes the 2026-12-02 'left-drag pans when nobody selected' rule (owner 2026-12-03 asked for AoE behaviour).
+
+## v0.86.1 (2026-12-03) controls final
+Left-drag on empty ground pans the map (as owner wants). Box select: Shift+left-drag, or a drag that starts within 70 px of one of your people. Edge scroll/WASD/arrows/middle-drag unchanged. Tested t_box2.py: plain drag panned (+196,+66 px), Shift-drag selected units with the map unmoved. Supersedes v0.86.0 notes above. Owner is very frustrated by control regressions: never change this again without testing both pan and select.
+
+## v0.86.2 (2026-12-03)
+Full screen button hidden while #sc74Boot loader exists, shown from the start screen (hide logic in the 300 ms interval near `sc74FsBtn`). Hunt: a hunter within 70 px of the deer for 2.5 s counts as a hit (deer cornered at the river bend froze both; video f7679493). Tested t_fs.py, t_hunt8.py (food +18 still works). The cornered-deer fix is NOT reproduced in-browser: owner to re-check at the river bend.
+
+## v0.87.0 (2026-12-03) farm types
+Farm panel (menuFor in the upgrade module, index.html + src/v066/world.js): a new Farm (level 1) asks "Choose what this farm grows": Wheat farm (30 wood, +5 food/min), Cornfield (60 wood 30 gold, +8 food/min), Animal farm (50 wood 20 gold, +4 food +3 gold/min). Type stored in localStorage key shattered-crowns-farmtype-v1 (per city/building id), window.scFarmType(b). Existing level-2/3 farms keep the old upgrade ladder. game3d.js: wheat/corn get a procedural crop field (soil + stalks, fieldSync), only Animal farms get herds, dead deer hides 2.5 s after its meat is taken. Tested t_farm.py: buttons, type set, field created, no herd for corn, screenshot OK. NOT done: harvest animation, field sway, pig model, ready-made art (fields are procedural boxes).
+
+## v0.87.2 (2026-12-03)
+Farm types final: production Wheat +5 food +1 trade goods/min, Cornfield +9 food, Animal farm +3 food +3 trade goods (wool, sold at Market). W.gain supports goods; W.inspect(b) opens a building's panel. A finished farm without a type opens its own panel once per session with a message (interval in the upgrade module). Tested: t_farm3 (goods +5 via gain), t_ask (panel with "Choose what this farm grows" opens by itself). Production over time not measured (headless game time too slow).
+
+## v0.88.0 (2026-12-03)
+Farm type is asked in a centred pop-up (3 cards: Wheat / Cornfield / Animal farm; greyed if unaffordable; "Ask me again later" when none affordable; re-asked every 25 s until chosen). Crop fields sway in the wind (carryTick rotates field groups). Tested: popup appears about 55 s after start with the starter farm (t_ask3.py, screenshot). NOT in this build: scarecrow/crop-head extra meshes (planned, not applied).
+
+## v0.89.0 (2026-12-03)
+Crop fields: second instanced mesh (wheat ears / corn cobs), scarecrow and two hay bales per field (fieldSync). Tested t_farm4.py (field created after choosing Cornfield, screenshot OK, no errors). Scarecrow hard to see at default zoom: check it closer.
+
+## v0.90.0 (2026-12-03)
+Effects bus gain 2.2 -> 1.87 (-15%) in the audio graph (`effects.gain.value`). Proverbs every 6 min (EVERY=360, FIRST=60) with a round gold initials badge above the text (no portraits yet). Market sells Trade Goods automatically: each staffed, trade-access Market sells 1 basket per economy tick for 4 gold (cap 80), so farm trade goods turn into gold only with a Market. Tested: proverb badge (t_prov.py, ?proverbs=1). Sound level not auditioned (owner to judge).

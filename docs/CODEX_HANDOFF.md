@@ -1,26 +1,58 @@
-# Hand-off for Codex (or any agent) — Shattered Crowns
+# Handoff for Codex (Claude -> Codex), 2026-12-03
 
-Read this file first, then docs/V074_HANDOFF.md (full version-by-version log), docs/ASSET_INVENTORY.md (all assets; never claim something is missing before reading it) and CLAUDE.md.
+Read first: AGENTS.md, docs/ASSET_INVENTORY.md, docs/V074_HANDOFF.md (v0.84.0 section), docs/OWNER_IDEAS_NEXT.md. Branch: work/v073-3d. Last commit 77bb308 (v0.84.0). Owner is Greek: reply in short Greek. Do not self-merge. Before each new version, tell the owner what it contains and get his OK. Each version = small visible graphics upgrade + several checkable changes.
 
-## State (3 Dec 2026)
-- Branch `work/v073-3d`, local commits only. Current candidate: **0.83.16**. Delivered to the owner as a ZIP (index.html ~148 MB + Greek START-HERE.txt). Not merged, not published.
-- index.html is generated and self-contained. The 3D layer (src/v073/game3d.js) is embedded in it as a JSON string, so **every change must be applied to both** src/v073/game3d.js and index.html (raw text in src; `json.dumps(text)[1:-1]` in index.html). See /tmp-style helper pattern in the git history of the v0.83.x commits.
-- Test: serve the repo with `python3 -m http.server`, drive with Playwright (headless swiftshader, slow ~2 fps, so use teleports for timing-sensitive checks). Hooks: window.sc73 (focus/status), window.scRTSUnits, window.scRTSSelected, window.sc73Screen, window.sc73HeightAt, window.sc73Hunt.
+## State
+- v0.84.0 delivered as ZIP (index.html ~148 MB + Greek START-HERE.txt). NOT yet published to Sand Labs (Sand-Labs-Public: previews + projects.json + embedded project-data JSON in index.html, bump pageVersion, AI-CONTINUATION.md) and NOT pushed to GitHub (PR #97 branch release/v0.83.17-web or a follow-up). Owner asked to be asked first.
+- Game logic lives only in the single index.html (minified); 3D layer is src/v073/game3d.js embedded as a JSON string: every 3D change must be applied twice (raw in src, json.dumps(s)[1:-1] in index.html).
+- v0.84.0 contains: river crossing only via bridge (move() wrapper before scMoveCore, bridge corridor x 458-542, y 292-338), meat carried to Granary/Keep after a deer kill (carryStart/carryTick in game3d.js), farm herds (farmTick: sheep 3 / cow 2 / chicken 4).
+- Tests: /tmp/t_river.py, /tmp/t_hunt8.py via /tmp/run.sh (Playwright, serves repo on :8766; page load takes ~45-240 s). /tmp may be wiped; recreate if needed.
 
-## What 0.83.14–0.83.16 added
-- Loading screen: one screen, monotonic % bar, start screen only after 100%. Full screen / Recommended-graphics toast hidden until loading ends.
-- CC0 work sounds (build, collapse, tree, stone, gold), quiet and distance-gated.
-- Deer hunting: right-click a deer with workers selected → persistent chase, 3 hits (hp bar above the deer), deer flees, +18 food on kill. Ambient animals halved.
-- Animated workers: the 7 rigged Meshy characters (assets/v073/people/*.glb) are wired since 0.77. 0.83.16 shares chop/mine/Heavy_Hammer_Swing clips from worker_rigged to the woman and worker_b, so every worker does every job with the same moves (owner request).
+## Owner feedback on 0.84.0 (to fix in 0.85, agreed in principle, awaiting his OK)
+1. Bridge: he wrote "1. Η γέφυρα" without saying what is wrong. ASK him (or ask for a screenshot) before changing it.
+2. Hunting: after a kill the worker stayed idle. Cause suspected: up to 3 hunters go; only the killer (huntKill -> carryStart) carries, the other two get order=null in huntTick and idle at the carcass. Fix: every hunter carries a share (3 x 6 food) then returns to previous job. Test with 3 workers WITHOUT teleport.
+3. Autosave error "invalid or unsupported city data ... key:scLabel": root cause is `site.scLabel=txt` assigned on construction-site objects (main script, searched via `site.scLabel=`), which then get serialized and rejected by the save validator. Fix: define it non-enumerable (Object.defineProperty(site,'scLabel',{value:txt,writable:true,configurable:true,enumerable:false})); game3d reads b.scLabel only. Verify autosave no longer errors while a house is under construction.
+4. Farms: owner wants different farm types instead of "Smallholding -> Upgrade to Cornfield" (Look 1 of 3). Proposal sent to him: on placing Farm ask type: Wheat farm (cheap, steady food), Cornfield (more food, more cost, road needed), Animal farm (choose sheep/chickens in the building panel; meat, sheep also give Trade Goods). Different ground look per crop. Info stays inside the building panel, no new floating menus. Pigs only after a clearly better model exists (art must beat existing quality). Growing fields on the map = later.
 
-## Owner rules (important)
-- Reply in short Greek. Tell him what a version will contain and get agreement first; bundle several visible changes per version; each version must be checkable by playing in ~30 s.
-- Graphics start at High and are never lowered automatically. New art must be clearly better than existing art, original, commercially usable. Pilot one asset in the real engine before generating many. Do Meshy/Leonardo generation yourself; ask him only if Meshy credits < 1000.
-- No self-merge. Game is NOT yet on Sand Labs: index.html is >100 MB (GitHub limit), media must be split out first (music, video, GLB) — owner now wants it on Sand Labs + GitHub, planned as its own version.
-- Not done yet / ideas: deer legs (static GLB, needs rigged quadruped via Meshy), hunter with spear/bow, farm animals near farms, gate/buy/UI sounds, world-map redesign, keep-level gating, ships, autosave "invalid or unsupported city data" message (need full text), music first click.
+## Later list (see OWNER_IDEAS_NEXT.md)
+Spear/bow hunter graphic (Meshy pilot first), pig/chicken/sheep walk animations, bridge/ford graphic, open map + world map, Sea of Conquest-style graphics, harbour look, UI sounds, music first click, ships.
 
-## Command to give Codex when Claude's limit is near
-"Read docs/CODEX_HANDOFF.md in the Shattered Crowns repo, then docs/V074_HANDOFF.md and docs/ASSET_INVENTORY.md, branch work/v073-3d, and continue from the 'Not done yet' list. Follow the owner rules in that file."
+## Rules from owner (memory)
+Graphics start at High and are never lowered automatically; visible Full screen button (no forced fullscreen); no MB sizes on loading screen; building info only inside that building's panel; no frequent CI polling (check once after 1.5 h); Sand Labs text in English, times as GMT+2; do the Meshy/Leonardo generating yourself; credits floor 1,000 for Meshy.
 
-## Web build / GitHub (3 Dec 2026)
-GitHub rejects files >100 MB, so on GitHub the game lives split in `web/` (index.html shell + web/data/glb.txt, people.txt, media.json). `python3 scripts/join-web.py web out.html` rebuilds the single-file index.html (verified byte-identical), `python3 scripts/split-web.py index.html web <version>` splits it. The single-file index.html is the working source (edited by paired replacements, see above) and the owner's ZIP/file:// build. Sand Labs hosts the split build at previews/shattered-crowns-0.83/ (hub 4.46).
+## Delivery recipe
+Build index.html, zip with Greek START-HERE.txt (30-second checks, what is new, what is NOT done), send to owner, then publish on Sand Labs and GitHub only after his OK. Update this file at the end of every session.
+
+## Update 19:30 (uncommitted-then-committed, UNTESTED in browser)
+Applied in index.html + game3d.js (paired): (a) scLabel made non-enumerable (autosave fix), (b) all hunters carry a share of the 18 food (carryStart(u,a,share), huntKill loops over hunters). Version string still 0.84.0: bump to 0.84.1/0.85.0, run /tmp/t_hunt8-style test with 3 workers and check autosave while a house is being built. NOT done: farm types + their ground graphics, bridge (waiting for owner), new graphics (owner said "make any graphics needed": do a small Meshy/Leonardo pilot for crop-field looks first, per owner rules).
+
+## Owner clarification 19:29
+- Bridge: works fine, owner is happy. Item 1 CLOSED, do not touch the river rule.
+- Hunting symptom (precise): the worker kills the deer, then STOPS and does nothing: does not pick up/carry the meat. Owner re-clicked to make him collect it; the worker walked next to the carcass and again did nothing. So the carry did NOT happen in real play even for the killer (my teleport test passed, real play did not): root cause still unknown. Reproduce first: run a real hunt with 3 workers (no teleport; deer outruns workers at low fps, use hp=1 only, no teleport), log u.order/u._meat/window.sc73Hunt.carries after the kill; check whether carryStart returned false (window.scHoverBuildings keep/granary team===0?) or whether the main script clears the move order.
+- Planned robust design: kill leaves a carcass with meat; right-click on carcass with workers selected = walk to it, pick up (visible prop), deliver to Granary/Keep (+food on arrival). Auto-assign nearest hunter after a kill as well. Re-clicking a dead deer must not fall into huntStart (a.dead) and silently idle.
+
+## Update 19:50: v0.85.0 built (ZIP /tmp/shattered-crowns-0.85.0.zip, may be wiped; rebuild from index.html + Greek START-HERE.txt)
+Hunting hypothesis: only the killer carried, others idled (matches owner symptom incl. re-click on dead deer doing nothing). Fixed: all hunters carry; right-click carcass carries leftover meat. Still to verify by owner. NEXT: farm types (Wheat/Cornfield/Animal) + crop ground graphics (small pilot), animal walk/pig model, publish 0.85 on Sand Labs/GitHub after owner OK.
+
+## Owner confirmation 19:48: v0.85.0 hunting WORKS (worker killed deer, walked to the keep carrying meat, food rose). Closed. Owner will re-check the 2-3 worker case himself.
+Small leftover: dead deer stays on the ground after delivery (owner unsure whether more meat is left). Make the carcass fade out/disappear when a.meat reaches 0 and all carries are delivered (huntKill/carryTick in game3d.js, paired edit).
+## NEXT VERSION (owner said: proceed; graphics + some animation each time, test together)
+Suggested 0.86 scope (tell the owner and get his OK first): (1) farm TYPES chosen at build time (Wheat / Cornfield / Animal farm) instead of the Smallholding->Cornfield->Mill upgrade ladder. Implementation pointer: building table entry `farm:{label:'Farm',art:[null,'farm','upgrade_farm_2','upgrade_farm_3'],cost:[...],perMin:[...],names:['','Smallholding','Cornfield farm','Mill farm']}` in index.html (search `names:['','Smallholding'`); the panel text "Look N of 3" comes from the generic upgrade panel nearby (search `Look '+lv+' of 3`). Keep the generic upgrade code for other buildings. (2) crop ground graphics (wheat yellow, corn tall green) as a small pilot first, (3) carcass fade, (4) one small animation (e.g. worker harvesting crops). Farm herds already exist (farmTick in game3d.js: sheep 3 / cow 2 / chicken 4) and can become the Animal farm.
+
+## Update 20:05: v0.86.0 = AoE controls (left-drag box select; pan via edges/WASD/arrows/middle-drag/Space+drag). Owner was furious about drag-panning; do NOT revert to left-drag panning. Video showed he could only click-select one worker. Confirm with owner that edge scroll feels right; still pending: farm types, graphics, carcass fade.
+
+## Update 20:10: v0.86.1 controls FINAL: left-drag pans, Shift+drag (or drag starting on/near own people) = box select. Both tested (t_box2.py). Do not change controls without testing both. Never revert to v0.86.0 AoE-only.
+
+## Update 20:35: v0.86.2 built. Owner: controls (pan/box) work perfectly now, do not touch. Fixed Full screen button during loading; cornered-deer stuck hit (unreproduced).
+Owner wants the next version to have "5 things" with graphics + animation, quickly (credits almost gone). Suggested 0.87 list (confirm with owner): 1) farm types Wheat/Cornfield/Animal (see pointers above) 2) crop ground graphics pilot 3) carcass fades after delivery 4) worker harvest animation 5) deer cornered/stuck check at river bend. Keep it testable in 30 s each.
+
+## Update 20:55: v0.87.0 built = farm types (see V074_HANDOFF v0.87.0). Owner said leave the cornered deer. Remaining: harvest animation + field sway/growth, better crop graphics (Meshy/Leonardo pilot; owner gave access, do generating yourself), pig model, Granary/Keep carry tested only with Keep.
+
+## Update 21:05: v0.87.2 = farm types final (see V074_HANDOFF). Verify at Market that Trade Goods from Animal/Wheat farms actually turn into gold (not checked). Graphics wanted next: better crop fields (wheat/corn), pig model, worker harvest animation, sheep/chicken walk, bridge. 
+
+## Update 21:25: v0.88.0 (farm pop-up + sway). NOTE: during this session another process edited the same working copy (the v0.88 pop-up appeared uncommitted while I was working): only one agent may edit at a time.
+## OWNER REQUESTS FOR THE VERSION AFTER NEXT (0.90): (1) lower all sound effects by at least 15% more (they sit too much on top of the music; balance to be tuned together); (2) proverbs appear much more slowly, one every 6 minutes, and show a small graphic with each (bust/portrait of the person who said it). Also next (0.89): scarecrow + crop heads on fields (planned), harvest animation, pig model, better crop graphics.
+
+## Update 21:40: v0.89.0 = crop heads, scarecrow, hay bales. Correction: Codex did not work today; the parallel edit seen earlier was another instance of this same Claude session. Next (0.90): sounds -15% more, proverbs every 6 min with a small portrait; then harvest animation, pig model, Market sells Trade Goods check.
+
+## Update 21:45: v0.90.0 = effects -15%, proverbs every 6 min + initials badge. Meshy workspace is open/logged-in in owner's Chrome, but files downloaded there land on his PC, not in the sandbox: a model for the game must be given to the agent as a file (or via API key). Pending art: pig (Meshy text-to-3D + rig + walk), real proverb portraits (Leonardo), crop field art, bridge. Owner wants richer versions: graphics + gameplay, not single-topic ones.
