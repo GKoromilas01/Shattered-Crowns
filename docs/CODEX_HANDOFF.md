@@ -62,3 +62,6 @@ Owner wants the next version to have "5 things" with graphics + animation, quick
 ## Update 22:10: v0.91.0 = fences + seasonal harvest. Check the Animal farm ring fence (r=104 may be too large/cross buildings) and the winter/autumn multipliers in play. Publishing recipe is in the 21:50 update; owner wants EVERYTHING pushed to GitHub from now on. Next: icon art for the farm pop-up (waiting for owner's Leonardo images), seasonal event pop-ups, pig model (owner attaches Meshy GLB).
 
 ## Update 22:50: v0.92.0 (see docs/V074_HANDOFF.md). Check in real play: pre-build crop modal then placing a farm (crop cost paid at completion), no building inside field/pen, click on field opens farm menu, smaller houses, event card pause. Pending: icon art for the farm modal (owner sends Leonardo images), seasonal events, pig model.
+
+## Already verified by the owner (2026-12-03) — never re-ask
+Google login via Bios works (incognito test passed), Supabase URL config and redirects are correct, account-saves SQL migration applied (sand_app_saves 1/1/1), bright-processor function deployed. Full list: private repo docs/ATLAS-HANDOFF.md section 8.

@@ -341,3 +341,10 @@ Fences: makeFence/ringPts/rectPts in game3d.js; wheat/corn fields get a rectangu
 - Crop choice before building: capture-phase click on `[data-action="farm"]` opens the #sc88Farm modal in `pre` mode (costs = farm + crop must be affordable); choice stored in `pendingFarm`, crop cost paid when the farm finishes (interval assigns type to the next typeless farm). The old after-build pop-up only appears when some crop is affordable and at most every 90 s; "Not now" closes it.
 - Events: decision countdown now pauses while the card is open (data-sc50-open), default deadline 45 s, timeout message names the event; top-bar pill shortened (`⚠ title · 22 s`, max 230 px, ellipsis) so the button row no longer overflows.
 - Tested (t_v92.py, t_v92b.py headless): pre-build modal text, zone hits (house/road in field true, outside false, canPlace false), click-through true, animal ring zone r=70, no page errors. NOT verified: sheep wandering over time (headless runs ~1 fps so timers barely advance), real placement of a farm through the pre-build flow end to end, event pause behaviour in a real play session.
+
+
+## v0.93.0 (2026-12-03 late) - rock/gold variety + mining effects
+- src/v073/game3d.js (+ paired JSON copy in index.html): nodeObj0 now picks 4 rock shapes (boulder, jagged slab, spires, cluster), 3 rock tints, size 0.8-1.4x, 3 gold-vein layouts x 3 gold materials, chosen by hash of node x,y.
+- hitFx(nd)/chipTick(): chips + dust fly at each 950 ms sc-work-hit (stone grey, gold sparks, tree wood chips). Exposed window.sc73Hunt.hitFx / nodes().
+- Headless test /tmp/t_v93.py ran with no page errors; visual check was blocked by the farm modal (not confirmed by eye). Owner should check rocks/effects by playing.
+- Pending: farm modal icons (wait for Leonardo wheat/corn/sheep images), seasonal events pop-up, harvest animation.
