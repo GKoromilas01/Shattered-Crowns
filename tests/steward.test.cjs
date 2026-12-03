@@ -44,7 +44,7 @@ test('Invalid title overview ended and missing-Keep actions reject without mutat
  await p.evaluate(()=>window.scKingdomUI.open());const before=await capture(p);assert.equal(await p.evaluate(()=>window.scCityEconomy.selectIdleWorkers()),false);assert.equal(await p.evaluate(()=>window.scCityEconomy.locateResource('stone')),false);assert.deepEqual((await capture(p)).state,before.state);await p.keyboard.press('Escape');
  await p.evaluate(()=>window.__stewardTest.guard('noKeep'));assert.equal(await p.evaluate(()=>window.scCityEconomy.locateResource('wood')),false);await p.evaluate(()=>window.__stewardTest.guard('ended'));assert.equal(await p.evaluate(()=>window.scCityEconomy.selectIdleWorkers()),false);
 });
-test('A genuine v0.10 Brookstead save restores exact state and rebuilds derived stewardship data',async t=>{
+test('A genuine v0.10 Lijiang save restores exact state and rebuilds derived stewardship data',async t=>{
  const p=await game(t),old=JSON.parse(fs.readFileSync('tests/fixtures/city-v0100.json'));assert.equal(old.createdWith,'0.10.0');assert.equal(old.schema,3);assert.equal((await p.evaluate(s=>window.scCitySave.restore(s),old)).ok,true);assert.deepEqual((await capture(p)).state,old.state);assert.deepEqual((await capture(p)).campaign,old.campaign);assert.ok(await village(p));assert.equal(await p.evaluate(()=>window.scCampaign.status().originId),'brookstead');
 });
 for(const width of [390,1440])test('Village board is reachable at '+width+'px and keyboard actions preserve Pause and active orders',async t=>{

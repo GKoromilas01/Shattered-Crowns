@@ -1,0 +1,34 @@
+{
+  "note": "Culture tags only (owner 1 Dec 2026). For now ALL tracks play for every people; tags are used later when each people gets its own music. Six peoples: roman, greek, celts, vikings, arabs, chinese. 'any' = neutral/shared. Wanted: 3 tracks per people; Vikings and Arabs need new originals.",
+  "tracks": {
+    "assets/v047/music/dawn.mp3": "any",
+    "assets/v047/music/hearth.mp3": "any",
+    "assets/v047/music/march.mp3": "any",
+    "assets/v047/music/road.mp3": "any",
+    "assets/v062/music/byzantine.mp3": "greek",
+    "assets/v062/music/greek.mp3": "greek",
+    "assets/v062/music/celtic.mp3": "celts",
+    "assets/v062/music/nile.mp3": "arabs",
+    "assets/v062/music/silkroad.mp3": "chinese",
+    "assets/v062/music/crown.mp3": "any",
+    "assets/v062/music/host.mp3": "any",
+    "assets/v070/music/crown_anthem_i.mp3": "any",
+    "assets/v070/music/crown_anthem_ii.mp3": "any",
+    "assets/v070/music/roman_rebuilding.mp3": "roman",
+    "assets/v074/music/roman_mediolanum_vocal_3m.mp3": "roman",
+    "assets/v074/music/greek_byzantine_mystras_vocal_3m.mp3": "greek",
+    "assets/v074/music/greek_byzantine_hall_instrumental_2m.mp3": "greek",
+    "assets/v074/music/greek_medieval_folk_instrumental_2m.mp3": "greek",
+    "assets/v074/music/arab_al_qahira_vocal_3m.mp3": "arabs",
+    "assets/v074/music/chinese_lijiang_vocal_3m.mp3": "chinese",
+    "assets/v074/music-new/viking_nordic_atmosphere_instrumental_1m.mp3": "vikings",
+    "assets/v074/music-new/viking_warband_march_instrumental_1m.mp3": "vikings"
+  },
+  "needed": {
+    "vikings": "2 of 3 (nordic_atmosphere + warband_march, both 60 s instrumental); not yet wired into the playlist",
+    "arabs": "new originals planned",
+    "celts": "1 track",
+    "roman": "2 tracks short of 3",
+    "chinese": "1 track short of 3"
+  }
+}

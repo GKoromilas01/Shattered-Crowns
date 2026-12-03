@@ -1,3 +1,4 @@
+require('./ensure-index.cjs')();
 const fs=require('node:fs');const path=require('node:path');const crypto=require('node:crypto');const {execFileSync}=require('node:child_process');
 const GIT_MAX_BUFFER=128*1024*1024;
 const SHA=/^[a-f0-9]{40}$/;const FILES=['index.html','release-manifest.json','release.json'];

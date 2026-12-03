@@ -1,0 +1,33 @@
+# Shattered Crowns — ASSET INVENTORY (owner-made assets that must NOT be forgotten)
+Written 1 Dec 2026 after the owner (rightly) found that Claude had lost track of animated characters. Claude AND Codex: read this before saying "we don't have X". Paths are relative to the repo root. If you add or find an asset, update this file in the same commit.
+
+## 0. Owner re-sent 113 Leonardo files on 3 Dec: 102 were already here, see docs/LEONARDO_UPLOADS_2026-12-03.md
+
+## 1. ANIMATED CHARACTERS (Meshy, rigged, Mixamo animations) — WIRED since v0.77 (see V074_HANDOFF)
+Folder: `assets/v073/glb-people-pending/src/` (9-13 MB each, textures embedded; full-size sources, need optimizing before embedding). Git history has the "Add/Update rigged ..." commits (38ec671, 4efbda3, c911bc4, 48688d2, b0ab361, 3f9c1a3, bd8d152).
+| File | Animations inside |
+|---|---|
+| worker_rigged.glb | Running, Walking, mine, chop, Carry_Heavy_Object_Walk, Heavy_Hammer_Swing, Idle_02, Idle_7 |
+| worker_rigged_b.glb | Running, Walking, Carry_Heavy_Object_Walk, Heavy_Hammer_Swing, Idle, Idle_02, Scheming_Hand_Rub, Wave_for_Help |
+| woman_rigged.glb | Running, Walking, Carry_Heavy_Object_Walk_inplace, Carry_Water_Bucket_Walk, Idle, Idle_4, Sword_Parry_Backward_4 |
+| archer_rigged.glb | Running, Walking, Catching_Breath, Dead, Idle_5, Left_Short_Hook_from_Guard, shoot_bow |
+| soldier_rigged.glb | Running, Walking, Axe_Spin_Attack, Dead, Double_Combo_Attack, Idle, Run_02 |
+| knight_rigged.glb | Running, Walking, Charged_Slash, Electrocuted_Fall, Fall_Dead_from_Abdominal_Injury, Idle_02, Left_Slash, Right_Hand_Sword_Slash, Sword_Shout, Unsteady_Walk |
+| enemy_soldier_rigged.glb | Running, Walking, Axe_Spin_Attack, Fall_Dead_from_Abdominal_Injury, Head_Hold_in_Pain, Idle, Idle_4 |
+Static (no animation) optimized versions also exist: `assets/v073/glb-people-pending/woman.glb`, `enemy_soldier.glb`. The owner says he supplied more (about 100 animations, men and women villagers, archers in 2-3 variants, soldiers, siege machines); the owner's uploads folder also holds `Meshy_AI_*_animated_mixamo_All_animation*.glb` — search there and in claude.ai chat uploads before claiming something is missing. Planned: wire into the 3D layer (SkeletonUtils.clone + AnimationMixer; map unit state -> clip: idle / walk / run / work / carry / attack / dead).
+
+## 2. STATIC 3D MODELS (wired, in the game) — `assets/v073/glb/` (optimized, ~20 MB) and `glb-src/` (full size, 173 MB)
+archery_range, bakery, barracks, blacksmith, bridge, catapult, chapel, chicken, clinic, cow, crop_field, deer, dock, farm, fence, fishery, fishing_boat, fortress, frigate, galley, garden, gold, granary, horse, hospital, house_a, house_b, jail, keep, longhouse, lumberyard, market, merchant_cart, monastery, pasture, plaza, ram, rock, scaffold, school, sheep, siege_tower, stables, stump, tavern, theater, tower, trebuchet, tree_birch, tree_oak, tree_pine, wallseg, well, windmill, workshop (55). Several (barracks, animals, siege, ships, longhouse...) are not yet placed by gameplay. `glb-pending/garden_needs_redo.glb` needs redoing.
+
+## 3. TEXTURES (Leonardo, owner-generated) — `assets/v074/tex/`
+ground_grass_2048, ground_rock_2048, road_dirt_2048, ground_meadow, water_river, sky. Still to make: cobble, sand, snow, shore foam, clouds.
+
+## 4. PAINTED SPRITES / ART (the old 2D look; still used for UI icons, cards and 2D fallback) — `assets/v047/originals/` (70 files)
+All building pictures (keep, house, market, farm, ...), unit pictures (unit_archer, unit_healer, unit_raider, unit_soldier, unit_woman_asian/baker/dark/field/water, unit_worker, unit_worker_asian/dark), trees, resource icons, banners, stories (story_ash/peace/raid), trails. Plus `assets/v047/runtime`, `assets/v062/art-candidates`, `assets/v066`.
+
+## 5. MUSIC (~22 tracks, all play everywhere for now; culture tags in `docs/MUSIC_CULTURES.json`)
+v047: dawn, hearth, march, road. v062: byzantine, celtic, crown, greek, host, nile, silkroad. v070: Crown Anthem I, Crown Anthem II, Roman Rebuilding. v074 (`music-new/`): arab_al_qahira, chinese_lijiang, greek_byzantine_hall, greek_byzantine_mystras, greek_medieval_folk, roman_mediolanum, viking_nordic_atmosphere (1 min, not yet in playlist), viking_warband_march (1 min, not yet in playlist). There are MORE than 7; do not repeat that mistake.
+
+## 6. VIDEOS — `assets/v047/video` (9: attack, calm, dawn, hill, house, march, market, raiders, village), `assets/v062/video` (4: chapel, school, shipyard, theater), `assets/v070/video` (4 owner films: Homes/Market/Growth/Parade), intro films in `assets/v026`..`v028`.
+
+## 7. Six peoples decision (1 Dec 2026) — see docs/CULTURES_V073.md: Romans, Greeks, Celts, Vikings, Arabs, Chinese; Ottomans removed.

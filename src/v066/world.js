@@ -37,16 +37,27 @@ function level(b){const v=levels()[b.id];return v===2||v===3?v:1}
 function setLevel(b,v){const all=loadAll(),id=String(W.cityId()||'');all[id]=Object.assign({},all[id],{[b.id]:v});try{localStorage.setItem(KEY,JSON.stringify(all))}catch(_){}curCity=null;levels()}
 function costText(c){return Object.entries(c).map(([k,v])=>v+' '+k).join(', ')}
 function can(c){const r=W.res();return Object.entries(c).every(([k,v])=>(r[k]||0)>=v)}
-function eligible(b){return !!TIERS[b.type]&&b.team===0&&b.hp>0&&W.scenario()==='city'&&!(b.type==='keep'&&b.max<1500)}
+function eligible(b){return b.type!=='house'&&!!TIERS[b.type]&&b.team===0&&b.hp>0&&W.scenario()==='city'&&!(b.type==='keep'&&b.max<1500)}
 function upgrade(b){
  const t=TIERS[b.type];if(!t||!eligible(b))return {ok:false,reason:'not here'};
  const lv=level(b);if(lv>=3)return {ok:false,reason:'already at the highest look'};
  const c=t.cost[lv+1];if(!W.pay(c))return {ok:false,reason:'not enough resources'};
  setLevel(b,lv+1);W.msg(t.label+' upgraded: '+t.names[lv+1]+'.');W.refresh();return {ok:true,level:lv+1};
 }
+const FT={wheat:{name:'Wheat farm',cost:{wood:30},per:{food:5,goods:1},hint:'Steady food plus flour for the market.'},corn:{name:'Cornfield',cost:{wood:60,gold:30},per:{food:9},hint:'The most food, for a big town.'},animals:{name:'Animal farm',cost:{wood:50,gold:20},per:{food:3,goods:3},hint:'Meat and wool: sell the trade goods at a Market.'}};
+const FTKEY='shattered-crowns-farmtype-v1';
+function ftAll(){try{return JSON.parse(localStorage.getItem(FTKEY)||'{}')||{}}catch(_){return {}}}
+function farmType(b){const m=ftAll()[String(W.cityId()||'')]||{};return FT[m[b.id]]?m[b.id]:null}
+window.scFarmType=farmType;
+function setFarmType(b,k){const all=ftAll(),id=String(W.cityId()||'');all[id]=Object.assign({},all[id],{[b.id]:k});try{localStorage.setItem(FTKEY,JSON.stringify(all))}catch(_){}}
+function perText(p){return Object.entries(p).map(([k,v])=>'+'+v+' '+(k==='goods'?'trade goods':k)+'/min').join(', ')}
 function menuFor(b){
  const t=TIERS[b.type],lv=level(b);
  if(!eligible(b))return {html:'',bind:()=>{}};
+ if(b.type==='farm'&&lv===1){const ty=farmType(b),box='<div class="sc66Up" style="margin-top:6px;padding-top:6px;border-top:1px solid #7a5d3a">';
+  if(ty)return {html:box+'<b>'+FT[ty].name+'</b><div>Bonus: '+perText(FT[ty].per)+'</div></div>',bind:()=>{}};
+  return {html:box+'<b>Choose what this farm grows</b>'+Object.keys(FT).map(k=>'<div style="margin-top:4px"><button type="button" data-sc86ft="'+k+'"'+(can(FT[k].cost)?'':' disabled')+'>'+FT[k].name+' ('+costText(FT[k].cost)+')</button><div style="font-size:11px;opacity:.85">'+FT[k].hint+' '+perText(FT[k].per)+'</div></div>').join('')+'</div>',
+   bind:h=>{for(const btn of h.querySelectorAll('[data-sc86ft]'))btn.onclick=()=>{const k=btn.dataset.sc86ft,cur=W.buildings().find(x=>x.id===b.id);if(cur&&FT[k]&&W.pay(FT[k].cost)){setFarmType(cur,k);W.msg(FT[k].name+' ready.');W.refresh()}}}}}
  const bonus=Object.entries(t.perMin[lv]||{}).map(([k,v])=>'+'+v+' '+k+'/min').join(', ');
  const head='<div class="sc66Up" style="margin-top:6px;padding-top:6px;border-top:1px solid #7a5d3a"><b>Look '+lv+' of 3 · '+t.names[lv]+'</b>'+(bonus?'<div>Bonus: '+bonus+'</div>':'');
  if(lv>=3)return {html:head+'<div>Fully upgraded.</div></div>',bind:()=>{}};
@@ -69,9 +80,9 @@ setInterval(()=>{
  if(W.scenario()!=='city'){lastT=null;return}
  const t=W.elapsed();if(lastT===null||t<lastT||t-lastT>5){lastT=t;return}
  const dt=t-lastT;lastT=t;if(dt<=0||W.paused())return;
- const g={gold:0,food:0};
- for(const b of W.buildings()){if(b.team!==0||!(b.hp>0)||!TIERS[b.type])continue;const per=TIERS[b.type].perMin[level(b)];if(per){g.gold+=(per.gold||0)*dt/60;g.food+=(per.food||0)*dt/60}}
- if(g.gold||g.food)W.gain(g);
+ const g={gold:0,food:0,goods:0};
+ for(const b of W.buildings()){if(b.team!==0||!(b.hp>0)||!TIERS[b.type])continue;const per=(b.type==='farm'&&level(b)===1)?(FT[farmType(b)]||{}).per:TIERS[b.type].perMin[level(b)];if(per){g.gold+=(per.gold||0)*dt/60;g.food+=(per.food||0)*dt/60;g.goods+=(per.goods||0)*dt/60}}
+ if(g.gold||g.food||g.goods)W.gain(g);
 },1000);
 
 /* ---- painting: upgraded looks, guards, children, sheep ---- */

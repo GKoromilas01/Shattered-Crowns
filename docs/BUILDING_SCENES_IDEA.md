@@ -1,0 +1,4 @@
+# Idea: short in-building scenes (owner, 30 Nov 2026) — to agree before building
+Theatre: a short play. School: a short lesson. Chapel: a short service. 2-3 minutes in the owner's words, always skippable. More building scenes later "depending on the occasion".
+Existing today: v0.62 plays one short film the first time a school, chapel, theatre or shipyard is finished (Leonardo clips).
+Proposal: a "Watch" button inside each building's own panel; scene runs in the 3D layer (camera moves to the building, people gather, caption text in the standard italic style, the culture's own music); first version 30-60 s, longer later; small once-per-day benefit so it matters for play. Needs animated characters (Meshy rig/animation) and original scripts. Chapel service stays generic and respectful (no real rite copied).

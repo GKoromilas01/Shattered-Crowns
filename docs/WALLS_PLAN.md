@@ -1,0 +1,4 @@
+# Walls plan (owner agreed 30 Nov 2026), own version after v0.74
+Draw a line with corner clicks or use "Wall around the town" (suggested ring, adjustable corners); preview shows total cost and piece count, then Confirm. Built in sections by workers, each section paid when it starts; the 180-unit worker rule applies to the section being built.
+Upgrade the whole wall with one click: 1 wooden palisade, 2 stone wall with battlements and walkway, 3 fortified (towers at corners and intervals, gates where roads cross). Garrison: soldiers near the wall stand on the walkway/towers (visual first, longer range as a small bonus); a separate archer unit type is later work (balance). Costly and slow to build; siege weapons can break it.
+Graphics: wallseg_wood, wallseg (stone), gate, existing tower (maybe a taller variant), archer. Each culture gets its own wall style later.
