@@ -332,3 +332,12 @@ Effects bus gain 2.2 -> 1.87 (-15%) in the audio graph (`effects.gain.value`). P
 
 ## v0.91.0 (2026-12-03)
 Fences: makeFence/ringPts/rectPts in game3d.js; wheat/corn fields get a rectangular fence with a gate gap on the farm side; Animal farms get a ring fence (r=104, gate at the north). Seasonal farm output (module near the bonus interval, index.html): autumn x1.25, winter x0.5 (x0.75 with a Granary), season read from #scCalendarBadge, a message on season change. Tested t_farm5.py (wheat field + fence screenshot, no errors). NOT tested: Animal farm ring fence, season multiplier over time.
+
+## v0.92.0 (2026-12-03) — farm sizes, no-build zones, crop choice before building
+- Field 13x8 -> 8x5 crops (fence follows), field starts 52 units from the farm; animal pen ring r=104 -> 66, sheep spawn/wander at r 40-54 (own farm excluded from `blocked`, see `blocked(x,z,own)` in game3d.js).
+- House width 40 -> 26 (`WIDTH.house` in game3d.js). Other buildings unchanged.
+- Fence gate: tall posts + beam + small lantern at the fence gap (makeFence).
+- No-build zones: `window.scFarmZoneHit(type,p)` (game3d.js `fields[*].zone`) used by `canPlace` (index.html). Houses/others cannot be placed inside a field rect or pen ring; roads are blocked only inside field rects. `window.scInFarmZone(id,p)`: clicking the field/pen selects the farm (pointerup building filter in index.html).
+- Crop choice before building: capture-phase click on `[data-action="farm"]` opens the #sc88Farm modal in `pre` mode (costs = farm + crop must be affordable); choice stored in `pendingFarm`, crop cost paid when the farm finishes (interval assigns type to the next typeless farm). The old after-build pop-up only appears when some crop is affordable and at most every 90 s; "Not now" closes it.
+- Events: decision countdown now pauses while the card is open (data-sc50-open), default deadline 45 s, timeout message names the event; top-bar pill shortened (`⚠ title · 22 s`, max 230 px, ellipsis) so the button row no longer overflows.
+- Tested (t_v92.py, t_v92b.py headless): pre-build modal text, zone hits (house/road in field true, outside false, canPlace false), click-through true, animal ring zone r=70, no page errors. NOT verified: sheep wandering over time (headless runs ~1 fps so timers barely advance), real placement of a farm through the pre-build flow end to end, event pause behaviour in a real play session.

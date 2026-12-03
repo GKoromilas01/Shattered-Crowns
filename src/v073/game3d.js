@@ -138,7 +138,7 @@ diffuseColor.rgb=base;
   }
 
   /* ---------- sizes (screen pixels, same table as the 2D renderer) ---------- */
-  const WIDTH = { keep: 115, house: 40, market: 82, wall: 74, fortress: 100, tower: 58, well: 28, garden: 40, plaza: 44, clinic: 48, bakery: 52, granary: 70, farm: 66, fishery: 66, lumberyard: 65, theater: 72, school: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };
+  const WIDTH = { keep: 115, house: 26, market: 82, wall: 74, fortress: 100, tower: 58, well: 28, garden: 40, plaza: 44, clinic: 48, bakery: 52, granary: 70, farm: 66, fishery: 66, lumberyard: 65, theater: 72, school: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };
   const KIT = { keep: 'keep', fortress: 'fortress', house: 'house', market: 'market', wall: 'wallseg', tower: 'tower', well: 'well', garden: 'garden', plaza: 'plaza', clinic: 'clinic', bakery: 'bakery', granary: 'granary', farm: 'farm', fishery: 'fishery', lumberyard: 'lumberyard', theater: 'theater', school: 'school', chapel: 'chapel', workshop: 'workshop', loadingyard: 'granary', shipyard: 'dock' };
   for (const k of ['school', 'clinic', 'theater']) if (GLB[k]) KIT[k] = k; // own model when the owner's GLB exists
   const HOUSES = ['house', 'house_a', 'house_b'];
@@ -531,7 +531,13 @@ diffuseColor.rgb=base;
     const d = new THREE.Object3D(); let n = 0, m = 0;
     for (const p of pts) { d.position.set(p.x, hAt(p.x, p.z) - .3, p.z); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); d.updateMatrix(); posts.setMatrixAt(n++, d.matrix); }
     for (const [a, b] of segs) { const dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2; for (const hh of [2.3, 4.6]) { d.position.set(cx, hAt(cx, cz) + hh, cz); d.rotation.set(0, -Math.atan2(dz, dx), 0); d.scale.set(L, 1, 1); d.updateMatrix(); rails.setMatrixAt(m++, d.matrix); } }
-    posts.count = n; rails.count = m; g.add(posts, rails); return g;
+    posts.count = n; rails.count = m; g.add(posts, rails);
+    /* v0.92 gate: two tall posts, a beam and a small lantern where the fence has its opening */
+    for (let i = 0; i < pts.length; i++) if (pts[i].gap && !(i > 0 && pts[i - 1].gap)) { let j = i; while (j + 1 < pts.length && pts[j].gap) j++; const a = pts[i], b = pts[Math.min(j, pts.length - 1)], gm = new THREE.MeshStandardMaterial({ color: 0x5a3d20, roughness: 1 }), L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+      for (const q of [a, b]) { const po = new THREE.Mesh(new THREE.BoxGeometry(2.2, 11, 2.2), gm); po.position.set(q.x, hAt(q.x, q.z) + 5.2, q.z); po.castShadow = true; g.add(po); }
+      const bx = (a.x + b.x) / 2, bz = (a.z + b.z) / 2, bm = new THREE.Mesh(new THREE.BoxGeometry(L + 2.2, 1.4, 1.6), gm); bm.position.set(bx, hAt(bx, bz) + 10.6, bz); bm.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); bm.castShadow = true; g.add(bm);
+      const lm = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.4, 1.8), new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xff9a2a, emissiveIntensity: .9 })); lm.position.set(bx, hAt(bx, bz) + 8.6, bz); g.add(lm); }
+    return g;
   }
   function ringPts(cx, cz, r, step, gapA) { const pts = [], N = Math.max(8, Math.round(2 * Math.PI * r / step)); for (let i = 0; i <= N; i++) { const a = i / N * 6.2832; pts.push({ x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r, gap: Math.abs(Math.atan2(Math.sin(a - gapA), Math.cos(a - gapA))) < .12 }); } return pts; }
   function rectPts(cx, cz, hw, hh, step) { const pts = []; const edge = (x0, z0, x1, z1, gate) => { const L = Math.hypot(x1 - x0, z1 - z0), N = Math.max(1, Math.round(L / step)); for (let i = 0; i < N; i++) { const f = i / N; pts.push({ x: x0 + (x1 - x0) * f, z: z0 + (z1 - z0) * f, gap: !!gate && Math.abs(f - .5) < .09 }); } }; edge(cx - hw, cz - hh, cx + hw, cz - hh, true); edge(cx + hw, cz - hh, cx + hw, cz + hh); edge(cx + hw, cz + hh, cx - hw, cz + hh); edge(cx - hw, cz + hh, cx - hw, cz - hh); pts.push({ x: cx - hw, z: cz - hh, gap: false }); return pts; }
@@ -540,8 +546,8 @@ diffuseColor.rgb=base;
     const cur = fields.get(id); if (cur && cur.ty === ty) return;
     if (cur) { scene.remove(cur.g); fields.delete(id); }
     if (ty !== 'wheat' && ty !== 'corn' && ty !== 'animals') return;
-    if (ty === 'animals') { const ag = new THREE.Group(); ag.add(makeFence(ringPts(b.x, b.y + 8, 104, 7, -1.5708))); scene.add(ag); fields.set(id, { ty, g: ag, still: true }); return; }
-    const wheat = ty === 'wheat', nx = 13, nz = 8, sx = 7, sz = 7, ox = b.x - (nx - 1) * sx / 2, oz = b.y + 66, grp = new THREE.Group();
+    if (ty === 'animals') { const ag = new THREE.Group(); ag.add(makeFence(ringPts(b.x, b.y + 8, 66, 7, -1.5708))); scene.add(ag); fields.set(id, { ty, g: ag, still: true, zone: { x: b.x, y: b.y, r: 70 } }); return; }
+    const wheat = ty === 'wheat', nx = 8, nz = 5, sx = 7, sz = 7, ox = b.x - (nx - 1) * sx / 2, oz = b.y + 52, grp = new THREE.Group();
     const cy = hAt(b.x, oz + 16); if (cy < WL + 4) return;
     const soil = new THREE.Mesh(new THREE.BoxGeometry(nx * sx + 8, 1.4, nz * sz + 8), new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 })); soil.position.set(b.x, cy + .2, oz + (nz - 1) * sz / 2); soil.receiveShadow = true; grp.add(soil);
     const geo = new THREE.BoxGeometry(1.3, 1, 1.3); geo.translate(0, .5, 0); const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: wheat ? 0xe3bb45 : 0x5fa332, roughness: .85 }), nx * nz * 4); im.castShadow = true; im.receiveShadow = true;
@@ -552,8 +558,11 @@ diffuseColor.rgb=base;
       pole.position.set(sx0, cy + 8.5, sz0); arm.position.set(sx0, cy + 13, sz0); hat.position.set(sx0, cy + 18.4, sz0); body.position.set(sx0, cy + 10.5, sz0); for (const m of [pole, arm, hat, body]) { m.castShadow = true; grp.add(m); }
       const hay = new THREE.MeshStandardMaterial({ color: 0xd9b44f, roughness: 1 }); for (let q = 0; q < 2; q++) { const bale = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 6, 10), hay); bale.rotation.z = Math.PI / 2; bale.position.set(ox + nx * sx + 6, cy + 4.4 + q * 0, sz0 - 6 + q * 9); bale.castShadow = true; grp.add(bale); } }
     grp.add(makeFence(rectPts(b.x, oz + (nz - 1) * sz / 2, (nx * sx + 16) / 2, (nz * sz + 16) / 2, 7)));
-    grp.position.set(b.x, 0, oz + (nz - 1) * sz / 2); for (const ch of grp.children) { ch.position.x -= b.x; ch.position.z -= oz + (nz - 1) * sz / 2; } scene.add(grp); fields.set(id, { ty, g: grp, ph: id * 1.7 });
+    grp.position.set(b.x, 0, oz + (nz - 1) * sz / 2); for (const ch of grp.children) { ch.position.x -= b.x; ch.position.z -= oz + (nz - 1) * sz / 2; } scene.add(grp); fields.set(id, { ty, g: grp, ph: id * 1.7, zone: { x: b.x, y: oz + (nz - 1) * sz / 2 - 8, hw: (nx * sx + 16) / 2 + 8, hh: (nz * sz + 16) / 2 + 8 } });
   }
+  /* v0.92: no building inside a farm's field or animal pen; clicking the field selects its farm */
+  window.scFarmZoneHit = (type, p) => { for (const f of fields.values()) { const z = f.zone; if (!z) continue; if (z.r) { if (type !== 'road' && Math.hypot(p.x - z.x, p.y - z.y) < z.r) return true; } else if (Math.abs(p.x - z.x) < z.hw && Math.abs(p.y - z.y) < z.hh) return true; } return false; };
+  window.scInFarmZone = (id, p) => { const f = fields.get(id), z = f && f.zone; if (!z) return false; return z.r ? Math.hypot(p.x - z.x, p.y - z.y) < z.r : Math.abs(p.x - z.x) < z.hw && Math.abs(p.y - z.y) < z.hh; };
   function farmTick() {
     const now = performance.now(); if (now - herdAt < 1000) return; herdAt = now;
     const farms = new Map(); for (const e of reg.b.values()) { const b = e.b; if (b && b.type === 'farm' && b.hp > 0) farms.set(b.id, b); }
@@ -565,9 +574,9 @@ diffuseColor.rgb=base;
       const k = ['sheep', 'cow', 'chicken'][herdN++ % 3]; if (!GLB[k]) { herds.set(id, []); continue; }
       const n = k === 'cow' ? 2 : k === 'sheep' ? 3 : 4, h = []; const hash = (p, q) => { const s = Math.sin(p * 91.7 + q * 17.3) * 43758.5453; return s - Math.floor(s); };
       for (let i = 0; i < n; i++) for (let t = 0; t < 30; t++) {
-        const an = hash(i * 7 + id, t + 3) * 6.283, r = 58 + hash(t + 5, i * 3 + id) * 32, x = b.x + Math.cos(an) * r, z = b.y + 8 + Math.sin(an) * r;
+        const an = hash(i * 7 + id, t + 3) * 6.283, r = 40 + hash(t + 5, i * 3 + id) * 16, x = b.x + Math.cos(an) * r, z = b.y + 8 + Math.sin(an) * r;
         if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 5) continue;
-        let clear = true; for (const e of reg.b.values()) { const dx = x - e.root.position.x, dz = z - e.root.position.z, rr = 30 + (e.width || 60) * .5; if (dx * dx + dz * dz < rr * rr) { clear = false; break; } } if (!clear) continue;
+        let clear = true; for (const e of reg.b.values()) { if (e.b && e.b.id === id) continue; const dx = x - e.root.position.x, dz = z - e.root.position.z, rr = 30 + (e.width || 60) * .5; if (dx * dx + dz * dz < rr * rr) { clear = false; break; } } if (!clear) continue;
         const m = GLB[k].clone(), gU = gaitify(m); m.scale.setScalar(k === 'chicken' ? 7 : 9); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); m.position.set(x, hAt(x, z), z); scene.add(m);
         const a = { m, gU, gt: 0, k, x, z, hx: b.x, hz: b.y + 8, tx: x, tz: z, wait: hash(i, t) * 4, sp: k === 'chicken' ? 5 : 7, ph: hash(t, i) * 6.28, off: k === 'chicken' ? Math.PI : 0, farm: id }; fauna.list.push(a); h.push(a); break;
       }
@@ -580,14 +589,14 @@ diffuseColor.rgb=base;
     if (!fauna) { if (now - faunaTry > 1500) { faunaTry = now; try { faunaBuild(); } catch (e) { console.warn('animals skipped', e); faunaTry = now + 1e9; } } return; }
     const dt = Math.min(.1, (now - faunaLast) / 1000); faunaLast = now;
     const obs = []; for (const e of reg.b.values()) obs.push(e.root.position.x, e.root.position.z, 34 + (e.width || 60) * .5);
-    const blocked = (x, z) => { if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 4) return true; for (let j = 0; j < obs.length; j += 3) { const dx = x - obs[j], dz = z - obs[j + 1]; if (dx * dx + dz * dz < obs[j + 2] * obs[j + 2]) return true; } return false; };
+    const blocked = (x, z, own) => { if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 4) return true; for (let j = 0; j < obs.length; j += 3) { const dx = x - obs[j], dz = z - obs[j + 1]; if (own && Math.abs(obs[j] - own.hx) < 6 && Math.abs(obs[j + 1] - own.hz) < 6) continue; if (dx * dx + dz * dz < obs[j + 2] * obs[j + 2]) return true; } return false; };
     for (const a of fauna.list) {
       if (a.dead) { const age = now - a.deadAt; if ((age > 14000 || (a.meat <= 0 && age > 2500)) && a.m.visible) a.m.visible = false; if (age > 100000) { a.dead = false; a.hunted = false; a.sta = 5; a.x = a.hx; a.z = a.hz; a.tx = a.x; a.tz = a.z; a.m.visible = true; a.m.rotation.set(0, a.m.rotation.y, 0); a.m.position.set(a.x, hAt(a.x, a.z), a.z); } continue; }
       if (a.k === 'deer' && a.hunted && huntFlee(a, dt, blocked, now)) continue;
       const dx = a.tx - a.x, dz = a.tz - a.z, d = Math.hypot(dx, dz);
       if (a.wait > 0) a.wait -= dt;
-      else if (d < 3) { a.wait = 2 + Math.random() * 6; const ang = Math.random() * 6.283, rr = 25 + Math.random() * 70; a.tx = a.hx + Math.cos(ang) * rr; a.tz = a.hz + Math.sin(ang) * rr; if (blocked(a.tx, a.tz)) { a.tx = a.x; a.tz = a.z; } }
-      else { const st = Math.min(d, a.sp * dt), nx = a.x + dx / d * st, nz = a.z + dz / d * st; if (blocked(nx, nz)) { a.tx = a.x; a.tz = a.z; a.wait = 1; } else { a.x = nx; a.z = nz; turnTo(a, Math.atan2(dx, dz) + a.off, dt, 5); } }
+      else if (d < 3) { a.wait = 2 + Math.random() * 6; const ang = Math.random() * 6.283, rr = a.farm ? 40 + Math.random() * 14 : 25 + Math.random() * 70; a.tx = a.hx + Math.cos(ang) * rr; a.tz = a.hz + Math.sin(ang) * rr; if (blocked(a.tx, a.tz, a.farm ? a : null)) { a.tx = a.x; a.tz = a.z; } }
+      else { const st = Math.min(d, a.sp * dt), nx = a.x + dx / d * st, nz = a.z + dz / d * st; if (blocked(nx, nz, a.farm ? a : null)) { a.tx = a.x; a.tz = a.z; a.wait = 1; } else { a.x = nx; a.z = nz; turnTo(a, Math.atan2(dx, dz) + a.off, dt, 5); } }
       a.m.position.set(a.x, hAt(a.x, a.z) + (a.wait <= 0 && d >= 3 ? Math.abs(Math.sin(now * .012 + a.ph)) * .6 : 0), a.z);
     }
     for (const a of fauna.list) { if (a.dead) continue; const mv = Math.hypot(a.x - (a.lx === undefined ? a.x : a.lx), a.z - (a.lz === undefined ? a.z : a.lz)); a.lx = a.x; a.lz = a.z; const spd = mv / Math.max(dt, .001), tg = spd > 1.5 ? 1 : 0; a.ga = (a.ga || 0) + (tg - (a.ga || 0)) * Math.min(1, dt * 8); a.gt += dt * (5 + spd * .28); if (a.gU) { a.gU.uT.value = a.gt; a.gU.uA.value = a.ga; } }
