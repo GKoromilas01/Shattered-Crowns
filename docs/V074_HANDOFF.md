@@ -329,3 +329,6 @@ Crop fields: second instanced mesh (wheat ears / corn cobs), scarecrow and two h
 
 ## v0.90.0 (2026-12-03)
 Effects bus gain 2.2 -> 1.87 (-15%) in the audio graph (`effects.gain.value`). Proverbs every 6 min (EVERY=360, FIRST=60) with a round gold initials badge above the text (no portraits yet). Market sells Trade Goods automatically: each staffed, trade-access Market sells 1 basket per economy tick for 4 gold (cap 80), so farm trade goods turn into gold only with a Market. Tested: proverb badge (t_prov.py, ?proverbs=1). Sound level not auditioned (owner to judge).
+
+## v0.91.0 (2026-12-03)
+Fences: makeFence/ringPts/rectPts in game3d.js; wheat/corn fields get a rectangular fence with a gate gap on the farm side; Animal farms get a ring fence (r=104, gate at the north). Seasonal farm output (module near the bonus interval, index.html): autumn x1.25, winter x0.5 (x0.75 with a Granary), season read from #scCalendarBadge, a message on season change. Tested t_farm5.py (wheat field + fence screenshot, no errors). NOT tested: Animal farm ring fence, season multiplier over time.

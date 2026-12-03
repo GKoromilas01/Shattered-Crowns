@@ -522,11 +522,25 @@ diffuseColor.rgb=base;
   const herds = new Map(); let herdN = 0, herdAt = 0;
   /* v0.87: crop fields for Wheat / Cornfield farms (the type is chosen in the farm's own panel) */
   const fields = new Map();
+  /* v0.91: low wooden fence (posts + two rails) along a list of points, following the terrain */
+  function makeFence(pts) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: 0x7a5530, roughness: 1 });
+    const pg = new THREE.BoxGeometry(1.3, 6, 1.3); pg.translate(0, 3, 0); const rg = new THREE.BoxGeometry(1, .9, .9);
+    const segs = []; for (let i = 0; i + 1 < pts.length; i++) if (!pts[i].gap) segs.push([pts[i], pts[i + 1]]);
+    const posts = new THREE.InstancedMesh(pg, mat, pts.length), rails = new THREE.InstancedMesh(rg, mat, Math.max(1, segs.length * 2)); posts.castShadow = rails.castShadow = true;
+    const d = new THREE.Object3D(); let n = 0, m = 0;
+    for (const p of pts) { d.position.set(p.x, hAt(p.x, p.z) - .3, p.z); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); d.updateMatrix(); posts.setMatrixAt(n++, d.matrix); }
+    for (const [a, b] of segs) { const dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2; for (const hh of [2.3, 4.6]) { d.position.set(cx, hAt(cx, cz) + hh, cz); d.rotation.set(0, -Math.atan2(dz, dx), 0); d.scale.set(L, 1, 1); d.updateMatrix(); rails.setMatrixAt(m++, d.matrix); } }
+    posts.count = n; rails.count = m; g.add(posts, rails); return g;
+  }
+  function ringPts(cx, cz, r, step, gapA) { const pts = [], N = Math.max(8, Math.round(2 * Math.PI * r / step)); for (let i = 0; i <= N; i++) { const a = i / N * 6.2832; pts.push({ x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r, gap: Math.abs(Math.atan2(Math.sin(a - gapA), Math.cos(a - gapA))) < .12 }); } return pts; }
+  function rectPts(cx, cz, hw, hh, step) { const pts = []; const edge = (x0, z0, x1, z1, gate) => { const L = Math.hypot(x1 - x0, z1 - z0), N = Math.max(1, Math.round(L / step)); for (let i = 0; i < N; i++) { const f = i / N; pts.push({ x: x0 + (x1 - x0) * f, z: z0 + (z1 - z0) * f, gap: !!gate && Math.abs(f - .5) < .09 }); } }; edge(cx - hw, cz - hh, cx + hw, cz - hh, true); edge(cx + hw, cz - hh, cx + hw, cz + hh); edge(cx + hw, cz + hh, cx - hw, cz + hh); edge(cx - hw, cz + hh, cx - hw, cz - hh); pts.push({ x: cx - hw, z: cz - hh, gap: false }); return pts; }
   const ftOf = b => { try { return window.scFarmType ? window.scFarmType(b) : null; } catch (_) { return null; } };
   function fieldSync(id, b, ty) {
     const cur = fields.get(id); if (cur && cur.ty === ty) return;
     if (cur) { scene.remove(cur.g); fields.delete(id); }
-    if (ty !== 'wheat' && ty !== 'corn') return;
+    if (ty !== 'wheat' && ty !== 'corn' && ty !== 'animals') return;
+    if (ty === 'animals') { const ag = new THREE.Group(); ag.add(makeFence(ringPts(b.x, b.y + 8, 104, 7, -1.5708))); scene.add(ag); fields.set(id, { ty, g: ag, still: true }); return; }
     const wheat = ty === 'wheat', nx = 13, nz = 8, sx = 7, sz = 7, ox = b.x - (nx - 1) * sx / 2, oz = b.y + 66, grp = new THREE.Group();
     const cy = hAt(b.x, oz + 16); if (cy < WL + 4) return;
     const soil = new THREE.Mesh(new THREE.BoxGeometry(nx * sx + 8, 1.4, nz * sz + 8), new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 })); soil.position.set(b.x, cy + .2, oz + (nz - 1) * sz / 2); soil.receiveShadow = true; grp.add(soil);
@@ -537,6 +551,7 @@ diffuseColor.rgb=base;
     { const wood = new THREE.MeshStandardMaterial({ color: 0x6a4a2a, roughness: 1 }), sx0 = ox - 9, sz0 = oz + (nz - 1) * sz / 2, pole = new THREE.Mesh(new THREE.BoxGeometry(1.2, 17, 1.2), wood), arm = new THREE.Mesh(new THREE.BoxGeometry(13, 1.1, 1.1), wood), hat = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 5.5), new THREE.MeshStandardMaterial({ color: 0x2f2a22, roughness: 1 })), body = new THREE.Mesh(new THREE.BoxGeometry(5, 7, 3), new THREE.MeshStandardMaterial({ color: wheat ? 0x8a3b2c : 0x3b5f8a, roughness: .95 }));
       pole.position.set(sx0, cy + 8.5, sz0); arm.position.set(sx0, cy + 13, sz0); hat.position.set(sx0, cy + 18.4, sz0); body.position.set(sx0, cy + 10.5, sz0); for (const m of [pole, arm, hat, body]) { m.castShadow = true; grp.add(m); }
       const hay = new THREE.MeshStandardMaterial({ color: 0xd9b44f, roughness: 1 }); for (let q = 0; q < 2; q++) { const bale = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 6, 10), hay); bale.rotation.z = Math.PI / 2; bale.position.set(ox + nx * sx + 6, cy + 4.4 + q * 0, sz0 - 6 + q * 9); bale.castShadow = true; grp.add(bale); } }
+    grp.add(makeFence(rectPts(b.x, oz + (nz - 1) * sz / 2, (nx * sx + 16) / 2, (nz * sz + 16) / 2, 7)));
     grp.position.set(b.x, 0, oz + (nz - 1) * sz / 2); for (const ch of grp.children) { ch.position.x -= b.x; ch.position.z -= oz + (nz - 1) * sz / 2; } scene.add(grp); fields.set(id, { ty, g: grp, ph: id * 1.7 });
   }
   function farmTick() {
@@ -617,7 +632,7 @@ diffuseColor.rgb=base;
     const o = { type: 'move', x: best.x, y: best.y + 42 }; u.order = o; u.target = null; a.meat = Math.max(0, (a.meat || 0) - (share || 18)); u._meat = true; carries.push({ u, o, prop, t: 0, food: share || 18, to: best }); return true;
   }
   function carryTick() {
-    const now = performance.now(); for (const [, fl] of fields) { fl.g.rotation.z = Math.sin(now * .0016 + fl.ph) * .018; fl.g.rotation.x = Math.cos(now * .0013 + fl.ph) * .012; } /* v0.88: crops sway in the wind */
+    const now = performance.now(); for (const [, fl] of fields) { if (fl.still) continue; fl.g.rotation.z = Math.sin(now * .0016 + fl.ph) * .018; fl.g.rotation.x = Math.cos(now * .0013 + fl.ph) * .012; } /* v0.88: crops sway in the wind */
     const dt = Math.min(.1, (now - (carryTick.l || now)) / 1000); carryTick.l = now;
     for (let i = carries.length - 1; i >= 0; i--) {
       const c = carries[i], u = c.u; c.t += dt;
