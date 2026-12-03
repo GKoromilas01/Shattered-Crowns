@@ -7,3 +7,6 @@
 5. **2-3 different crop farms** (wheat etc.) that can grow larger on the map.
 6. **Open up the map; build the world map graphics** (world map screen is still to be designed).
 7. **New batch of graphics and animations** for many things (assistant to propose the list).
+
+## Owner idea 2026-12-03 22:45: resource variety
+Several different rock models and gold-ore models (a bit larger/smaller, different texture/structure), like the different trees. Also mining animation/effects when a worker digs (debris, sparks, dust). Candidate for a Meshy pilot plus code-side effects; test in-engine before generating many assets.
