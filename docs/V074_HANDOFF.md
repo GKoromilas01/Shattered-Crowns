@@ -289,3 +289,10 @@ Loading splash crown replaced with owner Leonardo image (shattered crown, assets
 ## v0.83.17 (3 Dec 2026)
 - Owner report: after one hit the hunter stopped and the deer stood still. Fix: hunt is cancelled only by a real player command (non-move order, or a move >80 from the deer); a game-made move near the deer is re-adopted; deer flee for 5 s after each hit even if the hunt list entry is lost (fleeFrom = last hitter); removal reasons logged in window.sc73Hunt.log. Verified headless: after a hit the deer moves away (dist 33→112), hunt stays active, no re-click.
 - Work sounds another 10% quieter (gain .342*nn^2+.018). No animal-death sound: the CC0 pack has no animal sounds, left out on purpose.
+
+## v0.83.18 (3 Dec 2026)
+- Quadruped legs without new assets: gaitify() clones each animal's material and bends the lower 40% of the mesh in a vertex shader (diagonal leg pairs swing with a per-animal clock; amplitude follows real speed; idle = still). Applies to deer, sheep, cow, horse, chicken. Verified: shader compiles, no console errors; visual quality of the swing NOT yet judged by the owner.
+- Smooth heading (turnTo) for wandering and fleeing animals; flee direction is persistent and sidesteps obstacles with a consistent turn, removing the zig-zag the owner saw.
+- Observed (not a bug): hunters cannot cross rivers, so a deer on the far bank is not reachable.
+- Still open: hunter with spear/bow (needs an asset), farm animals only near farms, harbour/water look (Sea of Conquest target), Meshy-rigged quadruped if the shader legs look poor.
+- ASSET_INVENTORY.md section 1 heading is outdated: the rigged characters ARE wired since 0.77.

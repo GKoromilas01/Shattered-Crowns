@@ -485,6 +485,19 @@ diffuseColor.rgb=base;
   }
   /* ---------- v0.83.10 ambient animals: cosmetic cows, sheep, chickens and deer that wander around the town (no gameplay effect) ---------- */
   let fauna = null, faunaTry = 0, faunaLast = 0; const hunts = [], puffs = [], hlog = []; let huntLast = 0, prevB = null, prevBAt = 0;
+  function turnTo(a, target, dt, rate) { let d = target - a.m.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); const st = rate * dt; a.m.rotation.y += Math.abs(d) < st ? d : Math.sign(d) * st; }
+  function gaitify(m) {
+    const U = { uT: { value: 0 }, uA: { value: 0 } };
+    m.traverse(o => {
+      if (!(o.isMesh && o.material && !Array.isArray(o.material))) return;
+      const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, h = b.max.y - b.min.y; if (!(h > 0)) return;
+      const ax = sx >= sz ? 'x' : 'z', sd = ax === 'x' ? 'z' : 'x', belly = (b.min.y + h * .4).toFixed(4), lh = (h * .4).toFixed(4), amp = ((ax === 'x' ? sx : sz) * .09).toFixed(4), lift = (h * .05).toFixed(4);
+      const mat = o.material.clone();
+      mat.onBeforeCompile = sh => { sh.uniforms.uT = U.uT; sh.uniforms.uA = U.uA; sh.vertexShader = 'uniform float uT;\nuniform float uA;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat lw = clamp((' + belly + ' - position.y) / ' + lh + ', 0.0, 1.0); lw = lw * lw * (3.0 - 2.0 * lw);\nfloat gp = (position.' + ax + ' > 0.0 ? 0.0 : 3.1416) + (position.' + sd + ' > 0.0 ? 0.0 : 1.5708);\ntransformed.' + ax + ' += sin(uT + gp) * uA * lw * ' + amp + ';\ntransformed.y += max(0.0, cos(uT + gp)) * uA * lw * ' + lift + ';'); };
+      mat.customProgramCacheKey = () => 'gait' + ax + belly + amp; o.material = mat;
+    });
+    return U;
+  }
   function faunaBuild() {
     const kinds = ['cow', 'sheep', 'chicken', 'deer', 'horse'].filter(k => GLB[k]); if (!kinds.length || !reg.b.size) return;
     let cx = 0, cz = 0, c = 0; for (const e of reg.b.values()) { cx += e.root.position.x; cz += e.root.position.z; c++; } cx /= c; cz /= c;
@@ -496,9 +509,9 @@ diffuseColor.rgb=base;
         for (let t = 0; t < 30; t++) {
           const a = hash(i * 7 + k.length, t + 3) * 6.283, r = r0 + hash(t + 5, i * 3 + k.length) * (r1 - r0), x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
           if (x < 80 || z < 80 || x > W - 80 || z > H - 80 || hAt(x, z) < WL + 5) continue;
-          const m = GLB[k].clone(); m.scale.setScalar(k === 'chicken' ? 7 : 9); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+          const m = GLB[k].clone(); const gU = gaitify(m); m.scale.setScalar(k === 'chicken' ? 7 : 9); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
           m.position.set(x, hAt(x, z), z); scene.add(m);
-          list.push({ m, k, x, z, hx: x, hz: z, tx: x, tz: z, wait: hash(i, t) * 4, sp: k === 'chicken' ? 5 : k === 'deer' ? 12 : 7, ph: hash(t, i) * 6.28, off: k === 'chicken' ? Math.PI : k === 'deer' ? -Math.PI / 2 : k === 'horse' ? Math.PI / 2 : 0 });
+          list.push({ m, gU, gt: 0, k, x, z, hx: x, hz: z, tx: x, tz: z, wait: hash(i, t) * 4, sp: k === 'chicken' ? 5 : k === 'deer' ? 12 : 7, ph: hash(t, i) * 6.28, off: k === 'chicken' ? Math.PI : k === 'deer' ? -Math.PI / 2 : k === 'horse' ? Math.PI / 2 : 0 });
           break;
         }
       }
@@ -517,9 +530,10 @@ diffuseColor.rgb=base;
       const dx = a.tx - a.x, dz = a.tz - a.z, d = Math.hypot(dx, dz);
       if (a.wait > 0) a.wait -= dt;
       else if (d < 3) { a.wait = 2 + Math.random() * 6; const ang = Math.random() * 6.283, rr = 25 + Math.random() * 70; a.tx = a.hx + Math.cos(ang) * rr; a.tz = a.hz + Math.sin(ang) * rr; if (blocked(a.tx, a.tz)) { a.tx = a.x; a.tz = a.z; } }
-      else { const st = Math.min(d, a.sp * dt), nx = a.x + dx / d * st, nz = a.z + dz / d * st; if (blocked(nx, nz)) { a.tx = a.x; a.tz = a.z; a.wait = 1; } else { a.x = nx; a.z = nz; a.m.rotation.y = Math.atan2(dx, dz) + a.off; } }
+      else { const st = Math.min(d, a.sp * dt), nx = a.x + dx / d * st, nz = a.z + dz / d * st; if (blocked(nx, nz)) { a.tx = a.x; a.tz = a.z; a.wait = 1; } else { a.x = nx; a.z = nz; turnTo(a, Math.atan2(dx, dz) + a.off, dt, 5); } }
       a.m.position.set(a.x, hAt(a.x, a.z) + (a.wait <= 0 && d >= 3 ? Math.abs(Math.sin(now * .012 + a.ph)) * .6 : 0), a.z);
     }
+    for (const a of fauna.list) { if (a.dead) continue; const mv = Math.hypot(a.x - (a.lx === undefined ? a.x : a.lx), a.z - (a.lz === undefined ? a.z : a.lz)); a.lx = a.x; a.lz = a.z; const spd = mv / Math.max(dt, .001), tg = spd > 1.5 ? 1 : 0; a.ga = (a.ga || 0) + (tg - (a.ga || 0)) * Math.min(1, dt * 8); a.gt += dt * (5 + spd * .28); if (a.gU) { a.gU.uT.value = a.gt; a.gU.uA.value = a.ga; } }
   }
   /* ---------- v0.83.13 working nodes shake and announce each hit (the audio controller listens to sc-work-hit) ---------- */
   let curNodes = null; const shakeAt = new Map(), hitAt = new Map();
@@ -566,10 +580,12 @@ diffuseColor.rgb=base;
     if (nd >= 95) return false;
     const base = nu.speed || 40; let sp; if (a.sta > 0) { a.sta -= dt; sp = base * .85; } else sp = base * .4;
     const dx = a.x - nu.x, dz = a.z - nu.y, d = Math.max(1, Math.hypot(dx, dz)), ux = dx / d, uz = dz / d;
-    let mx = ux, mz = uz, nx = a.x + mx * sp * dt, nz = a.z + mz * sp * dt;
-    if (blocked(nx, nz)) { mx = -uz; mz = ux; nx = a.x + mx * sp * dt; nz = a.z + mz * sp * dt; if (blocked(nx, nz)) { mx = uz; mz = -ux; nx = a.x + mx * sp * dt; nz = a.z + mz * sp * dt; if (blocked(nx, nz)) return true; } }
-    a.x = nx; a.z = nz; a.tx = nx; a.tz = nz; a.wait = 1; a.m.rotation.y = Math.atan2(mx, mz) + a.off;
-    a.m.position.set(a.x, hAt(a.x, a.z) + Math.abs(Math.sin(now * .02 + a.ph)) * 1.4, a.z); a.m.rotation.x = Math.sin(now * .02 + a.ph) * .1;
+    if (a.hvx === undefined) { a.hvx = ux; a.hvz = uz; }
+    const kk = Math.min(1, dt * 4); a.hvx += (ux - a.hvx) * kk; a.hvz += (uz - a.hvz) * kk; { const hl = Math.max(1e-3, Math.hypot(a.hvx, a.hvz)); a.hvx /= hl; a.hvz /= hl; }
+    let mx = a.hvx, mz = a.hvz, nx = a.x + mx * sp * dt, nz = a.z + mz * sp * dt, ok = !blocked(nx, nz);
+    if (!ok) { const sg = a.tsg || (a.tsg = Math.random() < .5 ? 1 : -1); for (const t of [.7, 1.4, 2.1]) { const c = Math.cos(t * sg), s = Math.sin(t * sg), x2 = a.hvx * c - a.hvz * s, z2 = a.hvx * s + a.hvz * c; nx = a.x + x2 * sp * dt; nz = a.z + z2 * sp * dt; if (!blocked(nx, nz)) { mx = x2; mz = z2; a.hvx = x2; a.hvz = z2; ok = true; break; } } if (!ok) return true; }
+    a.x = nx; a.z = nz; a.tx = nx; a.tz = nz; a.wait = 1; turnTo(a, Math.atan2(mx, mz) + a.off, dt, 9);
+    a.m.position.set(a.x, hAt(a.x, a.z) + Math.abs(Math.sin(now * .02 + a.ph)) * 1.4, a.z);
     if (now - (a.dustAt || 0) > 260) { a.dustAt = now; dust(a.x, a.z, 1); }
     return true;
   }

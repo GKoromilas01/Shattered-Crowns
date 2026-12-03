@@ -1,7 +1,7 @@
 # Shattered Crowns — ASSET INVENTORY (owner-made assets that must NOT be forgotten)
 Written 1 Dec 2026 after the owner (rightly) found that Claude had lost track of animated characters. Claude AND Codex: read this before saying "we don't have X". Paths are relative to the repo root. If you add or find an asset, update this file in the same commit.
 
-## 1. ANIMATED CHARACTERS (Meshy, rigged, Mixamo animations) — NOT WIRED INTO THE GAME YET
+## 1. ANIMATED CHARACTERS (Meshy, rigged, Mixamo animations) — WIRED since v0.77 (see V074_HANDOFF)
 Folder: `assets/v073/glb-people-pending/src/` (9-13 MB each, textures embedded; full-size sources, need optimizing before embedding). Git history has the "Add/Update rigged ..." commits (38ec671, 4efbda3, c911bc4, 48688d2, b0ab361, 3f9c1a3, bd8d152).
 | File | Animations inside |
 |---|---|
