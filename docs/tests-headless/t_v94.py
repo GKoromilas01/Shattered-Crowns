@@ -1,0 +1,93 @@
+"""Local integration/controls check. Usage: python t_v94.py URL [baseline]."""
+import json
+import sys
+from playwright.sync_api import sync_playwright
+
+URL = sys.argv[1]
+BASELINE = len(sys.argv) > 2 and sys.argv[2] == 'baseline'
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=[
+        '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    page = browser.new_page(viewport={'width': 1366, 'height': 768})
+    page.set_default_timeout(120000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)[:250]))
+    page.goto(URL, timeout=240000)
+    page.wait_for_selector('#sc50Entry')
+    print('loaded', flush=True)
+    if not BASELINE:
+        page.evaluate('window.sc74OpenStartSettings()')
+        box = page.locator('#sc74StartSettings')
+        box.locator('[data-sc94-lite]').check()
+        box.locator('[data-sc94-fps]').select_option('20')
+        assert page.evaluate('sc94Performance.options()') == {'lite': True, 'fps': 20}
+        box.locator('[data-q="high"]').click()
+        assert page.evaluate('sc94Performance.options().lite') is False
+        box.locator('[data-sc94-lite]').check()
+        box.locator('#sc74StartClose').click()
+        print('settings: light/20, manual High override, light enabled again', flush=True)
+    # Do not let the headless GPU spend a minute drawing the title screen at High.
+    page.evaluate("sc71Display.setQuality('low')")
+    if not BASELINE:
+        page.evaluate('sc94Performance.setLite(true)')
+    page.fill('#sc50PlayerName', 'Performance tester')
+    for selector in ['#sc50New', '#sc50Enter', '[data-continent=aurelia]',
+                     '[data-kingdom=marches]', '#scAtlasIdentity', '[data-world-place=brookstead]']:
+        page.click(selector)
+    page.evaluate("document.getElementById('scIdentityStart').click()")
+    page.wait_for_function("sc73?.status().state === 'ready' && sc73.debug()?.reg.u.size > 0", timeout=240000)
+    page.wait_for_function('performance.now() > sc73.debug().t[6] + 1000', timeout=180000)
+    print('city ready', flush=True)
+    # Pause the simulation to keep people stable while testing camera/selection.
+    page.evaluate("if(!scCitySave.status().paused)document.getElementById('sc154Pause').click()")
+    if not BASELINE:
+        profile = page.evaluate("({shadows:sc73.debug().renderer.shadowMap.enabled, ratio:sc94Performance.profile('low').pixelRatio})")
+        assert profile == {'shadows': False, 'ratio': 0.65}, profile
+    # Reproduce the actual film path, not a fake playing-video flag.
+    page.evaluate("window.__drawCalls=0;window.__frameOriginal=sc73.frame;sc73.frame=function(...args){__drawCalls++;return __frameOriginal.apply(this,args)};sc62Scenes.play(sc62Scenes.types()[0])")
+    page.wait_for_selector('#sc62Scene video')
+    page.wait_for_function("document.querySelector('#sc62Scene video').currentTime > .1")
+    page.evaluate("document.querySelector('#sc62Scene video').pause()")
+    page.evaluate('window.__drawCalls=0')
+    page.wait_for_timeout(2500)
+    film = page.evaluate("({draws:__drawCalls,time:document.querySelector('#sc62Scene video')?.currentTime,quality:document.querySelector('#sc62Scene video')?.getVideoPlaybackQuality?.().toJSON?.()||null})")
+    print('film (paused on a decoded frame)', json.dumps(film), flush=True)
+    if BASELINE:
+        assert film['draws'] > 0, film
+    else:
+        assert film['draws'] == 0, film
+    page.evaluate('sc62Scenes.cancel()')
+    page.wait_for_function('__drawCalls > 0')
+    page.evaluate("document.getElementById('sc88Later')?.click()")
+    # Bring a known worker into view; use screen projection, not assumed map coords.
+    page.evaluate("window.__worker=scRTSUnits.find(u=>u.team===0&&u.type==='worker');sc73.focus(__worker.x,__worker.y)")
+    page.wait_for_timeout(2000)
+    before = page.evaluate('sc73.debug().t.slice(0,2)')
+    ground = page.evaluate("""(()=>{const people=scRTSUnits.filter(u=>u.team===0).map(u=>sc73Screen(u.x,u.y)).filter(Boolean);for(const y of [230,300,450,550])for(const x of [230,350,500,850,1050,1200]){if(document.elementFromPoint(x,y)?.closest('main')&&sc73.debug().groundAt(x,y)&&people.every(p=>Math.hypot(p.x-x,p.y-y)>100))return{x,y}}throw Error('No empty ground for pan test')})()""")
+    print('control ground', ground, flush=True)
+    def drag(x0, y0, x1, y1, button=0, shift=False):
+        # Dispatch to the real viewport listener without dozens of CDP roundtrips
+        # through a slow software GPU. Projection/selection still use the real city.
+        page.evaluate('''a=>{const el=document.getElementById('field'),buttons=a.button===2?2:1;
+          const send=(type,x,y,down)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',clientX:x,clientY:y,button:a.button,buttons:down?buttons:0,shiftKey:a.shift}));
+          send('pointerdown',a.x0,a.y0,true);send('pointermove',a.x1,a.y1,true);send('pointerup',a.x1,a.y1,false)}''',
+          dict(x0=x0,y0=y0,x1=x1,y1=y1,button=button,shift=shift))
+    drag(ground['x'], ground['y'], ground['x']+100, ground['y']+30)
+    after = page.evaluate('sc73.debug().t.slice(0,2)')
+    assert before != after, (before, after)
+    # Focus again and draw a Shift-selection around the visible worker.
+    page.evaluate('sc73.focus(__worker.x,__worker.y)')
+    page.wait_for_timeout(2000)
+    pt = page.evaluate('sc73Screen(__worker.x,__worker.y)')
+    before = page.evaluate('sc73.debug().t.slice(0,2)')
+    drag(pt['x']-55, pt['y']-70, pt['x']+55, pt['y']+50, shift=True)
+    page.wait_for_timeout(700)
+    selection = page.evaluate('scRTSSelected.map(u=>u.id)')
+    assert page.evaluate('__worker.id') in selection, {'point': pt, 'selected': selection}
+    assert page.evaluate('sc73.debug().t.slice(0,2)') == before
+    before = page.evaluate('sc73.debug().goal.yaw')
+    drag(330,300,450,320,button=2)
+    assert page.evaluate('sc73.debug().goal.yaw') != before
+    print('PASS: pan, Shift selection, right rotation, film map suppression/resume', flush=True)
+    assert not errors, errors
+    browser.close()

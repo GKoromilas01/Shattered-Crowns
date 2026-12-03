@@ -169,6 +169,10 @@ diffuseColor.rgb=base;
   const rockGeo = new IcosahedronGeometry(1, 1); { const p = rockGeo.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.82 + 0.3 * Math.abs(Math.sin(i * 12.9898)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .75, p.getZ(i) * k); } rockGeo.computeVertexNormals(); }
   const rockMat = new MeshStandardMaterial({ color: 0x9a9a94, roughness: .95, flatShading: true }), goldMat = new MeshStandardMaterial({ color: 0xe0b23c, roughness: .35, metalness: .7, emissive: 0x3a2a05, flatShading: true });
   const stumpGeo = new THREE.CylinderGeometry(4, 5, 4, 8);
+  const jag = (geo, amt, seed) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + amt * (Math.sin(i * 12.9898 + seed) * .5 + Math.sin(i * 78.233 + seed * 2) * .5); p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k); } geo.computeVertexNormals(); return geo; };
+  const slabGeo = jag(new THREE.BoxGeometry(1, 1, 1, 3, 1, 3), .18, 3), spireGeo = jag(new THREE.ConeGeometry(1, 1, 6, 3), .22, 7);
+  const rockMats = [rockMat, new MeshStandardMaterial({ color: 0x8d8478, roughness: 1, flatShading: true }), new MeshStandardMaterial({ color: 0x7a838d, roughness: .9, flatShading: true })];
+  const goldMats = [goldMat, new MeshStandardMaterial({ color: 0xf2cc55, roughness: .3, metalness: .75, emissive: 0x4a3608, flatShading: true }), new MeshStandardMaterial({ color: 0xc98f2a, roughness: .4, metalness: .65, emissive: 0x2e1f04, flatShading: true })];
   function nodeObj(n) { const g = nodeObj0(n); if (n.type === 'gold' && n.amount > 0) g.add(goldGlow()); if (n.type === 'tree' && n.amount > 0) { const rg = new THREE.Mesh(new THREE.RingGeometry(10, 12.5, 28), new THREE.MeshBasicMaterial({ color: 0xf2dc8c, transparent: true, opacity: .6, depthWrite: false, side: THREE.DoubleSide })); rg.rotation.x = -Math.PI / 2; rg.position.y = .6; rg.renderOrder = 2; g.add(rg); } /* v0.82.3: ring marks the trees workers can cut; the rest of the forest is scenery */ return g; }
   let glowTex = null; function goldGlow() { if (!glowTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(255,225,110,.95)'); gr.addColorStop(.35, 'rgba(255,200,60,.45)'); gr.addColorStop(1, 'rgba(255,190,40,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); glowTex = new CanvasTexture(c); glowTex.colorSpace = SRGBColorSpace; } const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.set(46, 46, 1); sp.position.y = 16; return sp; }
   function nodeObj0(n) {
@@ -177,9 +181,14 @@ diffuseColor.rgb=base;
     if (n.type === 'tree') {
       const ti = Math.abs(Math.round(n.x + n.y)) % 3, gl = GLB['tree_' + ['oak', 'birch', 'pine'][ti]]; const m = gl ? gl.clone() : new Mesh(trees[ti], MAT.foliage); const s = gl ? .9 + (Math.abs(Math.round(n.x * 7 + n.y)) % 5) * .05 : 8.5 + (Math.abs(Math.round(n.x * 7 + n.y)) % 5) * .5; m.scale.setScalar(s); m.rotation.y = n.x; m.castShadow = true; m.receiveShadow = true; g.add(m);
     } else {
-      const m = new Mesh(rockGeo, rockMat); m.scale.set(15, 12, 13); m.position.y = 5; m.castShadow = true; m.receiveShadow = true; g.add(m);
-      const m2 = new Mesh(rockGeo, rockMat); m2.scale.set(8, 6, 8); m2.position.set(12, 2.5, 4); m2.castShadow = true; g.add(m2);
-      if (n.type === 'gold') for (const [x, z, s] of [[-4, 6, 4.2], [3, 8, 3.4], [-9, 1, 3], [5, -3, 3.6]]) { const gm = new Mesh(rockGeo, goldMat); gm.scale.set(s, s * .9, s); gm.position.set(x, 8 + z * .2, z); gm.castShadow = true; g.add(gm); }
+      /* v0.93: four rock shapes x three tints x several sizes, three gold-vein layouts x three golds, chosen from the node position */
+      const hv = Math.abs(Math.round(n.x * 13 + n.y * 7)), v = hv % 4, big = .8 + (hv % 7) * .09, rm = rockMats[(hv >> 2) % 3];
+      const add = (geo, mat, sx, sy, sz, x, y, z, ry) => { const m = new Mesh(geo, mat); m.scale.set(sx * big, sy * big, sz * big); m.position.set(x * big, y * big, z * big); m.rotation.y = ry || 0; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+      if (v === 0) { add(rockGeo, rm, 15, 12, 13, 0, 5, 0); add(rockGeo, rm, 8, 6, 8, 12, 2.5, 4); }
+      else if (v === 1) { add(slabGeo, rm, 17, 7, 12, 0, 3.4, 0, hv); add(rockGeo, rm, 6, 5, 6, -13, 2.2, 5); add(rockGeo, rm, 5, 4, 5, 11, 2, -7); }
+      else if (v === 2) { add(spireGeo, rm, 9, 22, 9, 0, 10, 0, hv); add(spireGeo, rm, 6, 13, 6, 10, 6, 5, hv + 1); add(rockGeo, rm, 7, 5, 7, -9, 2.4, 6); }
+      else { add(rockGeo, rm, 12, 10, 12, -4, 4, 0); add(rockGeo, rm, 10, 8, 9, 9, 3.4, 5); add(rockGeo, rm, 7, 6, 7, 2, 2.6, -10); add(rockGeo, rm, 4, 3, 4, -14, 1.6, 7); }
+      if (n.type === 'gold') { const gmat = goldMats[hv % 3], lay = [[[-4, 6, 4.2], [3, 8, 3.4], [-9, 1, 3], [5, -3, 3.6]], [[0, 7, 5.2], [8, 4, 3], [-8, 5, 2.6]], [[-6, 7, 3.2], [-1, 9, 3.8], [5, 7, 3], [9, 2, 2.6], [-10, 2, 2.4]]][(hv >> 1) % 3]; for (const [x, z, s] of lay) { const gm = new Mesh(rockGeo, gmat); gm.scale.set(s, s * .9, s); gm.position.set(x, 8 + z * .2, z); gm.castShadow = true; g.add(gm); } }
     }
     return g;
   }
@@ -336,8 +345,11 @@ diffuseColor.rgb=base;
     else if (vp.scrollLeft !== lastSL || vp.scrollTop !== lastST || v.scale !== lastScale) { pushScroll(v); v = view(); } // the 3D camera owns the view; the game's own scroll (minimap frame) just follows it
     captureGround(s, ctx); if (groundKey) buildHeights(s); if (groundKey && skirtRef && !skirtRef.done && heightsKey) { refreshSkirt(); skirtRef.done = true; }
     if (heightsKey && skirtRef && skirtRef.key !== heightsKey) { refreshSkirt(); skirtRef.key = heightsKey; }
-    const qual = (window.sc71Effective && window.sc71Effective()) || 'high'; if (qual !== lastQual) { lastQual = qual; decorSetQ(qual); sun.castShadow = true; terrain.receiveShadow = true; if (skirtRef) skirtRef.mesh.receiveShadow = true; const ms = qual === 'high' ? 4096 : 1024; sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } cv.width = 0; }
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * ({ high: 1, medium: .9, low: .8 }[qual] || 1), pw = Math.round(v.vw * dpr), ph = Math.round(v.vh * dpr);
+    const qual = (window.sc71Effective && window.sc71Effective()) || 'high';
+    const display = window.sc94Performance?.profile(qual) || {lite: false, shadows: true, pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5) * ({high: 1, medium: .9, low: .8}[qual] || 1)};
+    const displayKey = qual + ':' + display.lite;
+    if (displayKey !== lastQual) { lastQual = displayKey; decorSetQ(display.lite ? 'low' : qual); renderer.shadowMap.enabled = display.shadows; sun.castShadow = display.shadows; terrain.receiveShadow = display.shadows; if (skirtRef) skirtRef.mesh.receiveShadow = display.shadows; const ms = qual === 'high' ? 4096 : 1024; sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } cv.width = 0; }
+    const dpr = display.pixelRatio, pw = Math.round(v.vw * dpr), ph = Math.round(v.vh * dpr);
     if (cv.width !== pw || cv.height !== ph) renderer.setSize(v.vw, v.vh, false), renderer.setPixelRatio(1), renderer.setSize(pw, ph, false);
     cv.style.width = v.vw + 'px'; cv.style.height = v.vh + 'px'; cv.style.left = v.vr.left + 'px'; cv.style.top = v.vr.top + 'px';
     rig.yaw += (goal.yaw - rig.yaw) * .25; rig.pitch += (goal.pitch - rig.pitch) * .25; if (Math.abs(goal.yaw - rig.yaw) < 1e-4) rig.yaw = goal.yaw;
@@ -616,7 +628,7 @@ diffuseColor.rgb=base;
       const tg = o.target, ix = s.nodes.findIndex(n => n.x === tg.x && n.y === tg.y), nd = ix >= 0 ? s.nodes[ix] : null; if (!nd || !(nd.amount > 0)) continue;
       if (Math.hypot(u.x - nd.x, u.y - nd.y) > (nd.radius || 20) + 26) continue;
       const k = ix; shakeAt.set(k, now);
-      if (now - (hitAt.get(k) || 0) > 950) { hitAt.set(k, now); const near = clamp(1 - Math.hypot((tx || 0) - nd.x, (ty || 0) - nd.y) / 650, 0, 1); window.dispatchEvent(new CustomEvent('sc-work-hit', { detail: { type: nd.type, near } })); }
+      if (now - (hitAt.get(k) || 0) > 950) { hitAt.set(k, now); const near = clamp(1 - Math.hypot((tx || 0) - nd.x, (ty || 0) - nd.y) / 650, 0, 1); window.dispatchEvent(new CustomEvent('sc-work-hit', { detail: { type: nd.type, near } })); try { hitFx(nd); } catch (_) { } }
     }
     for (const [k, e] of reg.n) {
       const t = shakeAt.get(k), on = t !== undefined && now - t < 450; if (!on && !e.shaking) continue;
@@ -628,7 +640,12 @@ diffuseColor.rgb=base;
   }
 /* ---------- v0.83.15 deer hunting: right-click a deer with workers selected; deer flee, tire, and a kill gives food ---------- */
   function dust(x, z, n) { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new SphereGeometry(1.6, 6, 5), new THREE.MeshBasicMaterial({ color: 0xcbb98f, transparent: true, opacity: .5, depthWrite: false })); m.position.set(x + (Math.random() - .5) * 6, hAt(x, z) + 1, z + (Math.random() - .5) * 6); scene.add(m); puffs.push({ m, t: 0, vy: 6 + Math.random() * 4, vx: (Math.random() - .5) * 8, vz: (Math.random() - .5) * 8 }); } }
-  function puffTick() { const now = performance.now(), dt = Math.min(.1, (now - (puffTick.l || now)) / 1000); puffTick.l = now; for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]; p.t += dt; p.m.position.x += p.vx * dt; p.m.position.z += p.vz * dt; p.m.position.y += p.vy * dt * .5; const k = p.t / .9; p.m.scale.setScalar(1 + k * 2.2); p.m.material.opacity = .5 * Math.max(0, 1 - k); if (k >= 1) { scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); puffs.splice(i, 1); } } }
+  /* v0.93: chips fly off a rock / gold vein / tree each time a worker's tool hits it */
+  const chips = [], chipGeo = new THREE.BoxGeometry(1, 1, 1);
+  const chipCol = { gold: 0xffd45a, tree: 0x8a6a3a }, chipMats = {};
+  function hitFx(nd) { const x = nd.x, z = nd.y + 6, y = hAt(x, z) + (nd.type === 'tree' ? 9 : 7), ty = nd.type === 'gold' ? 'gold' : nd.type === 'tree' ? 'tree' : 'stone', N = ty === 'gold' ? 10 : 7; const col = chipCol[ty] || 0x8d8d86; for (let i = 0; i < N; i++) { const mat = new THREE.MeshBasicMaterial({ color: ty === 'gold' && i % 2 ? 0xfff0a0 : col, transparent: true, depthWrite: false }); const m = new THREE.Mesh(chipGeo, mat), s = .7 + Math.random() * 1.1; m.scale.set(s, s * (ty === 'tree' ? 2.2 : 1), s); m.position.set(x + (Math.random() - .5) * 6, y, z + (Math.random() - .5) * 6); scene.add(m); chips.push({ m, t: 0, ttl: .65 + Math.random() * .4, vx: (Math.random() - .5) * 30, vy: 16 + Math.random() * 16, vz: (Math.random() - .5) * 30, sp: (Math.random() - .5) * 14 }); } if (ty !== 'tree') dust(x, z, 2); }
+  function chipTick(dt) { for (let i = chips.length - 1; i >= 0; i--) { const c = chips[i]; c.t += dt; c.vy -= 70 * dt; c.m.position.x += c.vx * dt; c.m.position.y += c.vy * dt; c.m.position.z += c.vz * dt; c.m.rotation.x += c.sp * dt; c.m.rotation.z += c.sp * dt * .7; c.m.material.opacity = Math.max(0, 1 - c.t / c.ttl); if (c.t >= c.ttl) { scene.remove(c.m); c.m.material.dispose(); chips.splice(i, 1); } } }
+  function puffTick() { const now = performance.now(), dt = Math.min(.1, (now - (puffTick.l || now)) / 1000); puffTick.l = now; chipTick(dt); for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]; p.t += dt; p.m.position.x += p.vx * dt; p.m.position.z += p.vz * dt; p.m.position.y += p.vy * dt * .5; const k = p.t / .9; p.m.scale.setScalar(1 + k * 2.2); p.m.material.opacity = .5 * Math.max(0, 1 - k); if (k >= 1) { scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); puffs.splice(i, 1); } } }
   function huntStart(a, workers) {
     let n = 0; for (const u of workers.slice(0, 3)) { const old = hunts.findIndex(h => h.u === u); if (old >= 0) hunts.splice(old, 1); const o = { type: 'move', x: a.x, y: a.z }; u.order = o; u.target = null; hunts.push({ u, a, o, t: 0, hitAt: 0 }); n++; }
     a.hunted = true; if (a.sta === undefined || a.sta <= 0) a.sta = 4; if (a.hp === undefined) a.hp = 3; try { window.scHuntMsg && window.scHuntMsg(n + ' worker(s) are hunting the deer. It takes 3 hits.'); } catch (_) { }
@@ -689,7 +706,7 @@ diffuseColor.rgb=base;
     }
   }
   function setVisible(vis) { cv.style.display = vis ? 'block' : 'none'; ov.style.display = vis ? 'block' : 'none'; field.style.opacity = vis ? '0' : ''; syncUi(); }
-  window.sc73HeightAt = hAt; window.sc73Hunt = { fauna: () => fauna, hunts, log: hlog, herds, carries, fields };
+  window.sc73HeightAt = hAt; window.sc73Hunt = { fauna: () => fauna, hunts, log: hlog, herds, carries, fields, nodes: () => curNodes, hitFx };
   window.sc73Screen = (x, y) => { const v = view(), p = proj(x, hAt(x, y), y, v); return p ? { x: v.vr.left + p.x, y: v.vr.top + p.y } : null; };
   return { frame, focus(x, y) { tx = clamp(x, 0, W); ty = clamp(y, 0, H); userMoved = true; }, setVisible, dispose() { clearInterval(uiTimer); for (const t of EVT) vp.removeEventListener(t, onEv, true); ui.remove(); ov.remove(); field.style.opacity = ''; renderer.dispose(); cv.remove(); }, stats: () => ({ b: reg.b.size, n: reg.n.size, u: reg.u.size, s: reg.s.size }), renderer, debug: { rmc, U, gcv, ovc, field, get t() { return [tx, ty, lastSL, lastST, lastScale, centredOn, initUntil, performance.now()]; }, reg, rig, goal, scene, renderer, hAt, groundAt: (x, y) => groundAt(x, y, view()), cam } };
 }

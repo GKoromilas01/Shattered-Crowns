@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "version": "0.94.0",
+  "state": "local candidate, not published",
+  "base_git": "c42c8600a13d1f25124fa7858b0328fb0b24dbf2",
+  "owner_zip_sha256": "f838c8904a9ea4df0c0e658841c15cb1d4ff65429480488807b37b052be788e4",
+  "candidate_zip_sha256": "286923fbf8002d4d774a91cbdd71de93fcfd42ba1cdf630c2270450774b63c14",
+  "node_tests": {
+    "passed": 31,
+    "failed": 0,
+    "command": "node --test --test-isolation=none tests/performance-v094.test.cjs tests/join-web-v094.test.cjs tests/pipeline.test.cjs"
+  },
+  "python_tests": {
+    "passed": 3,
+    "failed": 0,
+    "command": "python tests/split_media_v094_test.py"
+  },
+  "browser": {
+    "baseline": "Original 0.93 draws map during real scene film; pan/Shift selection/right rotation passed with real mouse input.",
+    "candidate": "Real film decodes/plays; 0 background map calls during held film; drawing resumes after close. Optional mode has shadows disabled and pixel ratio0.65. Pan/Shift selection/right rotation passed using PointerEvents on real field handlers.",
+    "settings": "Recommendation does not apply itself; Apply changes profile; manual High exits Light immediately; Light20/High preferences restore on reload. Intro/start render gates passed."
+  },
+  "media": {
+    "files": 39,
+    "films": 17,
+    "tracks": 22,
+    "all_original_hashes_equal": true,
+    "web_catalogue_external": true
+  },
+  "roundtrip": "Python web-to-standalone game/models/people/media semantic equality passed; Node join fixture passed",
+  "review": "Independent focused review identified overview sampling; regression RED then GREEN after excluding overview/modals. UI test found stale checkbox after manual override; fixed synchronous painters, RED then GREEN. No other material reviewer findings.",
+  "ci_observation": {
+    "pr": 97,
+    "head": "c42c8600a13d1f25124fa7858b0328fb0b24dbf2",
+    "quick": "CANCELLED",
+    "verify": "IN_PROGRESS",
+    "live-smoke": "SUCCESS",
+    "observations_this_task": 1
+  },
+  "not_done": [
+    "Owner-PC smoothness test",
+    "GitHub push while CI runs",
+    "merge",
+    "Sand Labs publication"
+  ]
+}

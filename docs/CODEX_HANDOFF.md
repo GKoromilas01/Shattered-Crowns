@@ -62,3 +62,18 @@ Owner wants the next version to have "5 things" with graphics + animation, quick
 ## Update 22:10: v0.91.0 = fences + seasonal harvest. Check the Animal farm ring fence (r=104 may be too large/cross buildings) and the winter/autumn multipliers in play. Publishing recipe is in the 21:50 update; owner wants EVERYTHING pushed to GitHub from now on. Next: icon art for the farm pop-up (waiting for owner's Leonardo images), seasonal event pop-ups, pig model (owner attaches Meshy GLB).
 
 ## Update 22:50: v0.92.0 (see docs/V074_HANDOFF.md). Check in real play: pre-build crop modal then placing a farm (crop cost paid at completion), no building inside field/pen, click on field opens farm menu, smaller houses, event card pause. Pending: icon art for the farm modal (owner sends Leonardo images), seasonal events, pig model.
+
+
+## v0.93.0 — recovered owner ZIP
+- Owner supplied four 30 MiB-or-smaller parts, joined to 100,149,456 bytes. ZIP CRC passed; SHA-256 `f838c8904a9ea4df0c0e658841c15cb1d4ff65429480488807b37b052be788e4`.
+- Contains `index.html` + `START-HERE.txt`; no extra handoff or Leonardo upload inventory. Game declares 0.93.0. Exact embedded 3D source recovered into src/v073/game3d.js; 0.93 rock/gold variation and mining chips retained.
+
+## v0.94.0 candidate — owner-approved performance work (4 December 2026)
+- Owner clarification: gameplay after films is relatively smooth; the main stalls happen in films. No hunting/animal/crop changes requested or made.
+- `src/v094/performance.js`: map drawing stops behind opening/scene film overlays, including paused/buffering films, and during boot/start screens/hidden tabs. Simulation tick remains outside the draw gate; story players retain their existing pause ownership and captions.
+- Settings (both start screen and in-game) add optional Light test mode, 30/20 map FPS, Check performance and Apply recommendation. Light mode disables shadow rendering, uses 0.65 map pixel ratio and low decoration density. Manual High/Medium/Low exits Light mode; normal existing graphics remain selectable.
+- Automatic check measures browser frame delivery only after the real 3D city is ready, with 1.5 s warmup + 4 s sample. Loading, films, paused city, hidden tabs and changed settings restart/exclude samples. Measurement/recommendation never applies itself. Existing Auto remains an explicit player choice. Results cannot claim a higher untested tier when measured on Low or in Light mode.
+- `src/v094/media-loader.js`: no eager conversion of every film, and no timer parsing the entire music/video catalogue during playback.
+- Web build: all 17 films and 22 tracks stored as original individual media files; the catalogue is small and inline. No transcoding/quality loss/new assets. Removes the old 85 MB all-media synchronous fetch/JSON parse from web startup. Offline standalone still contains original embedded media.
+- Rebuild from owner HTML: `python scripts/build-v094.py /path/to/0.93/index.html /path/to/standalone/index.html web`. Recover standalone from committed web via `node scripts/ensure-index.cjs` or `python scripts/join-web.py web out.html`. Never commit generated root index.html (~149 MB).
+- Verification and outstanding publication status: see `docs/validation/v094-performance.md`. No merge authorized. No game push while the observed PR97 verify job is running.

@@ -1,3 +1,7 @@
+## v0.94.0 candidate — Smoother films and optional light testing
+
+Films suspend background map drawing. Web films/music load individually using their original media. Settings offers Light test mode (30 or 20 map FPS, reduced map resolution, shadows off), a short in-game performance check and an explicit Apply recommendation button. High/Medium/Low remain manual choices; saves and game controls are preserved. Includes the owner-provided v0.93 rock/gold variety and mining effects. Local candidate; not yet published or merged.
+
 # v0.70 candidate — Hearths and Homecoming
 Four owner-supplied films replace Homes/Market/Growth cards and add earned homecoming parade. Three original recordings added at their actual durations; Menu films/music replay. Matching italic captions retained, cinematic queue/restore guards. No new generation/credits. Future larger buildings/zoom/gameplay direction recorded separately; narrator voiceovers pending. See docs/MILESTONE70.md.
 
