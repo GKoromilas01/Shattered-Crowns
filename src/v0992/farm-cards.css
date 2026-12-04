@@ -1,0 +1,6 @@
+/* Align comparison rows and choices independently of description length. */
+#sc88Cards{align-items:stretch}
+#sc88Cards>div{display:flex;flex-direction:column;align-items:center}
+#sc88Cards>div>div:nth-child(3){min-height:36px;display:flex;align-items:center;justify-content:center}
+#sc88Cards>div>div:nth-child(4){min-height:42px}
+#sc88Cards>div>button{margin-top:auto!important;width:100%;height:48px;min-height:48px;box-sizing:border-box;white-space:normal}

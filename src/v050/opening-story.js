@@ -1,18 +1,17 @@
-// Original owner-approved narrative voice; captions are not historical quotations.
+// Natural-length opening: concise original verse, no repeated chapter captions.
 window.sc50OpeningStory=[
   {
     "video": "realm_dawn",
     "title": "The Oath of the Homeless",
-    "caption": "Before the kingdom fell to strife.",
+    "caption": "",
     "lines": [
-      "Our wealth was bread, and doors unbarred;",
-      "We knew each footstep coming home."
+      "Before strife, our wealth was bread and open doors."
     ]
   },
   {
     "video": "funeral",
     "title": "A Crown Without a Keeper",
-    "caption": "The king is dead.",
+    "caption": "",
     "lines": [
       "One heart lies still; a thousand lose their shelter."
     ]
@@ -20,32 +19,29 @@ window.sc50OpeningStory=[
   {
     "video": "empty_throne",
     "title": "The Silence of the Throne",
-    "caption": "One throne. Divided loyalties.",
+    "caption": "",
     "lines": [
-      "Each called the kingdom his to keep;",
-      "None asked whose hands had sown its bread."
+      "Three lords claimed one crown; none would yield."
     ]
   },
   {
     "video": "village",
-    "caption": "Their quarrel reached our door.",
+    "caption": "",
     "lines": [
-      "They claimed our grain, our sons, our vow;",
-      "The earth asked hands, and gave us bread."
+      "They claimed our grain, our sons, our vow."
     ]
   },
   {
     "video": "calm",
-    "caption": "We sheltered those they hunted.",
+    "caption": "",
     "lines": [
-      "We shared our bread with those war drove to us.",
-      "No stranger’s name was weighed against his hunger."
+      "We sheltered those they hunted, and shared our bread."
     ]
   },
   {
     "video": "attack",
     "title": "The Price of an Open Door",
-    "caption": "Mercy was answered with fire.",
+    "caption": "",
     "lines": [
       "We would not buy our peace with others’ chains.",
       "Their answer burned upon our roofs."
@@ -53,28 +49,25 @@ window.sc50OpeningStory=[
   },
   {
     "video": "march",
-    "caption": "We carried home within us.",
+    "caption": "",
     "lines": [
-      "We carried seed, and those who could not walk.",
-      "Our home was now the keeping of each other."
+      "We carried seed, and those who could not walk."
     ]
   },
   {
     "video": "hill",
     "title": "A Hearth Before a Throne",
-    "caption": "Here, our wandering ends.",
+    "caption": "",
     "lines": [
-      "No walls stood here to promise us tomorrow;",
-      "We had our hands, and what our hands might mend."
+      "Here, let our hands build what our mercy promised."
     ]
   },
   {
     "video": "founding_fire",
     "title": "The Oath of the Homeless",
-    "caption": "A hearth for every stranger.",
+    "caption": "",
     "lines": [
-      "Let none who seek our fire be cast away.",
-      "We lost a home. Let none lose hope in ours."
+      "Let none who seek our fire be cast away."
     ]
   }
 ];

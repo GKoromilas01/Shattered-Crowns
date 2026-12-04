@@ -1,3 +1,5 @@
+> **Latest owner playtest work:** [0.99.2 flow/audio/work continuation](CONTINUATION_V0992_FLOW_AUDIO_WORK.md). Local verification/publication status must be checked before release claims.
+
 > **Latest correction:** [0.99.1 music/captions continuation](CONTINUATION_V0991_MUSIC_CAPTIONS.md). Read actual verification/publication state before continuing.
 
 > **Latest continuation:** [0.99 films and illustrated wisdom](CONTINUATION_V099_FILMS_WISDOM.md). Local candidate; consult verification/delivery status before claiming publication.

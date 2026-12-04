@@ -59,7 +59,8 @@
     let film = false, nextScan = 0, didAutoCheck = false;
     function filmVisible(now) {
       // These opaque overlays also cover the map while buffering or paused.
-      if (w.document.getElementById('sc47Intro') || w.document.getElementById('sc62Scene')) return true;
+      const intro = w.document.getElementById('sc47Intro');
+      if ((intro && intro.dataset?.phase !== 'handoff') || w.document.getElementById('sc62Scene')) return true;
       if (now >= nextScan) {
         nextScan = now + 200;
         film = [...w.document.querySelectorAll('video')].some(v => !v.paused && !v.ended &&

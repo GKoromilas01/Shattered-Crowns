@@ -1,0 +1,1 @@
+PASS visible bow windup/arrow,meat carry clip,in-place root and hand-attached bundle {'bow': True, 'arrow': True, 'carry': True, 'attached': True, 'rootFixed': True}

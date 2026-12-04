@@ -1,0 +1,12 @@
+✔ tests/startup-v098.test.cjs (72.795738ms)
+✔ tests/work-audio-v097.test.cjs (78.157316ms)
+✔ tests/work-slots-v0992.test.cjs (76.519371ms)
+✔ tests/worker-animation-v095.test.cjs (51.447582ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.844096
