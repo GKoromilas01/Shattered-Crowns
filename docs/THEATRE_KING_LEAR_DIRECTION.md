@@ -1,3 +1,5 @@
+> **Latest owner decision — 4 December 2026:** Future Hold Festival uses a rotating theatrical repertoire. Each activation presents a different short play/excerpt,40–45seconds. This supersedes the earlier45–60second proposal below. Recorded for a future version; no implementation or footage is complete.
+
 # Theatre next-media direction — 4 December 2026
 
 Owner wants a beautiful,recognisable dramatic excerpt,not a rushed whole-play summary. Final choice discussed: King Lear after Shakespeare. Thirty seconds may be extended if quality benefits; propose45–60seconds. OPTIONAL Watch a short play from the theatre,with Skip/replay. Separate from the building-completion film,which should remain a shorter16–20second celebration when the additional audience footage exists.
@@ -17,3 +19,10 @@ Owner requests an optional link to a real performance or full text. Explore the 
 
 ## Next
 Finish current0.99.2software corrections. Then prepare one new consistent stage still/reference and prompt at a time with the owner. The new audience/King Lear films have NOT been generated,received,integrated or published. Keep this future media work separate from completed behavior.
+
+## Hold Festival repertoire — owner request for next version
+- Each Hold Festival activation should offer a different recognisable dramatic excerpt,40–45seconds long. Rotate available works without consecutive repeats; prefer a complete repertoire cycle before repetition. Cycle policy is a proposed implementation detail,not completed behavior.
+- Requested initial repertoire: King Lear (Shakespeare),Oedipus (specific play/scene to choose),Medea,and a work by Molière (title/scene to choose). More works may follow.
+- Adapt one meaningful scene rather than compressing an entire plot. Preserve emotional depth,consistent cinematic palette and readable English captions. Original connecting captions follow the approved Shakespeare-inspired style; direct dialogue must retain verified wording and source attribution. Check translation rights for ancient plays/Molière.
+- Keep this owner-triggered festival separate from automatic building-completion footage. Existing optional Explore the play direction remains future work.
+- Next: choose scenes and prepare consistent visual references/prompts,then generate/integrate the40–45second performances. No new code,assets,deployment or promise that the repertoire ships in0.99.2.

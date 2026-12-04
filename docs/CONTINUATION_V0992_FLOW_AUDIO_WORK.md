@@ -41,3 +41,6 @@ Final combined real-city test passed all startup, Sound popup, farm alignment, b
 
 ## Uploaded owner delivery
 Implementation e09d7c1 on fix/v0992-cinematic-flow; game review PR https://github.com/GKoromilas01/Shattered-Crowns/pull/100 . Sand Labs candidate7147d0b on publish/crowns-095, PR https://github.com/GKoromilas01/Sand-Labs-Public/pull/92 . Offline distribution3ea0003 on downloads/crowns-0.99.2-play. Public codeload ZIP downloaded and verified: CRC,exact HTML,all46media SHA256 hashes passed. Download https://codeload.github.com/GKoromilas01/Sand-Labs-Public/zip/refs/heads/downloads/crowns-0.99.2-play . Review branches uploaded; no self-merge or live deployment. Next: owner playtest,independent review/CI,then approved release; optional theatre footage remains future.
+
+## Future next-version request — Hold Festival repertoire
+Owner requests a different40–45second theatrical excerpt on each Hold Festival activation: King Lear,Oedipus,Medea,Molière and later additional works. This supersedes prior45–60second duration suggestions. Details and unresolved title/scene choices: [theatre direction](THEATRE_KING_LEAR_DIRECTION.md). Recorded only;0.99.2code/media unchanged.

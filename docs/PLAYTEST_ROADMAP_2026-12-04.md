@@ -114,3 +114,6 @@ Next: assess existing school/theatre/shipyard movies before requesting replaceme
 
 ## Latest0.99.2playtest decisions
 See CONTINUATION_V0992_FLOW_AUDIO_WORK.md: natural-length crossfades/less intro text,first-painted3Dhandoff,no unsolicited2Dbutton,30%lower work SFX from0.99.1,one Sound popup,farm card alignment,hand-held carry/visible bow and construction spacing. Theatre expansion requires a new audience-reaction film; proposed16–20second combined scene,not implemented footage.
+
+### Next-version idea recorded: rotating Hold Festival theatre
+Each owner-triggered Hold Festival presents a different40–45second dramatic excerpt: King Lear,Oedipus,Medea,a Molière work,then further repertoire. See THEATRE_KING_LEAR_DIRECTION.md. Future media/feature work,not implemented in0.99.2.
