@@ -9,3 +9,10 @@ Opening chapter labels now make chronology explicit,beginning “Before the king
 Verification: t_v991_audio.py uses a forced local-mode fixture (file:// navigation itself blocked by managed-browser policy),real recorded MP3 and captureStream analyser:nonzero PCM,progress,mute/unmute,volume and track selection passed; online mode passed too. Artifact comparison confirms only scAudioController/sc50OpeningStoryModule changed; media,3D,work effects,scene/proverb scripts unchanged. Relevant Node checks passed.
 
 Publication pending: source fix branch,updated offline-folder ZIP and Sand Labs review candidate must be uploaded. Do not claim live release or merge. Source0.99 remains1aecfba,hub6d7b207 until delivery record updated. Previous release-asset uploads were Forbidden; automatic branch ZIP is the established working route.
+
+## Actual delivery
+Sourcea1c59b9 uploaded on isolated fix/v0991-music-captions,game PR99 open against feat/v095-worker-harvest; prior long CI run left untouched. Distribution11dd7b5 uploaded on downloads/crowns-0.99.1-play. Corrected public ZIP downloaded:106,005,337bytes; CRC,exact corrected HTML and all46media hashes passed.
+
+ZIP https://codeload.github.com/GKoromilas01/Sand-Labs-Public/zip/refs/heads/downloads/crowns-0.99.1-play . Extract entire folder,open index.html,keep media alongside. Public hub2a2df86 uploaded on publish/crowns-095,PR92 updated to0.99.1; no merge/live deployment. Source correction review remains necessary; no remote CI success claimed.
+
+Next owner playtest music and clear story chronology. No new film requested now; assess continuous narrative before recommending a specific additional shot. Existing poetic verses and pacing retained.
