@@ -1,92 +1,90 @@
-// Original opening narration (Shakespeare-style verse); shared by every supported village start.
-// Each clip is slowed to 12-20 s; the caption opens it and the verse lines follow, describing what is on screen.
+// Owner-approved original verse: The Oath of the Homeless. See docs/NARRATIVE_DIRECTION.md.
 window.sc50OpeningStory=[
   {
     "video": "dawn",
-    "caption": "An ordinary morning.",
+    "caption": "Ere crowns were broken.",
     "lines": [
-      "Through morning mist the thatchèd chimneys breathe;",
-      "An old man leads his cow down the sunlit lane."
+      "We counted wealth in bread, and doors unbarred;",
+      "The morrow had not yet become a fear."
+    ]
+  },
+  {
+    "video": "funeral",
+    "caption": "The king is dead.",
+    "title": "A Crown Without a Keeper",
+    "lines": [
+      "One heart lies still; a thousand lose their shelter."
     ]
   },
   {
     "video": "village",
-    "caption": "Morning in our village.",
-    "title": "Before the fire",
+    "caption": "Mercy beneath a broken crown.",
     "lines": [
-      "Behold the morn, that gilds our thatchèd eaves,",
-      "Where Marian bears the water from the well,",
-      "And patient oxen draw the harvest home.",
-      "We were not rich, yet had we all enough."
+      "Each lord would have our grain, our sons, our vow;",
+      "The fields asked only hands, and gave us bread."
     ]
   },
   {
     "video": "calm",
-    "caption": "Evening, and bread to share.",
+    "caption": "Room beside our fire.",
     "lines": [
-      "The sun lies golden on the thatchèd eaves;",
-      "Round the small fire the neighbours break their bread;",
-      "A goodwife pours the water, children laugh."
+      "We shared our bread, and asked no stranger’s name.",
+      "What little fed our own could shelter more."
     ]
   },
   {
     "video": "attack",
-    "caption": "Then the night turned red.",
-    "title": "The night the roads changed",
+    "caption": "For this, the night was kindled.",
+    "title": "The Price of an Open Door",
     "lines": [
-      "But hark! The night puts on a crimson cloak;",
-      "Our roofs are torches to the weeping sky.",
-      "Iron-clad strangers stride where children played,",
-      "And neighbours flee with all that hands can hold."
+      "They bade us yield the souls beneath our roof.",
+      "We would not purchase peace with others’ chains.",
+      "The fire took all that mercy would not give."
     ]
   },
   {
     "video": "march",
-    "caption": "We left our homes. We did not leave one another.",
+    "caption": "We bore no crown.",
     "lines": [
-      "A weary line of mothers, beasts and banners,",
-      "Winding through the mist toward the unknown."
+      "Our hands held seed, and those who could not walk.",
+      "No road could make us strangers to each other."
     ]
   },
   {
     "video": "hill",
-    "caption": "Beyond the last ridge, there was room to begin again.",
-    "title": "A place without a name",
+    "caption": "A hearth before a throne.",
+    "title": "The Oath of the Homeless",
     "lines": [
-      "Beyond the ridge the sun climbs up the valley.",
-      "Here let our banner stand upon the stone:",
-      "The families gather round; the oxen rest.",
-      "No walls, no throne, but water, wood and soil."
+      "Let none who seek our fire be cast away.",
+      "We have no walls; our word must serve till then.",
+      "The soil is bare. The keeping falls to you."
     ]
   },
   {
     "video": "house",
-    "caption": "First, a roof. In time, perhaps, a town.",
+    "caption": "A shelter for tomorrow.",
     "lines": [
-      "First rise the beams; then thatch; then, God willing, a town.",
-      "Yon child runs laughing through the straw."
+      "A roof is more than shelter from the rain;",
+      "It grants the weary leave to dream again."
     ]
   },
   {
     "video": "market",
-    "caption": "One day these roads might bring neighbours instead of armies.",
-    "title": "The town we could make",
+    "caption": "Let roads remember kindness.",
+    "title": "What We May Yet Become",
     "lines": [
-      "Imagine streets where bargains sweetly sound,",
-      "Where scarlet banners flutter over bread,",
-      "And grain-carts roll in through an open gate.",
-      "Such a town needs patient hands and fair dealing."
+      "May strangers weigh our welcome with their grain,",
+      "And leave more hope than fear upon our roads."
     ]
   },
   {
     "video": "raiders",
-    "caption": "But the world has not forgotten us.",
-    "title": "The first hearth",
+    "caption": "Hunger outlives the crown.",
+    "title": "The Charge We Keep",
     "lines": [
-      "Yet look: far torches on the darkening plain.",
-      "The world forgets us not, nor shall it long.",
-      "No throne awaits you; only these your people.",
-      "Make ready, friends; for peace is but a guest."
+      "Beyond our fire, the old ambitions wake.",
+      "To guard a home is more than keeping walls:",
+      "Keep faith with those who placed their lives in yours."
     ]
   }
 ];

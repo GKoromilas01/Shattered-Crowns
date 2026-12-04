@@ -1,3 +1,9 @@
+## v0.96.0 candidate — The Oath of the Homeless
+
+Owner-approved original poetic English unifies the opening and all milestone-film captions. The new funeral begins a succession crisis; refuge, exile and a shared founding promise give the village story its direction. All17prior video payloads and22music entries retained; adds the received funeral with a silent playback derivative and readable subtitle timing. No refugee/political mechanics claimed.
+
+Hides temporary2Dfallback during3Dstartup while preserving2Dfallback on failure. First proverb after6active minutes, excluded during motto/films/pause. Ordinary map clicks no longer recenter the camera; selection/recruitment preserve the chosen view, with drag/rotation/manual zoom intact. Hunted deer fatigue2.5times faster in the fast escape phase, targeting a shorter chase; terrain and hits still affect total route. Existing character motions and score retained. No economy/save-schema change. See docs/NARRATIVE_DIRECTION.md and docs/validation/v096-oath.md. Unmerged candidate, not claimed live.
+
 ## v0.95.0 candidate — Workers in the fields
 
 The owner-created colored 4,480-triangle worker joins the existing appearances and retains its identity when changing jobs. Staffed wheat/corn farms display up to three existing job slots using cutting, gathering and bundle-handling motions, with independent phases and modest speed variation. Closing an unstaffed/paused workplace removes its actors; city pause freezes them. Reuses existing idle, chopping, mining, carrying and building motions. Hunters can use the existing running clip; hunting damage/range rules are unchanged.

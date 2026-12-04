@@ -422,7 +422,7 @@ diffuseColor.rgb=base;
     if (busy || e.target !== field || cv.style.display === 'none') return;
     const t = e.type, v = view(); applyCam(v);
     if (t === 'pointerdown' && e.button === 0) clickAt = { x: e.clientX, y: e.clientY };
-    if (t === 'pointerup' && e.button === 0 && clickAt && Math.hypot(e.clientX - clickAt.x, e.clientY - clickAt.y) < 6 && !(window.scBuildArmed && window.scBuildArmed())) { const g0 = groundAt(e.clientX, e.clientY, v); clickAt = null; /* v0.83.1: a click on empty ground with nobody selected moves the camera there */ setTimeout(() => { try { const none = !(window.scRTSSelected && window.scRTSSelected.length) && !window.scRTSInspectedBuilding; if (none && g0 && tx !== null) { userMoved = true; tx = clamp(g0.x, 0, W); ty = clamp(g0.y, 0, H); pushScroll(view()); } } catch (_) { } }, 60); }
+    // Plain clicks select/command only; camera movement requires drag, keys or explicit controls.
     const now = performance.now();
     if (e.button === 1 || ((t === 'pointermove' || t === 'mousemove') && (e.buttons & 4))) {
       e.stopImmediatePropagation(); e.preventDefault();
@@ -720,7 +720,7 @@ diffuseColor.rgb=base;
     let nu = null, nd = 1e9; for (const h of hunts) if (h.a === a && h.u.hp > 0) { const d = Math.hypot(h.u.x - a.x, h.u.y - a.z); if (d < nd) { nd = d; nu = h.u; } }
     if (!nu) { if (a.fleeT && now < a.fleeT) { nu = { x: a.fleeX, y: a.fleeY, speed: 40 }; nd = Math.hypot(nu.x - a.x, nu.y - a.z); } else { a.hunted = false; a.sta = 5; return false; } }
     if (nd >= 95) return false;
-    const base = nu.speed || 40; let sp; if (a.sta > 0) { a.sta -= dt; sp = base * .85; } else sp = base * .4;
+    const base = nu.speed || 40; let sp; if (a.sta > 0) { a.sta -= dt * 2.5; sp = base * .85; } /* owner: shorten the fast pursuit phase to about40% */ else sp = base * .4;
     const dx = a.x - nu.x, dz = a.z - nu.y, d = Math.max(1, Math.hypot(dx, dz)), ux = dx / d, uz = dz / d;
     if (a.hvx === undefined) { a.hvx = ux; a.hvz = uz; }
     const kk = Math.min(1, dt * 4); a.hvx += (ux - a.hvx) * kk; a.hvz += (uz - a.hvz) * kk; { const hl = Math.max(1e-3, Math.hypot(a.hvx, a.hvz)); a.hvx /= hl; a.hvz /= hl; }

@@ -1,14 +1,74 @@
 /* v0.62: one short film when the first school, chapel, theatre or shipyard is finished. Verse subtitles describe the picture; the game's music keeps playing. */
 (()=>{'use strict';
 const SCENES={
- parade:{video:'milestone_parade',title:'The Defenders Return',caption:'Our defenders return.',lines:['For hearth and home, the village welcomes them.']},
- homes:{video:'milestone_homes',title:'A Hearth for Every Family',caption:'A hearth for every family.',lines:['Smoke rises. At last, a place to call home.']},
- market:{video:'milestone_market',title:'Market Day',caption:'The first market opens.',lines:['Bread, honest trade, and stories shared.']},
- growth:{video:'milestone_growth',title:'The Village Grows',caption:'Our village grows.',lines:['New neighbours. New hands. A future together.']},
- school:{video:'school',title:'The first school',caption:'The first school opens its door.',lines:['The beams are laid, the tiles upon the roof.','A scholar opens wide the oaken door,','And little feet step in to meet the light.','Here shall our children learn what swords forget.']},
- chapel:{video:'chapel',title:'The first chapel',caption:'At dawn the first chapel is blessed.',lines:['At dawn the stones are set, the bell is raised;','A humble priest doth bless the threshold new.','Let candles keep the vigil of our hopes,','And let this hamlet pray for gentler days.']},
- theater:{video:'theater',title:'The first theatre',caption:'The players take the first stage.',lines:['Behold a stage of timber, bright with banners,','Where players practise sorrow, wit and war.','The town doth gather round to laugh and weep:','This village is a stage, and we its players.']},
- shipyard:{video:'shipyard',title:'The first shipyard',caption:'The first keel is laid by the river.',lines:["Hard by the river's brim the ribs are bent,",'And patient hands do coax a hull from oak.','The mist doth lift; the water beckons forth:','Make fast the rope, and let the keel be laid.']}
+  "parade": {
+    "video": "milestone_parade",
+    "title": "The Living Come Home",
+    "caption": "Let every footstep find a hearth still warm.",
+    "lines": [
+      "Count not the banners. Count the hands returned."
+    ]
+  },
+  "homes": {
+    "video": "milestone_homes",
+    "title": "A Hearth Against the Night",
+    "caption": "Let no one call the open road their home.",
+    "lines": [
+      "These walls shall hold what war could not unmake."
+    ]
+  },
+  "market": {
+    "video": "milestone_market",
+    "title": "The Measure of Our Welcome",
+    "caption": "Let bread pass freely where the sword once passed.",
+    "lines": [
+      "May every bargain leave our neighbours whole."
+    ]
+  },
+  "growth": {
+    "video": "milestone_growth",
+    "title": "The Widening Circle",
+    "caption": "Make room; another life has reached our door.",
+    "lines": [
+      "A town grows great by whom it lets belong."
+    ]
+  },
+  "school": {
+    "video": "school",
+    "title": "What We Entrust to Morning",
+    "caption": "Let children learn the names of things unburnt.",
+    "lines": [
+      "What fear would leave unspoken, let them ask.",
+      "We build beyond the measure of our years."
+    ]
+  },
+  "chapel": {
+    "video": "chapel",
+    "title": "A Light We Keep Together",
+    "caption": "Here grief may rest, and hope need not stand alone.",
+    "lines": [
+      "Let no one bear their sorrow unaccompanied.",
+      "A little flame outlasts the longest night."
+    ]
+  },
+  "shipyard": {
+    "video": "shipyard",
+    "title": "Beyond the Reach of Ashes",
+    "caption": "The shore that bound our fear shall bear us forth.",
+    "lines": [
+      "Let oak remember roots, yet trust the tide.",
+      "May every voyage find a welcome home."
+    ]
+  },
+  "theater": {
+    "video": "theater",
+    "title": "The Courage to Rejoice",
+    "caption": "Let laughter claim the breath that fear once held.",
+    "lines": [
+      "We gather here to lend our hearts to others,",
+      "And leave less lonely than we came within."
+    ]
+  }
 };
 const KEY='shattered-crowns-first-scenes-v1';let active=null,epoch=0;const pending=[];
 const seen=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){return {}}};
@@ -38,7 +98,7 @@ function play(type,onDone=()=>{}){const scene=SCENES[type];if(!scene||!window.sc
   if(!resume||reduce||immediate){cleanup(resume,immediate);return;}o.style.opacity='0';cleanupTimer=setTimeout(()=>cleanup(resume,false),600);}
  const closer=(r,i)=>finish(r,i);function key(e){if(done)return;if(e.key==='Tab'){e.preventDefault();next.focus();return}if(!['Escape','Enter',' '].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(e.key===' '){if(video.paused)video.play().catch(()=>finish());else video.pause()}else finish()}
  function vis(){if(document.hidden)video.pause();else video.play().catch(()=>finish())}
- next.addEventListener('click',()=>finish());video.addEventListener('ended',()=>finish());video.addEventListener('error',()=>finish());document.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',vis);
+ next.addEventListener('click',()=>finish());video.addEventListener('loadedmetadata',()=>{video.playbackRate=window.sc96Captions?.playbackRate(video.duration,scene.caption,scene.lines)||1});video.addEventListener('ended',()=>finish());video.addEventListener('error',()=>finish());document.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',vis);
  active=closer;video.src=window.sc47Video[scene.video];video.play().catch(()=>finish());o.focus();raf=requestAnimationFrame(frame);return true}
 function cityKey(type){let id='';try{id=window.scCitySave.status().cityId||''}catch(_){}return id+':'+type}
 function onBuilt(e){const type=e.detail?.type;if(!['school','chapel','theater','shipyard'].includes(type))return;if(navigator.webdriver&&!/[?&]intro=1/.test(location.search))return;const key=cityKey(type);if(seen()[key])return;
