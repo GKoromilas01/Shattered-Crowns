@@ -1,3 +1,5 @@
+> **Latest continuation:** [0.99 films and illustrated wisdom](docs/CONTINUATION_V099_FILMS_WISDOM.md). Local candidate; consult verification/delivery status before claiming publication.
+
 > **Latest local continuation:** [0.98 opening checkpoint](docs/CONTINUATION_V098_OPENING.md). Work in progress; future films/proverb portraits are recorded, not shipped.
 
 > **Latest owner playtest backlog:** [Staged roadmap](docs/PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.

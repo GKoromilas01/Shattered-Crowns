@@ -1,91 +1,80 @@
-// Owner-approved original verse: The Oath of the Homeless. See docs/NARRATIVE_DIRECTION.md.
+// Original owner-approved narrative voice; captions are not historical quotations.
 window.sc50OpeningStory=[
   {
-    "video": "dawn",
+    "video": "realm_dawn",
     "title": "The Oath of the Homeless",
     "caption": "Ere crowns were broken.",
     "lines": [
-      "We counted wealth in bread, and doors unbarred;",
-      "The morrow had not yet become a fear."
+      "Our wealth was bread, and doors unbarred;",
+      "We knew each footstep coming home."
     ]
   },
   {
     "video": "funeral",
-    "caption": "The king is dead.",
     "title": "A Crown Without a Keeper",
+    "caption": "The king is dead.",
     "lines": [
       "One heart lies still; a thousand lose their shelter."
     ]
   },
   {
-    "video": "village",
-    "caption": "No heir could bind the sundered realm.",
+    "video": "empty_throne",
+    "title": "The Silence of the Throne",
+    "caption": "No heir could bind them.",
     "lines": [
-      "Each lord would have our grain, our sons, our vow;",
-      "The fields asked only hands, and gave us bread."
+      "Each called the kingdom his to keep;",
+      "None asked whose hands had sown its bread."
+    ]
+  },
+  {
+    "video": "village",
+    "caption": "The fields knew no lord.",
+    "lines": [
+      "They claimed our grain, our sons, our vow;",
+      "The earth asked hands, and gave us bread."
     ]
   },
   {
     "video": "calm",
-    "caption": "Room beside our fire.",
+    "caption": "We made room.",
     "lines": [
-      "We shared our bread, and asked no stranger’s name.",
-      "What little fed our own could shelter more."
+      "We shared our bread with those war drove to us.",
+      "No stranger’s name was weighed against his hunger."
     ]
   },
   {
     "video": "attack",
-    "caption": "For this, the night was kindled.",
     "title": "The Price of an Open Door",
+    "caption": "They bade us yield them.",
     "lines": [
-      "They bade us yield the souls beneath our roof.",
-      "We would not purchase peace with others’ chains.",
-      "The fire took all that mercy would not give."
+      "We would not buy our peace with others’ chains.",
+      "Their answer burned upon our roofs."
     ]
   },
   {
     "video": "march",
     "caption": "We bore no crown.",
     "lines": [
-      "Our hands held seed, and those who could not walk.",
-      "No road could make us strangers to each other."
+      "We carried seed, and those who could not walk.",
+      "Our home was now the keeping of each other."
     ]
   },
   {
     "video": "hill",
-    "caption": "A hearth before a throne.",
+    "title": "A Hearth Before a Throne",
+    "caption": "Here, we begin again.",
+    "lines": [
+      "No walls stood here to promise us tomorrow;",
+      "We had our hands, and what our hands might mend."
+    ]
+  },
+  {
+    "video": "founding_fire",
     "title": "The Oath of the Homeless",
+    "caption": "One fire. One promise.",
     "lines": [
       "Let none who seek our fire be cast away.",
-      "We have no walls; our word must serve till then.",
-      "The soil is bare. The keeping falls to you."
-    ]
-  },
-  {
-    "video": "house",
-    "caption": "A shelter for tomorrow.",
-    "lines": [
-      "A roof is more than shelter from the rain;",
-      "It grants the weary leave to dream again."
-    ]
-  },
-  {
-    "video": "market",
-    "caption": "Let roads remember kindness.",
-    "title": "What We May Yet Become",
-    "lines": [
-      "May strangers weigh our welcome with their grain,",
-      "And leave more hope than fear upon our roads."
-    ]
-  },
-  {
-    "video": "raiders",
-    "caption": "Hunger outlives the crown.",
-    "title": "The Charge We Keep",
-    "lines": [
-      "Beyond our fire, the old ambitions wake.",
-      "To guard a home is more than keeping walls:",
-      "Keep faith with those who placed their lives in yours."
+      "We lost a home. Let none lose hope in ours."
     ]
   }
 ];

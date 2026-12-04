@@ -45,3 +45,9 @@ New owner export `assets/v095/incoming/woodland_worker_animated.glb`:3,294,144 b
 
 ### v0.95 integrated worker candidate (4 December2026)
 Eighth rigged appearance: assets/v095/people/woodland_worker_rigged.glb;4,480 triangles,66 joints,12 clips with original textures. Added to web people payload. Three owner harvest variants used for existing staffed crop-farm jobs. Horses and ship assets unchanged; audit docs/validation/asset-audit-2026-12-04.json remains authoritative.
+
+## New opening realm film received — 4 December 2026
+Owner generated realm-dawn.mp4 in Leonardo from the approved village reference: 10.125s,1344x768,H264/AAC. Original preserved at assets/v099/originals/realm-dawn.mp4; receipt.json records hash/size. ZIP CRC and metadata passed; midpoint frame visually inspected. Not yet integrated or published; full motion review pending. Next proposed media: empty-throne succession shot, then founding/refuge oath.
+
+## 0.99 film and wisdom candidate
+Six received originals and silent runtime derivatives in assets/v099 (realm-dawn,empty-throne,founding-fire,first-caravan,monastery-hospitality,school-learning), each owner source about10.125seconds. Two original still busts: Aristotle and Confucius. Sources/receipts in same directory; no new generation by agent. Current integration/verification/publication state: docs/CONTINUATION_V099_FILMS_WISDOM.md. All old films/music retained; monastery movie does not imply new terrain-placement mechanics.

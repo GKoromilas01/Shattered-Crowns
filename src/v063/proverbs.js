@@ -1,31 +1,21 @@
-
-(()=>{'use strict';
-const LINES=[['Fortune favours the bold.','Virgil, Aeneid'],['Veni, vidi, vici — I came, I saw, I conquered.','Julius Caesar'],['The die is cast.','Julius Caesar, crossing the Rubicon'],['What stands in the way becomes the way.','Marcus Aurelius, Meditations'],['The unexamined life is not worth living.','Socrates, in Plato’s Apology'],['Courage is knowing what not to fear.','Plato, Laches'],['Nothing in excess.','Inscribed at the Temple of Apollo, Delphi'],['A man’s character is his fate.','Heraclitus'],['No man ever steps in the same river twice.','Heraclitus'],['Water is the best of all things.','Pindar, Olympian Ode I'],['Man is the measure of all things.','Protagoras'],['Give me a lever long enough and I shall move the world.','Archimedes'],['A journey of a thousand miles begins with a single step.','Laozi, Tao Te Ching'],['The supreme art of war is to subdue the enemy without fighting.','Sun Tzu, The Art of War'],['Cattle die, kinsmen die, you yourself will die; but fame never dies for the one who earns a good name.','Hávamál, Old Norse poem'],['In union there is strength.','Aesop'],['It is not that we have a short time to live, but that we waste much of it.','Seneca, On the Shortness of Life'],['Fate leads the willing and drags along the reluctant.','Seneca, Letters'],['He conquers who conquers himself.','Publilius Syrus'],['Knowledge is power.','Francis Bacon'],['I think, therefore I am.','René Descartes'],['To be, or not to be, that is the question.','William Shakespeare, Hamlet']];
-const FIRST=360,EVERY=360,SHOW=16,params=new URLSearchParams(location.search);
-if(navigator.webdriver&&!params.has('proverbs'))return;
-const node=document.createElement('div');node.id='sc63Proverb';node.hidden=true;node.setAttribute('role','status');document.body.append(node);
-let idle=0,shownAt=null,next=FIRST,index=0,gap=false;
-try{index=Math.floor(Math.random()*LINES.length)}catch(_){}
-function quiet(){
- if(document.hidden||document.getElementById('sc65Motto'))return false;
- if(window.sc73?.enabled()&&window.sc73.status().state!=='ready')return false;
- const w=document.getElementById('sc1310Welcome');if(w&&w.hidden===false)return false;
- if(document.getElementById('sc47Intro')||document.getElementById('sc62Scene'))return false;
- try{if(window.scCitySave?.status?.().paused)return false}catch(_){return false}
- return true;
-}
-function hide(){node.hidden=true;node.classList.remove('sc63Fade');shownAt=null}
-function show(){
- node.replaceChildren();const h=document.createElement('small');h.textContent='';h.hidden=true;const L=LINES[index%LINES.length];const c=document.createElement('small');c.textContent='\u2014 '+L[1];c.style.cssText='display:block;margin-top:5px;font:600 12px Georgia,serif;letter-spacing:.04em;text-transform:none;color:#e8cd94';const nm=String(L[1]).split(',')[0].split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)),ini=((nm[0]||'?')[0]+(nm.length>1?nm[nm.length-1][0]:'')).toUpperCase(),bd=document.createElement('span');bd.textContent=ini;bd.setAttribute('aria-hidden','true');bd.style.cssText='display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 7px;border-radius:50%;border:2px solid #d9b45a;background:radial-gradient(circle at 35% 30%,#3d6a52,#14261f);box-shadow:0 0 0 3px #162620,0 0 0 4px #b79b62;color:#f5dc9c;font:700 17px Georgia,serif;font-style:normal;letter-spacing:.04em';node.append(bd,h,document.createTextNode(L[0]),c);index++;
- node.classList.remove('sc63Fade');node.hidden=false;shownAt=0;
-}
-setInterval(()=>{
- if(document.hidden)return;
- if(shownAt!==null&&!quiet()){hide();idle=0}
- if(!quiet())return
- if(shownAt!==null){shownAt++;if(shownAt===SHOW-1)node.classList.add('sc63Fade');if(shownAt>=SHOW)hide();return}
- idle++;if(idle>=next){idle=0;next=EVERY;show()}
-},1000);
-for(const ev of ['sc-city-started','sc-city-restored'])window.addEventListener(ev,()=>{hide();idle=0;next=FIRST});
-window.sc63Proverbs={lines:()=>LINES.map(x=>x[0]),force:()=>show(),status:()=>({visible:!node.hidden,text:node.textContent,idle,next})};
+/* Illustrated wisdom cards: active-play clock, primary-text excerpts and optional context. */
+(()=>{'use strict';const params=new URLSearchParams(location.search);if(navigator.webdriver&&!params.has('proverbs'))return;
+const library=window.sc99Wisdom,LINES=library.entries,FIRST=600,EVERY=1200,SHOW=22,KEY='shattered-crowns-wisdom-v2';
+const node=document.createElement('section');node.id='sc63Proverb';node.hidden=true;node.setAttribute('aria-label','Words to reflect upon');document.body.append(node);
+let elapsed=0,next=FIRST,index=0,shownAt=null,selected=null,details=null,ownsPause=false,detailsCity=null;
+function city(){return window.scCitySave?.status?.().cityId||''}
+function quiet(){if(document.hidden||details||document.getElementById('sc65Motto')||document.getElementById('sc98SettlementLoading'))return false;if(window.sc73?.enabled()&&!window.sc73.status().painted)return false;const w=document.getElementById('sc1310Welcome');if(w&&!w.hidden)return false;if(document.getElementById('sc88Farm')?.getClientRects().length)return false;if(['sc47Intro','sc62Scene','sc34Milestone'].some(id=>document.getElementById(id)))return false;return !!city()&&!window.scCitySave?.status?.().paused}
+function save(){try{const all=JSON.parse(localStorage.getItem(KEY)||'{}');if(city())all[city()]={elapsed,next,index};const keys=Object.keys(all);for(const k of keys.slice(0,Math.max(0,keys.length-40)))delete all[k];localStorage.setItem(KEY,JSON.stringify(all))}catch(_){}}
+function hide(){node.hidden=true;shownAt=null}
+function closeDetails(resume=true){if(!details)return;details.remove();details=null;document.removeEventListener('keydown',detailKey,true);if(resume&&ownsPause&&detailsCity===city()&&window.scCitySave?.status?.().paused)document.getElementById('sc154Pause')?.click();ownsPause=false;detailsCity=null;hide()}
+function detailKey(e){if(!details)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeDetails()}else if(e.key==='Tab'){const buttons=[...details.querySelectorAll('button,a')];const n=buttons.indexOf(document.activeElement);e.preventDefault();e.stopImmediatePropagation();buttons[(n+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()}}
+function readMore(){if(!selected||details)return;const author=library.authors[selected.author];detailsCity=city();ownsPause=!window.scCitySave?.status?.().paused;if(ownsPause)document.getElementById('sc154Pause')?.click();details=document.createElement('div');details.id='sc99WisdomDetails';details.setAttribute('role','dialog');details.setAttribute('aria-modal','true');details.setAttribute('aria-label',author.name+' · historical context');const panel=document.createElement('article');
+function para(tag,text){const e=document.createElement(tag);e.textContent=text;panel.append(e);return e}
+para('h2',author.name);para('p',author.dates);para('blockquote','“'+selected.text+'”');para('p',selected.work+' · English translation: '+author.translator);para('p',selected.note);para('p',author.context);para('small',author.portraitNote);const link=document.createElement('a');link.textContent='Read the source edition ↗';link.href=author.source;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);const close=document.createElement('button');close.textContent='Return to the city';close.onclick=()=>closeDetails();panel.append(close);details.append(panel);document.body.append(details);document.addEventListener('keydown',detailKey,true);close.focus()}
+function show(id){if(details)return false;selected=LINES.find(x=>x.id===id)||LINES[index++%LINES.length];node.replaceChildren();const a=library.authors[selected.author],portrait=document.createElement('div');portrait.className='sc99Portrait';portrait.setAttribute('role','img');portrait.setAttribute('aria-label',a.name+' · artistic bust');portrait.style.backgroundImage='url("'+window.sc99Portraits[a.portrait]+'")';portrait.style.backgroundSize=a.portrait==='confucius'?'270%':'300%';portrait.style.backgroundPosition=a.portrait==='confucius'?'50% 28%':'50% 40%';const content=document.createElement('div');content.className='sc99WisdomWords';const quote=document.createElement('blockquote');quote.textContent='“'+selected.text+'”';const by=document.createElement('p');by.textContent='— '+a.name;const buttons=document.createElement('div');const more=document.createElement('button');more.textContent='Read more';more.onclick=readMore;const dismiss=document.createElement('button');dismiss.textContent='Dismiss';dismiss.onclick=hide;buttons.append(more,dismiss);content.append(quote,by,buttons);node.append(portrait,content);node.hidden=false;shownAt=elapsed;return true}
+function tick(){if(!quiet()){if(!details)hide();return}elapsed++;if(!node.hidden&&elapsed-shownAt>=SHOW)hide();if(elapsed>=next){next=elapsed+EVERY;show();save()}else if(elapsed%15===0)save()}
+setInterval(tick,1000);
+function restore(){closeDetails(false);hide();elapsed=0;next=FIRST;index=0;try{const data=JSON.parse(localStorage.getItem(KEY)||'{}')[city()];if(data&&Number.isFinite(data.elapsed)&&Number.isFinite(data.next)&&data.next>data.elapsed){elapsed=data.elapsed;next=data.next;index=Number.isInteger(data.index)?data.index:0}}catch(_){}}
+for(const ev of ['sc-city-started','sc-city-restored'])window.addEventListener(ev,restore);window.addEventListener('pagehide',save);
+window.sc63Proverbs={lines:()=>LINES.map(x=>x.text),force:id=>show(id),hide,closeDetails,status:()=>({visible:!node.hidden,text:node.textContent,idle:elapsed,next,details:!!details,count:LINES.length})};
 })();

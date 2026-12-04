@@ -1,3 +1,8 @@
+## 0.99 candidate — A shared fire
+Six owner-supplied films extend the opening and milestone stories. Original poetic captions connect the succession crisis, refuge and founding oath; school joins old exterior and new interior footage. Caravan and monastery films are replayable. Automatic films queue with a90active-second interval.
+
+Illustrated Aristotle/Confucius wisdom cards contain ten source-checked quotations and Read more context. First card follows10active minutes, later cards20minutes apart; pause/hidden/film/loading time excluded and per-city clock retained. Existing music, work audio, worker assets and3D gameplay preserved. See docs/validation/v099-films-wisdom.md for current verification/publication status.
+
 ## 0.98 candidate — A moment to remember
 Opening presentation allows more reading time, with Continue and Skip controls; the short funeral retains one strong line and a bounded final-frame hold. The city prepares during the opening and stays covered until its first rendered frame. Automatic entry motto/control messages are removed. Approved 0.97 sound, music, animation assets and economy remain unchanged. Additional story footage and illustrated proverb cards remain future work. See docs/validation/v098-opening.md; candidate, not merged release.
 

@@ -1,0 +1,13 @@
+{
+  "file": "assets/v099/originals/realm-dawn.mp4",
+  "bytes": 14666444,
+  "sha256": "e3cc0edc1ad70edd3e55c2153bb35571c8d698f4060adfc9264fbb7d822bb856",
+  "duration_seconds": 10.125,
+  "width": 1344,
+  "height": 768,
+  "video": "h264",
+  "audio": "aac",
+  "zip_crc": "passed",
+  "state": "received, preserved; not integrated",
+  "visual_check": "Midpoint frame inspected: golden dawn, village/river/castle consistent with approved reference. Full motion review pending."
+}

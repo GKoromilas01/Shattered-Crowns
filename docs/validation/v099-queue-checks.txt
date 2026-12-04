@@ -1,0 +1,1 @@
+PASS sequential films,90active-second gap,paused cooldown exclusion,manual video pause retained on visibility,city-change queue cancellation; no page errors
