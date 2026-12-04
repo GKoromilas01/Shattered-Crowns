@@ -415,7 +415,7 @@ diffuseColor.rgb=base;
   /* ---------- input: pointer events on #field become game coordinates; middle = pan, right-drag = rotate/tilt ---------- */
   const origCapture = field.setPointerCapture.bind(field); field.setPointerCapture = id => { try { origCapture(id); } catch (e) { } };
   let busy = false, rot = null, pan = null, swallowUntil = 0, clickAt = null;
-  setTimeout(() => { try { if (!window.__sc83Hint && window.sc50UI && window.sc50UI.notify) { window.__sc83Hint = 1; window.sc50UI.notify('Controls', 'Drag the ground to move the map. Drag starting on a person (or hold Shift): select a group. Right-drag: turn and tilt. Wheel: zoom. Double-click a person: select all of that kind.'); } } catch (_) { } }, 6000);
+  // Controls remain in Help; startup no longer stacks an automatic tutorial toast.
   const mk = (e, cx, cy, type) => { const init = { bubbles: true, cancelable: true, composed: true, view: window, clientX: cx, clientY: cy, screenX: e.screenX, screenY: e.screenY, button: e.button, buttons: e.buttons, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, detail: e.detail };
     if (type.startsWith('pointer')) return new PointerEvent(type, Object.assign(init, { pointerId: e.pointerId, pointerType: e.pointerType, isPrimary: e.isPrimary, width: e.width, height: e.height, pressure: e.pressure })); return new MouseEvent(type, init); };
   function onEv(e) {

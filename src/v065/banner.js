@@ -42,6 +42,6 @@ function showMotto(){
  card.append(h,document.createTextNode('“'+current.motto+'”'));document.body.append(card);
  const mine=card;setTimeout(()=>{mine.style.opacity='0'},9000);setTimeout(()=>{mine.remove();if(card===mine)card=null},10600);
 }
-window.addEventListener('sc-city-started',()=>{if(!(navigator.webdriver&&!new URLSearchParams(location.search).has('motto')))motto()});
+// Motto remains in the Keep banner panel; city entry does not open a toast.
 window.sc65Banner={list:()=>BANNERS.map(b=>({...b})),current:()=>current.id,set,motto:()=>current.motto,showMotto};
 })();

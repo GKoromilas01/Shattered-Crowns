@@ -2,6 +2,7 @@
 window.sc50OpeningStory=[
   {
     "video": "dawn",
+    "title": "The Oath of the Homeless",
     "caption": "Ere crowns were broken.",
     "lines": [
       "We counted wealth in bread, and doors unbarred;",
@@ -18,7 +19,7 @@ window.sc50OpeningStory=[
   },
   {
     "video": "village",
-    "caption": "Mercy beneath a broken crown.",
+    "caption": "No heir could bind the sundered realm.",
     "lines": [
       "Each lord would have our grain, our sons, our vow;",
       "The fields asked only hands, and gave us bread."

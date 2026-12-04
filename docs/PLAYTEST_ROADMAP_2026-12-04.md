@@ -92,3 +92,9 @@ Current0.96already has scWallBoxPoints/scWallQueueAdd/scWallQueueStep: dragging 
 7.Military supply: mapped stables/horses/cavalry,smith/equipment and understandable infantry recruitment.
 8.Intrigue/world life: moving advisors/spies,remote monastery,belief/healing/rumour networks and optional low-fantasy/mature social settings after tone/mechanics approval.
 Lens remains a separate future product-design discussion, not part of this game's release queue.
+
+## Owner reaffirmation — opening and future films, 4 December 2026
+- Current next slice remains opening readability and clean city entry; retain the owner-approved 0.97 sound mix.
+- Future intermediate story/milestone videos should develop the narrative, with the same palette, grounded medieval visual style and poetic Shakespeare-inspired English captions as the opening. Preserve usable old footage. Owner has credits: recommend additional shots when justified instead of forcing exposition into the short funeral clip. No additional footage has been generated or integrated by this reaffirmation.
+- Future proverb cards must replace initials such as AR with a recognisable author bust/portrait (Aristotle is the owner's example). Include optional English “Read more” with checked attribution and historical context. Anonymous sayings need symbolic art rather than invented author portraits. This is recorded future work, not present functionality.
+- Screenshots received: startup empty green world with motto/controls overlays; road context near farm/resources; unfinished wall foundations beside completed wall. The wall labels show 0%/needs workers, so distinguish unfinished construction from verified final mesh gaps.

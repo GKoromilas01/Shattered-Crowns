@@ -1,3 +1,6 @@
+## 0.98 candidate — A moment to remember
+Opening presentation allows more reading time, with Continue and Skip controls; the short funeral retains one strong line and a bounded final-frame hold. The city prepares during the opening and stays covered until its first rendered frame. Automatic entry motto/control messages are removed. Approved 0.97 sound, music, animation assets and economy remain unchanged. Additional story footage and illustrated proverb cards remain future work. See docs/validation/v098-opening.md; candidate, not merged release.
+
 ## v0.97.0 candidate — Quieter work and reliable first orders
 
 Work hits are 30% quieter than0.96 and attenuate to silence at distant camera zoom. Return to Game resumes successful saves, with manual pause and low-level import retained. The legacy2Dcamera no longer mistakes a tiny screen-space mouse movement for a map-space drag while3D owns input, preventing a lost first right-click order. Its redundant layout/hit/scroll loop also yields under3D, films, hidden tabs and the welcome screen. Preserves0.96 story, cinematic media, character motion, score, economy and save schema. See docs/validation/v097-audio-input.md. No merge/deployment.
