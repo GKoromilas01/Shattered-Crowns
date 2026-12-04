@@ -15,7 +15,7 @@ Avoid a simplistic faceless-good-vs-evil premise, a predestined chosen king, or 
 - Use natural cadence, restrained imagery and occasional older phrasing. Do not scatter arbitrary thou/thee/doth, force rhyme, paste famous quotations, or sacrifice clarity to archaic spelling. Modern task/menu controls may remain plain functional English.
 - Titles, introductory caption and verse lines form one coherent voice. Do not alternate modern stock captions such as 'An ordinary morning' with literary verse.
 - Keep lines concise and allocate readable on-screen time. A short film may need one strong line rather than several rushed lines. Subtitles are added by the game, never burned into generated video.
-- Keep the existing approved italic serif treatment and transparent background; avoid overlapping message cards. First proverb after six active minutes, not at city start.
+- Keep the existing approved italic serif treatment and transparent background; avoid overlapping message cards. Latest approved schedule for the next proverb update: first at10active minutes, then every20active minutes, not at city start. See PLAYTEST_ROADMAP_2026-12-04.md; current0.96/0.97 still use the historical six-minute schedule until that staged update is implemented.
 
 Approved tonal examples (not Shakespeare quotations):
 > One heart lies still; a thousand lose their shelter.
@@ -33,6 +33,6 @@ Approved additional scene1: king's funeral in a small stone chapel, closed coffi
 Proposed/approved direction for scene2: villagers welcome displaced families and offer bread/shelter. No such new clip has been received yet. Existing communal-meal footage can support that meaning in the meantime. The founding oath can be narrated over the existing valley/founding scene; a separate oath video is not automatically needed.
 
 ## Continuation and delivery
-Current completed/uploaded game is0.95 (game PR98). Public hub publication candidate is Sand Labs4.50/game0.95 (public PR92), not automatically live. Local0.96 candidate now includes startup flash, six-minute initial proverb, click/camera stability, shorter deer pursuit and this narrative rewrite, including the received funeral and all milestone-film captions. Local validation is in validation/v096-oath.md. Remote source push/publication remain separate pending gates; do not mark0.96 live because this brief exists.
+Current reviewed source candidate is0.97 (game PR98), following owner-approved0.96. Public hub publication candidate is Sand Labs4.50/current game (public PR92), not automatically live. Local0.96 candidate now includes startup flash, six-minute initial proverb, click/camera stability, shorter deer pursuit and this narrative rewrite, including the received funeral and all milestone-film captions. Local validation is in validation/v096-oath.md. Remote source push/publication remain separate pending gates; do not mark0.96 live because this brief exists.
 
 Owner prefers complete playable ZIP plus current Sand Labs Play launch. This ChatGPT client repeatedly fails binary artifact downloads, even small PNG/GLB. Deliver public direct GitHub file links verified against local bytes; do not send the owner repeatedly through Open/Save as. Existing public download branch publish/crowns-095 is a delivery route, not a protected game release. No self-merge; observe the standing CI/push/publication rules.

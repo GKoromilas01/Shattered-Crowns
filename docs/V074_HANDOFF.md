@@ -1,3 +1,8 @@
+> **Latest owner playtest backlog:** [Staged roadmap](PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.
+
+## Local0.97 candidate —4December2026
+Owner approved0.96 and requested narrow audio/pause/input fixes. Read validation/v097-audio-input.md for real-pointer reproduction (1pxmovement misread as70pxdrag) and bounded patch. Build on full0.96 with scripts/build-v097.py; never replace the whole historical audio/controller core from older sources. Keep Oath story/music/motions. Prior gameCI still running at last observation; no game push/cancellation. Publication remains prepared PR92 pending owner/Claude merge.
+
 ## Current local0.96 candidate —4December2026
 Owner approved The Oath of the Homeless and all-film poetic rewrite. Source changes committed; see NARRATIVE_DIRECTION.md and validation/v096-oath.md. New funeral retained,18cinematic real-media checks and real-city startup/camera/worker/film controls passed. Complete ZIP includes narrative handoff. Sand Labs PR92 prepared for0.96; not claimed live. Prior0.95 gameCI was still running when inspected, so no additional game push/cancellation. Do not lose this local0.96 continuation or overwrite with old compact HUD branches.
 

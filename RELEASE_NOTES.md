@@ -1,3 +1,7 @@
+## v0.97.0 candidate — Quieter work and reliable first orders
+
+Work hits are 30% quieter than0.96 and attenuate to silence at distant camera zoom. Return to Game resumes successful saves, with manual pause and low-level import retained. The legacy2Dcamera no longer mistakes a tiny screen-space mouse movement for a map-space drag while3D owns input, preventing a lost first right-click order. Its redundant layout/hit/scroll loop also yields under3D, films, hidden tabs and the welcome screen. Preserves0.96 story, cinematic media, character motion, score, economy and save schema. See docs/validation/v097-audio-input.md. No merge/deployment.
+
 ## v0.96.0 candidate — The Oath of the Homeless
 
 Owner-approved original poetic English unifies the opening and all milestone-film captions. The new funeral begins a succession crisis; refuge, exile and a shared founding promise give the village story its direction. All17prior video payloads and22music entries retained; adds the received funeral with a silent playback derivative and readable subtitle timing. No refugee/political mechanics claimed.
