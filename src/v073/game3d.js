@@ -222,7 +222,7 @@ diffuseColor.rgb=base;
     for (const [k, buf] of Object.entries(o.people.glbs)) ld.parse(buf, '', gltf => {
       const box = new THREE.Box3().setFromObject(gltf.scene), h = Math.max(.01, box.max.y - box.min.y);
       gltf.scene.traverse(m => { if (m.isMesh || m.isSkinnedMesh) { m.castShadow = true; m.frustumCulled = false; if (m.material) m.material.roughness = Math.max(.7, m.material.roughness || 0); } });
-      const clips = {}; for (const c of gltf.animations) clips[c.name] = c;
+      const clips = {}; for (const c of gltf.animations) { const clip=c.clone(); if(/carry|hammer|chop|mine|shoot_bow/i.test(c.name))for(const t of clip.tracks)if(/Hips\.position$/.test(t.name)){const x=t.values[0],z=t.values[2];for(let i=0;i<t.values.length;i+=3){t.values[i]=x;t.values[i+2]=z}}clips[c.name]=clip; }
       PPL[k] = { scene: gltf.scene, clips, sc: PH / h, foot: -box.min.y * PH / h }; if (--left === 0) { fillClips(); pplReady = 1; }
     }, err => { console.warn('character ' + k + ' failed', err); if (--left === 0) { fillClips(); pplReady = 1; } });
   }
@@ -255,10 +255,7 @@ diffuseColor.rgb=base;
     if (o2 && o2.type === 'gather') return (tt === 'tree' ? has(r, /chop/i) : has(r, /mine/i)) || has(r, /hammer/i) || has(r, /^idle/i);
     return has(r, /^idle/i);
   }
-  function playClip(r, name) {
-    if (!name || r.cur === name) return; const next = r.act[name]; if (!next) return;
-    next.reset().setEffectiveTimeScale(r.rate).fadeIn(.18).play(); next.time = next.getClip().duration * r.phase; if (r.cur && r.act[r.cur]) r.act[r.cur].fadeOut(.18); r.cur = name;
-  }
+  function playClip(r,name,shot=0){const shooting=/shoot_bow/i.test(name||''),restart=shooting&&shot!==r.shotAt;if(!name||r.cur===name&&!restart)return;const next=r.act[name];if(!next)return;next.reset().setEffectiveTimeScale(r.rate).fadeIn(.18).play();next.time=shooting?0:next.getClip().duration*r.phase;if(r.cur&&r.cur!==name&&r.act[r.cur])r.act[r.cur].fadeOut(.18);r.cur=name;if(shooting)r.shotAt=shot;}
   function disposeRig(r) { if (!r) return; r.mixer.stopAllAction(); r.mixer.uncacheRoot(r.body); mixers.delete(r.mixer); rigStates.delete(r.mixer); }
 
   // Tiny reusable hand tools; original worker mesh/materials are untouched.
@@ -397,16 +394,17 @@ diffuseColor.rgb=base;
       e.root.rotation.y = b.rot ? Math.PI / 2 : 0; e.root.position.set(b.x, footY(b.x, b.y + 8, e.width * .35) - 1, b.y + 8); e.site = b; e.ratio = ratio;
     });
     sync(reg.n, s.nodes, n => s.nodes.indexOf(n), n => ({ root: nodeObj(n), sig: n.amount > 0 ? 'a' : 'd', sigOf: it => (it.amount > 0 ? 'a' : 'd') }), (e, n) => { e.root.position.set(n.x, hAt(n.x, n.y + 6) - .5, n.y + 6); });
+    window.sc992WorkSlots?.spread(s.units,{paused:s.cityPaused,dt:Math.min(.1,(performance.now()-(frame.spreadAt||performance.now()))/1000),valid:(x,y)=>x>0&&y>0&&x<W&&y<H&&hAt(x,y)>WL+4});frame.spreadAt=performance.now();
     sync(reg.u, s.units.filter(u => u.hp > 0), u => u.id, u => { const r = pplReady ? rigged(u.type, u.team, u.id) : null; const g = r ? r.holder : person(u.type, u.team, u.id); const root = new Group(); root.add(g); return { root, g, r, px: u.x, py: u.y, sig: u.type + pplReady, sigOf: it => it.type + pplReady }; }, (e, u) => {
       const dx = u.x - e.px, dy = u.y - e.py; const moving = dx * dx + dy * dy > .01; if (moving) { e.heading = Math.atan2(dx, dy); e.walk = 1; e.still = 0; } else { e.walk = Math.max(0, (e.walk || 0) - .1); e.still = (e.still || 0) + 1; }
       e.px = u.x; e.py = u.y; if (e.heading !== undefined) e.g.rotation.y = e.heading;
-      if (e.r) { playClip(e.r, chooseClip(e.r, u, moving || e.still < 6)); const hunting=hunts.some(h=>h.u===u&&!h.a.dead);setTool(e.r,hunting?'bow':u.order?.type==='build'?'hammer':u.order?.type==='gather'?(u.order.target?.type==='tree'?'axe':'pick'):null);e.root.position.set(u.x, hAt(u.x, u.y + 2), u.y + 2); }
+      if (e.r) { playClip(e.r, chooseClip(e.r, u, moving || e.still < 6),u._shotAt||0); const hunting=hunts.some(h=>h.u===u&&!h.a.dead);setTool(e.r,hunting?'bow':u.order?.type==='build'?'hammer':u.order?.type==='gather'?(u.order.target?.type==='tree'?'axe':'pick'):null);e.root.position.set(u.x, hAt(u.x, u.y + 2), u.y + 2); }
       else e.root.position.set(u.x, hAt(u.x, u.y + 2) + (e.walk ? Math.abs(Math.sin(time * 11 + u.id)) * 2.2 : 0), u.y + 2);
     });
     harvestTick(s);
     if (waterMat.map) waterMat.map.offset.set((time * .004) % 1, (time * .002) % 1);
     if (mixers.size) { const dtm = Math.min(.1, Math.max(.001, (performance.now() - (lastMix || performance.now())) / 1000)); lastMix = performance.now(); for (const mx of mixers) {const r=rigStates.get(mx);if(r?.spineBase)r.spine.quaternion.copy(r.spineBase);mx.update(dtm);if(r?.farmer&&r.spine){r.spineBase=r.spine.quaternion.clone();if(r.cur==='harvest_sickle')r.spine.rotateX(.22);}} if (nframe % 90 === 0) for (const mx of [...mixers]) { let n = mx.getRoot(); while (n && n !== scene) n = n.parent; if (!n) {mixers.delete(mx);rigStates.delete(mx);} } }
-    decorTick(); faunaTick(); shakeTick(s); huntTick(); carryTick(); puffTick(); renderer.render(scene, cam); drawHud(s, v, Math.min(window.devicePixelRatio || 1, 2)); nframe++;
+    decorTick(); faunaTick(); shakeTick(s); huntTick(s.cityPaused); carryTick(s.cityPaused); puffTick(); renderer.render(scene, cam); drawHud(s, v, Math.min(window.devicePixelRatio || 1, 2)); nframe++;
     if (!pending) { pending = true; queueMicrotask(grabOverlay); } // the game paints its own overlays after this call returns: copy them for the next frame
     return true;
   }
@@ -695,18 +693,18 @@ diffuseColor.rgb=base;
   function carryStart(u, a, share) {
     let best = null, bd = 1e9; for (const b of (window.scHoverBuildings || [])) { if (!b || b.hp <= 0 || b.team !== 0 || (b.type !== 'granary' && b.type !== 'keep')) continue; const d = Math.hypot(b.x - u.x, b.y - u.y) - (b.type === 'granary' ? 150 : 0); if (d < bd) { bd = d; best = b; } }
     if (!best || !u || !(u.hp > 0)) return false;
-    const prop = new THREE.Mesh(new THREE.BoxGeometry(5, 3.4, 3.4), new THREE.MeshStandardMaterial({ color: 0x8a3b2c, roughness: .8 })); prop.castShadow = true; scene.add(prop);
+    const prop = new THREE.Mesh(new THREE.SphereGeometry(1,8,6), new THREE.MeshStandardMaterial({ color: 0x99764d, roughness: .95 }));prop.scale.set(3.2,2.1,2.2); prop.castShadow = true; scene.add(prop);
     const o = { type: 'move', x: best.x, y: best.y + 42 }; u.order = o; u.target = null; a.meat = Math.max(0, (a.meat || 0) - (share || 18)); u._meat = true; carries.push({ u, o, prop, t: 0, food: share || 18, to: best }); return true;
   }
-  function carryTick() {
+  function carryTick(paused=false) {
     const now = performance.now(); for (const [, fl] of fields) { if (fl.still) continue; fl.g.rotation.z = Math.sin(now * .0016 + fl.ph) * .018; fl.g.rotation.x = Math.cos(now * .0013 + fl.ph) * .012; } /* v0.88: crops sway in the wind */
     const dt = Math.min(.1, (now - (carryTick.l || now)) / 1000); carryTick.l = now;
     for (let i = carries.length - 1; i >= 0; i--) {
-      const c = carries[i], u = c.u; c.t += dt;
+      const c = carries[i], u = c.u; if(!paused)c.t += dt;
       const oo = u.order, done = Math.hypot(u.x - c.to.x, u.y - c.to.y) < 62 || c.t > 60 || !(u.hp > 0) || (oo && oo !== c.o && oo.type !== 'move');
-      c.prop.position.set(u.x - 2, hAt(u.x, u.y) + 12 + Math.abs(Math.sin(now * .012)) * .6, u.y); c.prop.rotation.y = now * .0003;
+      const e=reg.u.get(u.id),r=e?.r;if(r?.leftHand&&r?.rightHand){e.root.updateWorldMatrix(true,true);const left=r.leftHand.getWorldPosition(new THREE.Vector3()),right=r.rightHand.getWorldPosition(new THREE.Vector3());c.prop.position.copy(left.add(right).multiplyScalar(.5));c.prop.position.y+=.6;c.prop.rotation.y=e.g.rotation.y;}else if(e){c.prop.position.copy(e.root.position);c.prop.position.y+=11;c.prop.rotation.y=e.g.rotation.y;}else c.prop.position.set(u.x,hAt(u.x,u.y)+11,u.y+2);
       if (u.order !== c.o && !done) u.order = c.o;
-      if (done) { scene.remove(c.prop); u._meat = false; if (u.order === c.o) u.order = null; carries.splice(i, 1); if (u.hp > 0) { try { window.scHuntFood && window.scHuntFood(c.food); } catch (_) { } } }
+      if (done&&!paused) { scene.remove(c.prop);c.prop.geometry.dispose();c.prop.material.dispose(); u._meat = false; if (u.order === c.o) u.order = null; carries.splice(i, 1); if (u.hp > 0) { try { window.scHuntFood && window.scHuntFood(c.food); } catch (_) { } } }
     }
   }
   function huntKill(a, hunter) {
@@ -731,18 +729,25 @@ diffuseColor.rgb=base;
     if (now - (a.dustAt || 0) > 260) { a.dustAt = now; dust(a.x, a.z, 1); }
     return true;
   }
-  function huntTick() {
-    const now = performance.now(), dt = Math.min(.1, (now - (huntTick.l || now)) / 1000); huntTick.l = now;
+  function huntTick(paused=false) {
+    const now = performance.now(), dt = Math.min(.1, (now - (huntTick.l || now)) / 1000); huntTick.l = now;if(paused)return;
     for (let i = hunts.length - 1; i >= 0; i--) {
       const h = hunts[i], u = h.u, a = h.a; h.t += dt;
       const oo = u.order, userCmd = oo && oo !== h.o && (oo.type !== 'move' || Math.hypot(oo.x - a.x, oo.y - a.z) > 80);
-      if (!(u.hp > 0) || a.dead || h.t > 120 || userCmd) { hlog.push([userCmd ? 'user' : a.dead ? 'dead' : h.t > 120 ? 'time' : 'hp', Math.round(now)]); if (hlog.length > 20) hlog.shift(); hunts.splice(i, 1); continue; }
+      if (!(u.hp > 0) || a.dead || h.t > 120 || userCmd) { if(h.arrow){scene.remove(h.arrow.g);h.arrow.g.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}});h.arrow=null;}u._aiming=false;u._shootUntil=0;hlog.push([userCmd ? 'user' : a.dead ? 'dead' : h.t > 120 ? 'time' : 'hp', Math.round(now)]); if (hlog.length > 20) hlog.shift(); hunts.splice(i, 1); continue; }
       if (u.order !== h.o) u.order = h.o; h.o.x = a.x; h.o.y = a.z; u.target = null;
       const hd = Math.hypot(u.x - a.x, u.y - a.z); if (hd < 70) h.near = (h.near || 0) + dt; else h.near = 0; /* v0.86.2: cornered deer at the water: close enough for 2.5 s counts as a hit */
-      if ((hd < 22 || h.near > 2.5 && hd < 70) && now - h.hitAt > 1100) { h.near = 0;
+      const eligible=hd<22||h.near>2.5&&hd<70;
+      if(!h.aimAt&&eligible&&now-h.hitAt>800){h.aimAt=now;h.aimAge=0;u._aiming=true;u._shotAt=now;u._shootUntil=now+1450;const e=reg.u.get(u.id);if(e)e.heading=Math.atan2(a.x-u.x,a.z-u.y);}
+      if(h.aimAt){h.o.x=u.x;h.o.y=u.y;h.aimAge+=dt;const age=h.aimAge*1000;
+        if(age>=900&&!h.arrow){const g=new Group(),wood=new THREE.MeshBasicMaterial({color:0xb38a51}),shaft=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,6,5),wood),tip=new THREE.Mesh(new THREE.ConeGeometry(.42,1.3,5),new THREE.MeshBasicMaterial({color:0xd9d3bb}));shaft.rotation.x=Math.PI/2;tip.rotation.x=Math.PI/2;tip.position.z=3.5;g.add(shaft,tip);const r=reg.u.get(u.id)?.r;const from=r?.leftHand?r.leftHand.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(u.x,hAt(u.x,u.y)+14,u.y+2);h.arrow={g,from};scene.add(g);window.dispatchEvent(new CustomEvent('sc-hunt-arrow',{detail:{workerId:u.id}}));}
+        if(h.arrow){const to=new THREE.Vector3(a.x,hAt(a.x,a.z)+8,a.z),t=clamp((age-900)/220,0,1);h.arrow.g.position.copy(h.arrow.from).lerp(to,t);h.arrow.g.lookAt(to);}
+      }
+      if(h.aimAt&&h.aimAge>=1.12){h.near=0;h.aimAt=0;u._aiming=false;if(h.arrow){scene.remove(h.arrow.g);h.arrow.g.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}});h.arrow=null;}
+
         h.hitAt = now; u._hit = now; a.hp = (a.hp === undefined ? 3 : a.hp) - 1; a.sta = Math.max(a.sta || 0, 3.5); a.fleeT = now + 5000; a.fleeX = u.x; a.fleeY = u.y; a.hunted = true; dust(a.x, a.z, 2);
         try { window.dispatchEvent(new CustomEvent('sc-work-hit', { detail: { type: 'tree', near: clamp(1 - Math.hypot((tx || 0) - a.x, (ty || 0) - a.z) / 650, .3, 1) } })); } catch (_) { }
-        if (a.hp <= 0) { huntKill(a, u); for (let j = hunts.length - 1; j >= 0; j--) if (hunts[j].a === a) { if (hunts[j].u.order === hunts[j].o && !hunts[j].u._meat) hunts[j].u.order = null; hunts.splice(j, 1); } break; }
+        if (a.hp <= 0) { huntKill(a, u); for (let j = hunts.length - 1; j >= 0; j--) if (hunts[j].a === a) { const other=hunts[j];if(other.arrow){scene.remove(other.arrow.g);other.arrow.g.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}});other.arrow=null;}other.u._aiming=false;other.u._shootUntil=0; if (hunts[j].u.order === hunts[j].o && !hunts[j].u._meat) hunts[j].u.order = null; hunts.splice(j, 1); } break; }
       }
     }
   }

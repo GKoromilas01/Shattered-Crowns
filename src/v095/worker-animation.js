@@ -6,6 +6,8 @@
   function chooseClip(names,u,context={}){
     const has=re=>names.find(n=>re.test(n)),idle=()=>{const all=names.filter(n=>/^idle/i.test(n));return all.length?all[Math.floor(hash(u.id)*all.length)]:null};
     if(u.hp<=0)return has(/dead|fall/i)||idle();
+    if(u._meat)return has(/carry/i)||has(/^Walking$/)||idle();
+    if(u._aiming||u._shootUntil>context.now)return has(/shoot_bow/i)||idle();
     if(u._hit&&context.now-u._hit<650)return (context.hunting?has(/shoot_bow/i):null)||has(/chop|hammer|attack|slash|combo|hook/i)||idle();
     if(context.moving)return ((u.carry>0||u._meat)&&has(/carry/i))||(context.hunting&&has(/^Running$/))||has(/^Walking$/)||idle();
     const o=u.order;

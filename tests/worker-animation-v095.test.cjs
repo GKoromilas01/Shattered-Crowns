@@ -35,3 +35,5 @@ test('farm workers represent actual filled crop jobs, not extra population',()=>
   assert.equal(farmWorkers([{...buildings[0],hp:0}],staff,()=> 'corn').length,0);
   assert.equal(farmWorkers(buildings,[{id:10,filled:100}],()=> 'wheat').length,3);
 });
+
+test('meat transport wins over the last hit;an aimed shot remains visible',()=>{assert.equal(chooseClip(names,{id:1,hp:100,_meat:true,_hit:100,_shootUntil:2000},{now:200,hunting:true,moving:true}),'Carry_Heavy_Object_Walk');assert.equal(chooseClip(names,{id:1,hp:100,_shootUntil:2000},{now:200,hunting:true,moving:false}),'shoot_bow')});

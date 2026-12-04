@@ -173,3 +173,5 @@ Aristotle wide still now visually inspected: full marble bust fits within wide f
 
 ## Confucius bust received — 4 December 2026
 Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP CRC passed, saved assets/v099/originals/confucius-bust.jpg. Visually inspected square bust: distinct Chinese traditional scholar interpretation, warm ivory/gold and dark olive background; smoother carving than Aristotle, visible generated inscriptions on robe. Suitable pilot candidate; remove/avoid unsupported inscriptions before final portrait UI use. Not historical likeness verification or integrated asset. Marcus Aurelius attempt appeared too close to Aristotle; pause that identity, do not mislabel it. Avoid using Aristotle face reference for every identity; specify shared material/light/background in text.
+
+- 0.99.2: assets/v0992/runtime/realm-dawn-cover.webp is a clean0.5second frame extracted from owner realm-dawn.mp4,960px wide,for matching loading/handoff appearance. No AI generation. Carry bundle is simple procedural cloth-coloured ellipsoid,not a replacement character asset.

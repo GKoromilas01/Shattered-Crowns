@@ -1,0 +1,6 @@
+PASS: no visible 2D fallback during 3D load; first proverb remains delayed
+PASS: farm staff count, 3 motions, distinct phases, pause and workplace cleanup
+PASS: keep selection and worker recruitment leave camera position/rotation/zoom unchanged
+PASS: Return to Game restores a paused save and resumes gameplay
+PASS: work mix silent zoomed out, full near-camera mix zoomed in; music settings unchanged
+PASS: pan, Shift selection, right rotation, film map suppression/resume

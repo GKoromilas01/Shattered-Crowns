@@ -1,0 +1,6 @@
+loaded
+settings: light/20, manual High override, light enabled again
+PASS actual3Dcity:preload behind film,firstframe handoff,no blank/loading/2Dbutton,no uncovered frame,resumed simulation;no page errors
+PASS three farm choice buttons align at equal y,width,height;cost labels retained
+PASS one Sound toolbar control,independent music/effects and Escape without changing game pause
+PASS visible bow windup/arrow,meat carry clip,in-place root and hand-attached bundle {'bow': True, 'arrow': True, 'carry': True, 'attached': True, 'rootFixed': True}

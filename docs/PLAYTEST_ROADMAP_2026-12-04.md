@@ -111,3 +111,6 @@ First-caravan.jpg received from generation_1f1efeb4-c116-6f00-8377-e411b1fe076a_
 ## Monastery media and future terrain placement — 4 December 2026
 Monastery-hospitality.mp4 received, preserved assets/v099/originals; ZIP CRC/full FFmpeg decode passed, metadata in assets/v099/monastery-receipt.json. Not integrated or published. Owner approved secluded high-ground monastery placement for FUTURE versions, not immediate terrain changes: propose2–3 suitable plateau/hillside choices per map, clear placement preview and path access; supply/pilgrimage/protection mechanics staged later. Preserve existing saves and avoid maps with no eligible site.
 Next: assess existing school/theatre/shipyard movies before requesting replacements; then proverb bust pilot. New media integration/caption writing/pacing remains outstanding.
+
+## Latest0.99.2playtest decisions
+See CONTINUATION_V0992_FLOW_AUDIO_WORK.md: natural-length crossfades/less intro text,first-painted3Dhandoff,no unsolicited2Dbutton,30%lower work SFX from0.99.1,one Sound popup,farm card alignment,hand-held carry/visible bow and construction spacing. Theatre expansion requires a new audience-reaction film; proposed16–20second combined scene,not implemented footage.
