@@ -22,3 +22,8 @@ Actual-city t_v99.py passed: first-paint cover, new opening preload, funeral pau
 Existing gameplay regression passed on0.99: three independent staffed farm animations, workplace pause/cleanup, Keep selection/recruitment camera stability, saved-game return/resume, zoom-dependent work audio, film map suppression/resume, pan,Shift selection and right rotation; no page errors.
 
 Final fixture logs retained under docs/validation/v099-*-checks.txt. No FPS performance claim. Full remote CI remains separate from these targeted checks.
+
+## Standalone verification completed
+The full standalone passed with every request except the HTML response blocked: city entry, all24film/22music catalogue values, decoding a new embedded film,Skip/resume and zero page errors. Managed Chromium blocked file:// by administrator policy; therefore this test used a normal local HTML response with all further requests blocked. No external files/server are required by the artifact itself. A giant DevTools route.fulfill response was unsuitable for this155MB artifact and was replaced by normal serving; not a game defect.
+
+Source implementation38ada67; final test/handoff checkpoint follows. Targeted local checks passed; remote CI is pending the new push and is not claimed green.

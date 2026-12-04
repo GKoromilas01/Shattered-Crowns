@@ -17,7 +17,7 @@ with sync_playwright() as p:
     external=[]
     def offline_route(route):
         if route.request.url==URL:
-            route.fulfill(content_type='text/html',body=Path('/workspace/deliverables/shattered-crowns-0.99/index.html').read_text())
+            route.continue_()
         else:
             external.append(route.request.url)
             route.abort()

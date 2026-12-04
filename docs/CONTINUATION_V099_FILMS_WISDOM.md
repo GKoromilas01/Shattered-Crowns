@@ -25,3 +25,6 @@ Finish relevant browser checks, check source CI once before push, commit impleme
 Earlier school still upload generation_1f1efedc was also recovered and preserved as assets/v099/originals/school-learning.jpg; ZIP CRC passed. No source originals intentionally discarded.
 
 Targeted actual-city integration, broader existing gameplay regression, isolated wisdom schedule/context and cinematic queue fixtures now passed. Scoped pause-curtain fix is included. See validation/v099-films-wisdom.md and adjacent check logs. Source CI previously cancelled/completed, not cancelled by us; next source push may proceed after local checkpoint. Offline/self-contained package check remains in progress.
+
+## Final local checkpoint
+Implementation38ada67, all targeted checks now passed including self-contained standalone with external requests blocked. Test source corrected to use ordinary HTML response rather than huge DevTools injection; managed file:// restriction documented. Package contains all24films and22music values. Next operation: single game source push after previous CI completed, public hub candidate push, and full ZIP prerelease asset upload. No merge/live deployment. Future mountain placement and major construction balancing remain staged.
