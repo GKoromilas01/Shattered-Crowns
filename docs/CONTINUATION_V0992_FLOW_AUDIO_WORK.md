@@ -38,3 +38,6 @@ Owner explicitly excludes Mystras; retain all other 21 recorded tracks, includin
 
 ## Final candidate verification
 Final combined real-city test passed all startup, Sound popup, farm alignment, bow/arrow/carry checks (docs/validation/v0992-city-checks.txt). Flow and broader gameplay checks passed. Node checks passed again including the21-track shuffle cycle and Mystras exclusion. Packaged models, portraits, media and proverb/event-film blocks byte-identical to0.99.1. No remote CI success or live merge claimed. Publication identifiers are recorded after upload.
+
+## Uploaded owner delivery
+Implementation e09d7c1 on fix/v0992-cinematic-flow; game review PR https://github.com/GKoromilas01/Shattered-Crowns/pull/100 . Sand Labs candidate7147d0b on publish/crowns-095, PR https://github.com/GKoromilas01/Sand-Labs-Public/pull/92 . Offline distribution3ea0003 on downloads/crowns-0.99.2-play. Public codeload ZIP downloaded and verified: CRC,exact HTML,all46media SHA256 hashes passed. Download https://codeload.github.com/GKoromilas01/Sand-Labs-Public/zip/refs/heads/downloads/crowns-0.99.2-play . Review branches uploaded; no self-merge or live deployment. Next: owner playtest,independent review/CI,then approved release; optional theatre footage remains future.
