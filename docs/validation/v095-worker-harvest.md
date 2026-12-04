@@ -23,3 +23,5 @@ Owner approved integration, asynchronous farm animations and GitHub upload after
 `python scripts/build-v095.py OWNER_FULL_094.html OUTPUT_095.html web` reproduces tested web/standalone. `python scripts/build-worker-updater.py` creates the small helper at /workspace/deliverables/update-shattered-crowns-0.95.html. User downloads HTML then opens locally and chooses complete0.94HTML. Rawbinaryartifact Save as is unreliable in their client.
 
 0.95 remains an unmerged review candidate. Owner/Claude decide release/merge. No automatic public deployment. Existing horse model and unused3Dship assets audited separately; no asset regeneration needed now.
+
+Final local result: 13 Node policy/performance checks,22 release pipeline checks,2 asset tests,1 build guard test,3 media tests and the real-city browser test passed. The paused spine quaternion remains identical across frames. Updater output SHA256:0019b5ab5ba303ce4fbd3de366d782b55981a9e30c161c38f3c5b6cce9b5e113. Full GitHub CI is a separate pending gate after upload, not claimed green. Latest owner release e90eec1 integrated; all renderer additions from that release are retained verbatim.

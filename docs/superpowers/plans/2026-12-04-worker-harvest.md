@@ -27,3 +27,5 @@ Mixed skeleton scales; phase reset causing synchronization; manual unit commands
 ## Ledger
 - Starting cf81a48, clean. Branch feat/v095-worker-harvest. Existing asset originals preserved.
 - Baseline headless0.94 control/film test started before source changes.
+- Completed focused tests, independent review and actual city/film/controls integration; fixed cumulative spine-pose mutation and checked quaternion stability during pause.
+- Local HTML updater verified byte-identical to built standalone. No deployment/self-merge. Owner additionally authorized GitHub upload after local checks.
