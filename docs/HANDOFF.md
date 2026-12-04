@@ -1,3 +1,5 @@
+> **Latest correction:** [0.99.1 music/captions continuation](CONTINUATION_V0991_MUSIC_CAPTIONS.md). Read actual verification/publication state before continuing.
+
 > **Latest continuation:** [0.99 films and illustrated wisdom](CONTINUATION_V099_FILMS_WISDOM.md). Local candidate; consult verification/delivery status before claiming publication.
 
 > **Latest local continuation:** [0.98 opening checkpoint](CONTINUATION_V098_OPENING.md). Work in progress; future films/proverb portraits are recorded, not shipped.
