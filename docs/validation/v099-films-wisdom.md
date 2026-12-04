@@ -27,3 +27,12 @@ Final fixture logs retained under docs/validation/v099-*-checks.txt. No FPS perf
 The full standalone passed with every request except the HTML response blocked: city entry, all24film/22music catalogue values, decoding a new embedded film,Skip/resume and zero page errors. Managed Chromium blocked file:// by administrator policy; therefore this test used a normal local HTML response with all further requests blocked. No external files/server are required by the artifact itself. A giant DevTools route.fulfill response was unsuitable for this155MB artifact and was replaced by normal serving; not a game defect.
 
 Source implementation38ada67; final test/handoff checkpoint follows. Targeted local checks passed; remote CI is pending the new push and is not claimed green.
+
+## Actual uploaded delivery state — 4 December 2026
+Game source1aecfba pushed to feat/v095-worker-harvest; implementation38ada67; PR98 updated and open. Public hub6d7b207 on publish/crowns-095, PR92 updated/open; not merged/live. Do not push this final documentation-only checkpoint over running source CI.
+
+Working owner ZIP: https://codeload.github.com/GKoromilas01/Sand-Labs-Public/zip/refs/heads/downloads/crowns-0.99-play . Distribution branchb6c078c, generated folder at /workspace/crowns-099-download. Public ZIP downloaded successfully:106,004,785bytes; CRC,exact packaged HTML and all46media hashes passed. Extract complete folder and open index.html; keep media beside it. Models/scripts/portraits inline; native media local, no model XHR. Original single-HTML ZIP also retained locally at deliverables/Shattered-Crowns-0.99-Play.zip,106,602,543bytes.
+
+Release-asset upload attempts returned Forbidden on uploads.github.com; gh rolled back the unsuccessful release and no prerelease publication is claimed. Automatic branch ZIP is the successful alternative, no split ZIP or removed media. All targeted local checks passed. Remote source CI remains separate/pending, never labelled green. Final local record may be committed without pushing until CI idle.
+
+Owner next step: test new opening,Menu film replays,school sequence and wisdom cards (first10active minutes,next20). Future: expand portraits only after pilot feedback;major-work pacing and secluded monastery placement remain staged. No further Leonardo generation needed for this version.
