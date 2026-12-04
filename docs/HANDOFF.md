@@ -1,3 +1,5 @@
+> Next opening media work: [re-edit continuation](OPENING_REEDIT_NEXT.md). Owner wants one Leonardo step at a time;reuse existing films.
+
 > Latest: [0.99.3 ordered music-loop correction](CONTINUATION_V0993_MUSIC_LOOP.md). Owner excludes Mystras;one unified21-track list.
 
 > **Latest owner playtest work:** [0.99.2 flow/audio/work continuation](CONTINUATION_V0992_FLOW_AUDIO_WORK.md). Local verification/publication status must be checked before release claims.

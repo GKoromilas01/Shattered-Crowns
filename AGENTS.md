@@ -1,3 +1,5 @@
+> Latest future opening edit: [reuse existing films and step-by-step deathbed bridge](docs/OPENING_REEDIT_NEXT.md). Not yet integrated;0.99.3remains current candidate.
+
 > Latest: [0.99.3 ordered music-loop correction](docs/CONTINUATION_V0993_MUSIC_LOOP.md). Owner excludes Mystras;one unified21-track list.
 
 > **Latest owner playtest work:** [0.99.2 flow/audio/work continuation](docs/CONTINUATION_V0992_FLOW_AUDIO_WORK.md). Local verification/publication status must be checked before release claims.
