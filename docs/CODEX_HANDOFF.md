@@ -86,3 +86,6 @@ Received `assets/v095/incoming/woodland_worker_animated.glb` (Mixamo,All Added,S
 
 ## v0.95 worker integration — 4 December 2026
 Owner confirmed0.94 performs well, then authorized worker integration and GitHub upload after checks. Branch feat/v095-worker-harvest. See docs/validation/v095-worker-harvest.md and docs/superpowers/plans/2026-12-04-worker-harvest.md for scope, tests, limitations and delivery. Prepared GLB retains owner geometry/color/66-joint rig, strips horizontal clip travel, adds rotation-only legacy work/idle clips. No new generations. Three farm actors represent current economic staff, not additional population or orders. New retreat AI, cavalry and unused ship3D assets are out of scope. Never merge own PR.
+
+## Already verified by the owner (2026-12-03) — never re-ask
+Google login via Bios works (incognito test passed), Supabase URL config and redirects are correct, account-saves SQL migration applied (sand_app_saves 1/1/1), bright-processor function deployed. Full list: private repo docs/ATLAS-HANDOFF.md section 8.

@@ -359,3 +359,9 @@ Fences: makeFence/ringPts/rectPts in game3d.js; wheat/corn fields get a rectangu
 
 ## v0.95 worker integration — 4 December 2026
 Owner confirmed0.94 performs well, then authorized worker integration and GitHub upload after checks. Branch feat/v095-worker-harvest. See docs/validation/v095-worker-harvest.md and docs/superpowers/plans/2026-12-04-worker-harvest.md for scope, tests, limitations and delivery. Prepared GLB retains owner geometry/color/66-joint rig, strips horizontal clip travel, adds rotation-only legacy work/idle clips. No new generations. Three farm actors represent current economic staff, not additional population or orders. New retreat AI, cavalry and unused ship3D assets are out of scope. Never merge own PR.
+
+## v0.93.0 (2026-12-03 late) - rock/gold variety + mining effects
+- src/v073/game3d.js (+ paired JSON copy in index.html): nodeObj0 now picks 4 rock shapes (boulder, jagged slab, spires, cluster), 3 rock tints, size 0.8-1.4x, 3 gold-vein layouts x 3 gold materials, chosen by hash of node x,y.
+- hitFx(nd)/chipTick(): chips + dust fly at each 950 ms sc-work-hit (stone grey, gold sparks, tree wood chips). Exposed window.sc73Hunt.hitFx / nodes().
+- Headless test /tmp/t_v93.py ran with no page errors; visual check was blocked by the farm modal (not confirmed by eye). Owner should check rocks/effects by playing.
+- Pending: farm modal icons (wait for Leonardo wheat/corn/sheep images), seasonal events pop-up, harvest animation.
