@@ -60,21 +60,7 @@ def externalize_media(media, out):
     return result
 
 
-def build(source, standalone, web, version='0.94.0'):
-    html = source.read_text(encoding='utf-8')
-    if "window.scGameVersion='0.93.0'" not in html:
-        raise ValueError('Use the complete owner-uploaded 0.93 HTML as input')
-    html = patch_main_loop(html)
-    perf = (ROOT / 'src/v094/performance.js').read_text()
-    html = html.replace('</head>', '<script id="sc94Performance">' + perf + '</script></head>', 1)
-    html = replace_script(html, 'sc71DisplayPresentation', (ROOT / 'src/v071/presentation.js').read_text())
-    game = (ROOT / 'src/v073/kit.js').read_text() + '\n' + (ROOT / 'src/v073/game3d.js').read_text().replace("import { makeKit } from './kit.js';\n", '', 1)
-    html = replace_script(html, 'sc73Game', json.dumps(game).replace('</', '<\\/'))
-    html = replace_script(html, 'sc47MediaLoader', (ROOT / 'src/v094/media-loader.js').read_text())
-    # Version labels only, not saved-state/schema fields or embedded media.
-    html = html.replace('0.93.0', version)
-    standalone.parent.mkdir(parents=True, exist_ok=True)
-    standalone.write_text(html, encoding='utf-8')
+def write_web(html, web, version):
     web.mkdir(parents=True, exist_ok=True)
     media = externalize_media(json.loads(script_content(html, 'sc47Media')), web)
     html = replace_script(html, 'sc47Media', json.dumps(media, separators=(',', ':')))
@@ -90,6 +76,25 @@ def build(source, standalone, web, version='0.94.0'):
         html = html[:match.end()] + fill + html[match.end():]
     (web / 'index.html').write_text(html, encoding='utf-8')
     (web / 'data/media.json').unlink(missing_ok=True)  # Superseded by the small inline URL catalogue.
+    return media
+
+
+def build(source, standalone, web, version='0.94.0'):
+    html = source.read_text(encoding='utf-8')
+    if "window.scGameVersion='0.93.0'" not in html:
+        raise ValueError('Use the complete owner-uploaded 0.93 HTML as input')
+    html = patch_main_loop(html)
+    perf = (ROOT / 'src/v094/performance.js').read_text()
+    html = html.replace('</head>', '<script id="sc94Performance">' + perf + '</script></head>', 1)
+    html = replace_script(html, 'sc71DisplayPresentation', (ROOT / 'src/v071/presentation.js').read_text())
+    game = (ROOT / 'src/v073/kit.js').read_text() + '\n' + (ROOT / 'src/v073/game3d.js').read_text().replace("import { makeKit } from './kit.js';\n", '', 1)
+    html = replace_script(html, 'sc73Game', json.dumps(game).replace('</', '<\\/'))
+    html = replace_script(html, 'sc47MediaLoader', (ROOT / 'src/v094/media-loader.js').read_text())
+    # Version labels only, not saved-state/schema fields or embedded media.
+    html = html.replace('0.93.0', version)
+    standalone.parent.mkdir(parents=True, exist_ok=True)
+    standalone.write_text(html, encoding='utf-8')
+    media = write_web(html, web, version)
     print(json.dumps({'version': version, 'standalone_bytes': standalone.stat().st_size,
                       'web_html_bytes': (web / 'index.html').stat().st_size,
                       'films': len(media['video']), 'tracks': len(media['music'])}))

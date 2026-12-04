@@ -1,3 +1,9 @@
+## v0.95.0 candidate — Workers in the fields
+
+The owner-created colored 4,480-triangle worker joins the existing appearances and retains its identity when changing jobs. Staffed wheat/corn farms display up to three existing job slots using cutting, gathering and bundle-handling motions, with independent phases and modest speed variation. Closing an unstaffed/paused workplace removes its actors; city pause freezes them. Reuses existing idle, chopping, mining, carrying and building motions. Hunters can use the existing running clip; hunting damage/range rules are unchanged.
+
+Preserves v0.94 light mode and film rendering gates, controls, economy and save schema. Ships as a review candidate, with a small local HTML updater from the owner's complete0.94. No merge or deployment. See docs/validation/v095-worker-harvest.md.
+
 ## v0.94.0 candidate — Smoother films and optional light testing
 
 Films suspend background map drawing. Web films/music load individually using their original media. Settings offers Light test mode (30 or 20 map FPS, reduced map resolution, shadows off), a short in-game performance check and an explicit Apply recommendation button. High/Medium/Low remain manual choices; saves and game controls are preserved. Includes the owner-provided v0.93 rock/gold variety and mining effects. Local candidate; not yet published or merged.
