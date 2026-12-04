@@ -14,9 +14,9 @@ Folder: `assets/v073/glb-people-pending/src/` (9-13 MB each, textures embedded; 
 | soldier_rigged.glb | Running, Walking, Axe_Spin_Attack, Dead, Double_Combo_Attack, Idle, Run_02 |
 | knight_rigged.glb | Running, Walking, Charged_Slash, Electrocuted_Fall, Fall_Dead_from_Abdominal_Injury, Idle_02, Left_Slash, Right_Hand_Sword_Slash, Sword_Shout, Unsteady_Walk |
 | enemy_soldier_rigged.glb | Running, Walking, Axe_Spin_Attack, Fall_Dead_from_Abdominal_Injury, Head_Hold_in_Pain, Idle, Idle_4 |
-Static (no animation) optimized versions also exist: `assets/v073/glb-people-pending/woman.glb`, `enemy_soldier.glb`. The owner says he supplied more (about 100 animations, men and women villagers, archers in 2-3 variants, soldiers, siege machines); the owner's uploads folder also holds `Meshy_AI_*_animated_mixamo_All_animation*.glb` — search there and in claude.ai chat uploads before claiming something is missing. Planned: wire into the 3D layer (SkeletonUtils.clone + AnimationMixer; map unit state -> clip: idle / walk / run / work / carry / attack / dead).
+Static (no animation) optimized versions also exist: `assets/v073/glb-people-pending/woman.glb`, `enemy_soldier.glb`. The owner says he supplied more (about 100 animations, men and women villagers, archers in 2-3 variants, soldiers, siege machines); the owner's uploads folder also holds `Meshy_AI_*_animated_mixamo_All_animation*.glb` — search there and in claude.ai chat uploads before claiming something is missing. Wired into the 3D layer since v0.77 (SkeletonUtils.clone + AnimationMixer). Some stored clips, including Running, are not yet selected by the current role logic.
 
-## 2. STATIC 3D MODELS (wired, in the game) — `assets/v073/glb/` (optimized, ~20 MB) and `glb-src/` (full size, 173 MB)
+## 2. STATIC 3D MODELS (embedded; only some instantiated by current gameplay) — `assets/v073/glb/` (optimized, ~20 MB) and `glb-src/` (full size, 173 MB)
 archery_range, bakery, barracks, blacksmith, bridge, catapult, chapel, chicken, clinic, cow, crop_field, deer, dock, farm, fence, fishery, fishing_boat, fortress, frigate, galley, garden, gold, granary, horse, hospital, house_a, house_b, jail, keep, longhouse, lumberyard, market, merchant_cart, monastery, pasture, plaza, ram, rock, scaffold, school, sheep, siege_tower, stables, stump, tavern, theater, tower, trebuchet, tree_birch, tree_oak, tree_pine, wallseg, well, windmill, workshop (55). Several (barracks, animals, siege, ships, longhouse...) are not yet placed by gameplay. `glb-pending/garden_needs_redo.glb` needs redoing.
 
 ## 3. TEXTURES (Leonardo, owner-generated) — `assets/v074/tex/`
@@ -31,3 +31,23 @@ v047: dawn, hearth, march, road. v062: byzantine, celtic, crown, greek, host, ni
 ## 6. VIDEOS — `assets/v047/video` (9: attack, calm, dawn, hill, house, march, market, raiders, village), `assets/v062/video` (4: chapel, school, shipyard, theater), `assets/v070/video` (4 owner films: Homes/Market/Growth/Parade), intro films in `assets/v026`..`v028`.
 
 ## 7. Six peoples decision (1 Dec 2026) — see docs/CULTURES_V073.md: Romans, Greeks, Celts, Vikings, Arabs, Chinese; Ottomans removed.
+
+## Owner upload — Woodland Sentinel low-poly (4 December 2026)
+`assets/v095/incoming/woodland_sentinel_low_poly.glb`: owner-generated Meshy7.5 asset,4,480 triangles,4,267,068 bytes. Inspected GLB material graph: only a normal texture; white baseColorFactor, no baseColorTexture or vertex colors. No skeleton/animations yet. NOT integrated. Need inspect the existing colored sibling from the same Meshy generation; do not generate a duplicate character. SHA256/inspection in incoming/inspection.json. Owner-approved direction: one worker keeps his appearance and changes tools/animations by job, including hunting.
+
+Colored sibling received: `assets/v095/incoming/woodland_sentinel_textured.glb`; 865204 triangles, 32660656 bytes, 0 skins, 0 animations. Material graph and hash: incoming/textured-inspection.json. Incoming only, not integrated.
+
+Texture transfer completed locally: `assets/v095/worker-pilot/woodland-worker-colored.glb` has the existing4,480-triangle low mesh with transferred original color,1024 normal/color textures,1,713,324 bytes. Source/read-only originals preserved. Static pilot only: rig/animations still pending, not in the game. Existing inventory includes reusable Walking/Running/chop/mine/carry/hammer clips and archer shoot_bow, to inspect/reuse after skeleton setup instead of generating duplicates.
+
+## Audit + animated worker received — 4 December 2026
+All55 static GLBs checked against embedded web/data/glb.txt; see docs/validation/asset-audit-2026-12-04.json for byte comparisons. Horse exists, spawned as one decorative wandering animal with shader leg movement; no skinned horse animation in its GLB. fishing_boat,galley,frigate exist and are embedded, but current game3d lacks dedicated vessel-model instantiation. Siege models/cart and several military/civic buildings are stored/embedded but not mapped into current3D renderer. Do not ask for wholesale re-downloads; only a genuinely different/unavailable asset needs owner export. Cannot identify unreceived Meshy variants solely by thumbnail.
+New owner export `assets/v095/incoming/woodland_worker_animated.glb`:3,294,144 bytes,4,480 triangles,1 skin,66 joints,embedded base color. Clips confirmed: Running,Walking,shoot_bow,harvest_crop,harvest_cut,harvest_sickle. chop/mine/build/carry/idle are not in this export; existing worker assets contain reusable versions. Not yet integrated. Owner approved testing all3 harvest clips in context (cut/gather/carry if appropriate) and varying per-worker start phase/rate to avoid synchronized motion.
+
+### v0.95 integrated worker candidate (4 December2026)
+Eighth rigged appearance: assets/v095/people/woodland_worker_rigged.glb;4,480 triangles,66 joints,12 clips with original textures. Added to web people payload. Three owner harvest variants used for existing staffed crop-farm jobs. Horses and ship assets unchanged; audit docs/validation/asset-audit-2026-12-04.json remains authoritative.
+
+## New opening realm film received — 4 December 2026
+Owner generated realm-dawn.mp4 in Leonardo from the approved village reference: 10.125s,1344x768,H264/AAC. Original preserved at assets/v099/originals/realm-dawn.mp4; receipt.json records hash/size. ZIP CRC and metadata passed; midpoint frame visually inspected. Not yet integrated or published; full motion review pending. Next proposed media: empty-throne succession shot, then founding/refuge oath.
+
+## 0.99 film and wisdom candidate
+Six received originals and silent runtime derivatives in assets/v099 (realm-dawn,empty-throne,founding-fire,first-caravan,monastery-hospitality,school-learning), each owner source about10.125seconds. Two original still busts: Aristotle and Confucius. Sources/receipts in same directory; no new generation by agent. Current integration/verification/publication state: docs/CONTINUATION_V099_FILMS_WISDOM.md. All old films/music retained; monastery movie does not imply new terrain-placement mechanics.

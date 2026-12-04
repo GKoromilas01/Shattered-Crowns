@@ -1,0 +1,25 @@
+{
+  "file": "assets/v099/originals/school-learning.mp4",
+  "sha256": "daa81f49e9c3ada2c45d7c02692e1b5c6bfe61ca2788ce13c73ba76ba4629335",
+  "bytes": 12029942,
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1344,
+        "height": 768
+      },
+      {
+        "codec_name": "aac"
+      }
+    ],
+    "format": {
+      "duration": "10.125000"
+    }
+  },
+  "zip_crc": "passed",
+  "full_decode": "passed",
+  "state": "received, not integrated"
+}

@@ -1,0 +1,49 @@
+{
+  "bytes": 32660656,
+  "triangles": 865204,
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1.0,
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1,
+          "texCoord": 0
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0
+      },
+      "alphaMode": "OPAQUE",
+      "doubleSided": true
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 4
+    },
+    {
+      "mimeType": "image/png",
+      "bufferView": 5
+    },
+    {
+      "mimeType": "image/png",
+      "bufferView": 6
+    }
+  ],
+  "skins": 0,
+  "animations": [],
+  "sha256": "4438230886377beed2d929f413cfb6db9419aee2c8fdbd00f3fa66b667041bda"
+}

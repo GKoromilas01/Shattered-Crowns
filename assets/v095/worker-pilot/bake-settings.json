@@ -1,0 +1,12 @@
+{
+  "source": "woodland_sentinel_textured.glb",
+  "target": "woodland_sentinel_low_poly.glb",
+  "method": "selected-to-active emission color bake",
+  "color_size": 1024,
+  "normal_size": 1024,
+  "cage_extrusion": 0.015,
+  "max_ray_distance": 0.08,
+  "samples": 1,
+  "margin": 12,
+  "note": "Meshy low-poly geometry preserved; only transferred original colors and resized normal map. No rig/animation yet."
+}

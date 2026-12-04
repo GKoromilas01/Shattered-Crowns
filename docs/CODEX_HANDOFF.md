@@ -1,3 +1,13 @@
+> **Latest owner playtest backlog:** [Staged roadmap](PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.
+
+## Local0.97 candidate —4December2026
+Owner approved0.96 and requested narrow audio/pause/input fixes. Read validation/v097-audio-input.md for real-pointer reproduction (1pxmovement misread as70pxdrag) and bounded patch. Build on full0.96 with scripts/build-v097.py; never replace the whole historical audio/controller core from older sources. Keep Oath story/music/motions. Prior gameCI still running at last observation; no game push/cancellation. Publication remains prepared PR92 pending owner/Claude merge.
+
+## Current local0.96 candidate —4December2026
+Owner approved The Oath of the Homeless and all-film poetic rewrite. Source changes committed; see NARRATIVE_DIRECTION.md and validation/v096-oath.md. New funeral retained,18cinematic real-media checks and real-city startup/camera/worker/film controls passed. Complete ZIP includes narrative handoff. Sand Labs PR92 prepared for0.96; not claimed live. Prior0.95 gameCI was still running when inspected, so no additional game push/cancellation. Do not lose this local0.96 continuation or overwrite with old compact HUD branches.
+
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 # Handoff for Codex (Claude -> Codex), 2026-12-03
 
 Read first: AGENTS.md, docs/ASSET_INVENTORY.md, docs/V074_HANDOFF.md (v0.84.0 section), docs/OWNER_IDEAS_NEXT.md. Branch: work/v073-3d. Last commit 77bb308 (v0.84.0). Owner is Greek: reply in short Greek. Do not self-merge. Before each new version, tell the owner what it contains and get his OK. Each version = small visible graphics upgrade + several checkable changes.
@@ -62,6 +72,30 @@ Owner wants the next version to have "5 things" with graphics + animation, quick
 ## Update 22:10: v0.91.0 = fences + seasonal harvest. Check the Animal farm ring fence (r=104 may be too large/cross buildings) and the winter/autumn multipliers in play. Publishing recipe is in the 21:50 update; owner wants EVERYTHING pushed to GitHub from now on. Next: icon art for the farm pop-up (waiting for owner's Leonardo images), seasonal event pop-ups, pig model (owner attaches Meshy GLB).
 
 ## Update 22:50: v0.92.0 (see docs/V074_HANDOFF.md). Check in real play: pre-build crop modal then placing a farm (crop cost paid at completion), no building inside field/pen, click on field opens farm menu, smaller houses, event card pause. Pending: icon art for the farm modal (owner sends Leonardo images), seasonal events, pig model.
+
+
+## v0.93.0 — recovered owner ZIP
+- Owner supplied four 30 MiB-or-smaller parts, joined to 100,149,456 bytes. ZIP CRC passed; SHA-256 `f838c8904a9ea4df0c0e658841c15cb1d4ff65429480488807b37b052be788e4`.
+- Contains `index.html` + `START-HERE.txt`; no extra handoff or Leonardo upload inventory. Game declares 0.93.0. Exact embedded 3D source recovered into src/v073/game3d.js; 0.93 rock/gold variation and mining chips retained.
+
+## v0.94.0 candidate — owner-approved performance work (4 December 2026)
+- Owner clarification: gameplay after films is relatively smooth; the main stalls happen in films. No hunting/animal/crop changes requested or made.
+- `src/v094/performance.js`: map drawing stops behind opening/scene film overlays, including paused/buffering films, and during boot/start screens/hidden tabs. Simulation tick remains outside the draw gate; story players retain their existing pause ownership and captions.
+- Settings (both start screen and in-game) add optional Light test mode, 30/20 map FPS, Check performance and Apply recommendation. Light mode disables shadow rendering, uses 0.65 map pixel ratio and low decoration density. Manual High/Medium/Low exits Light mode; normal existing graphics remain selectable.
+- Automatic check measures browser frame delivery only after the real 3D city is ready, with 1.5 s warmup + 4 s sample. Loading, films, paused city, hidden tabs and changed settings restart/exclude samples. Measurement/recommendation never applies itself. Existing Auto remains an explicit player choice. Results cannot claim a higher untested tier when measured on Low or in Light mode.
+- `src/v094/media-loader.js`: no eager conversion of every film, and no timer parsing the entire music/video catalogue during playback.
+- Web build: all 17 films and 22 tracks stored as original individual media files; the catalogue is small and inline. No transcoding/quality loss/new assets. Removes the old 85 MB all-media synchronous fetch/JSON parse from web startup. Offline standalone still contains original embedded media.
+- Rebuild from owner HTML: `python scripts/build-v094.py /path/to/0.93/index.html /path/to/standalone/index.html web`. Recover standalone from committed web via `node scripts/ensure-index.cjs` or `python scripts/join-web.py web out.html`. Never commit generated root index.html (~149 MB).
+- Verification and outstanding publication status: see `docs/validation/v094-performance.md`. No merge authorized. No game push while the observed PR97 verify job is running.
+
+## Woodland worker asset pilot — 4 December 2026
+Owner approved one worker changing tools/animations by job, retaining identity/clothes. New Leonardo reference and Meshy7.5 generated model received as two GLBs in assets/v095/incoming. Low-poly was gray (normal only), high-poly contains color. Texture transfer to low succeeded: assets/v095/worker-pilot/woodland-worker-colored.glb,4,480 triangles,1,713,324 bytes,1024 color and normal textures. scripts/check-worker-pilot.py passes and front/back comparisons visually checked. Sources preserved; no new paid AI generation. Branch art/worker-texture-pilot is an asset-only pilot based on the0.94 performance branch, not a released0.95. Blender scene files ignored; reproduce with scripts/bake-worker-pilot.py and scripts/render-worker-pilot.py. Delivery copy /workspace/deliverables/woodland-worker-colored-low-poly.glb. Next requires a skeleton/rig: user can upload the small colored GLB to Meshy via existing Upload and share rigging UI; no need to generate or texture another character. Reuse existing worker/archer animation clips where compatible. No game code integration, version bump, remote push or merge performed.
+
+## Latest owner asset audit / animation export
+Received `assets/v095/incoming/woodland_worker_animated.glb` (Mixamo,All Added,Single file,Rigged Character):6 clips Running,Walking,shoot_bow,harvest_crop,harvest_cut,harvest_sickle;66 joints;4,480 triangles;3.3MB with color. Inspection JSON alongside it. No game integration yet. Owner wants3 animation variants used only where appropriate (cutting/gathering/carrying), desynchronized start/rate. Also suggests existing Running for hunting pursuits and retreat under attack; don't claim implemented. Current request was audit including horses,ships,and other graphics, not just animations: docs/validation/asset-audit-2026-12-04.json. Keep existing graphics, never re-download all Meshy assets blindly.
+
+## v0.95 worker integration — 4 December 2026
+Owner confirmed0.94 performs well, then authorized worker integration and GitHub upload after checks. Branch feat/v095-worker-harvest. See docs/validation/v095-worker-harvest.md and docs/superpowers/plans/2026-12-04-worker-harvest.md for scope, tests, limitations and delivery. Prepared GLB retains owner geometry/color/66-joint rig, strips horizontal clip travel, adds rotation-only legacy work/idle clips. No new generations. Three farm actors represent current economic staff, not additional population or orders. New retreat AI, cavalry and unused ship3D assets are out of scope. Never merge own PR.
 
 ## Already verified by the owner (2026-12-03) — never re-ask
 Google login via Bios works (incognito test passed), Supabase URL config and redirects are correct, account-saves SQL migration applied (sand_app_saves 1/1/1), bright-processor function deployed. Full list: private repo docs/ATLAS-HANDOFF.md section 8.

@@ -1,3 +1,31 @@
+## 0.99 candidate — A shared fire
+Six owner-supplied films extend the opening and milestone stories. Original poetic captions connect the succession crisis, refuge and founding oath; school joins old exterior and new interior footage. Caravan and monastery films are replayable. Automatic films queue with a90active-second interval.
+
+Illustrated Aristotle/Confucius wisdom cards contain ten source-checked quotations and Read more context. First card follows10active minutes, later cards20minutes apart; pause/hidden/film/loading time excluded and per-city clock retained. Existing music, work audio, worker assets and3D gameplay preserved. See docs/validation/v099-films-wisdom.md for current verification/publication status.
+
+## 0.98 candidate — A moment to remember
+Opening presentation allows more reading time, with Continue and Skip controls; the short funeral retains one strong line and a bounded final-frame hold. The city prepares during the opening and stays covered until its first rendered frame. Automatic entry motto/control messages are removed. Approved 0.97 sound, music, animation assets and economy remain unchanged. Additional story footage and illustrated proverb cards remain future work. See docs/validation/v098-opening.md; candidate, not merged release.
+
+## v0.97.0 candidate — Quieter work and reliable first orders
+
+Work hits are 30% quieter than0.96 and attenuate to silence at distant camera zoom. Return to Game resumes successful saves, with manual pause and low-level import retained. The legacy2Dcamera no longer mistakes a tiny screen-space mouse movement for a map-space drag while3D owns input, preventing a lost first right-click order. Its redundant layout/hit/scroll loop also yields under3D, films, hidden tabs and the welcome screen. Preserves0.96 story, cinematic media, character motion, score, economy and save schema. See docs/validation/v097-audio-input.md. No merge/deployment.
+
+## v0.96.0 candidate — The Oath of the Homeless
+
+Owner-approved original poetic English unifies the opening and all milestone-film captions. The new funeral begins a succession crisis; refuge, exile and a shared founding promise give the village story its direction. All17prior video payloads and22music entries retained; adds the received funeral with a silent playback derivative and readable subtitle timing. No refugee/political mechanics claimed.
+
+Hides temporary2Dfallback during3Dstartup while preserving2Dfallback on failure. First proverb after6active minutes, excluded during motto/films/pause. Ordinary map clicks no longer recenter the camera; selection/recruitment preserve the chosen view, with drag/rotation/manual zoom intact. Hunted deer fatigue2.5times faster in the fast escape phase, targeting a shorter chase; terrain and hits still affect total route. Existing character motions and score retained. No economy/save-schema change. See docs/NARRATIVE_DIRECTION.md and docs/validation/v096-oath.md. Unmerged candidate, not claimed live.
+
+## v0.95.0 candidate — Workers in the fields
+
+The owner-created colored 4,480-triangle worker joins the existing appearances and retains its identity when changing jobs. Staffed wheat/corn farms display up to three existing job slots using cutting, gathering and bundle-handling motions, with independent phases and modest speed variation. Closing an unstaffed/paused workplace removes its actors; city pause freezes them. Reuses existing idle, chopping, mining, carrying and building motions. Hunters can use the existing running clip; hunting damage/range rules are unchanged.
+
+Preserves v0.94 light mode and film rendering gates, controls, economy and save schema. Ships as a review candidate, with a small local HTML updater from the owner's complete0.94. No merge or deployment. See docs/validation/v095-worker-harvest.md.
+
+## v0.94.0 candidate — Smoother films and optional light testing
+
+Films suspend background map drawing. Web films/music load individually using their original media. Settings offers Light test mode (30 or 20 map FPS, reduced map resolution, shadows off), a short in-game performance check and an explicit Apply recommendation button. High/Medium/Low remain manual choices; saves and game controls are preserved. Includes the owner-provided v0.93 rock/gold variety and mining effects. Local candidate; not yet published or merged.
+
 # v0.70 candidate — Hearths and Homecoming
 Four owner-supplied films replace Homes/Market/Growth cards and add earned homecoming parade. Three original recordings added at their actual durations; Menu films/music replay. Matching italic captions retained, cinematic queue/restore guards. No new generation/credits. Future larger buildings/zoom/gameplay direction recorded separately; narrator voiceovers pending. See docs/MILESTONE70.md.
 

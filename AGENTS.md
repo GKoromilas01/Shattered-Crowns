@@ -1,3 +1,11 @@
+> **Latest continuation:** [0.99 films and illustrated wisdom](docs/CONTINUATION_V099_FILMS_WISDOM.md). Local candidate; consult verification/delivery status before claiming publication.
+
+> **Latest local continuation:** [0.98 opening checkpoint](docs/CONTINUATION_V098_OPENING.md). Work in progress; future films/proverb portraits are recorded, not shipped.
+
+> **Latest owner playtest backlog:** [Staged roadmap](docs/PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.
+
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](docs/NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 > **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
 
 # Working agreement for AI agents (Codex, ChatGPT, Claude)

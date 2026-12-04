@@ -1,92 +1,80 @@
-// Original opening narration (Shakespeare-style verse); shared by every supported village start.
-// Each clip is slowed to 12-20 s; the caption opens it and the verse lines follow, describing what is on screen.
+// Original owner-approved narrative voice; captions are not historical quotations.
 window.sc50OpeningStory=[
   {
-    "video": "dawn",
-    "caption": "An ordinary morning.",
+    "video": "realm_dawn",
+    "title": "The Oath of the Homeless",
+    "caption": "Ere crowns were broken.",
     "lines": [
-      "Through morning mist the thatchèd chimneys breathe;",
-      "An old man leads his cow down the sunlit lane."
+      "Our wealth was bread, and doors unbarred;",
+      "We knew each footstep coming home."
+    ]
+  },
+  {
+    "video": "funeral",
+    "title": "A Crown Without a Keeper",
+    "caption": "The king is dead.",
+    "lines": [
+      "One heart lies still; a thousand lose their shelter."
+    ]
+  },
+  {
+    "video": "empty_throne",
+    "title": "The Silence of the Throne",
+    "caption": "No heir could bind them.",
+    "lines": [
+      "Each called the kingdom his to keep;",
+      "None asked whose hands had sown its bread."
     ]
   },
   {
     "video": "village",
-    "caption": "Morning in our village.",
-    "title": "Before the fire",
+    "caption": "The fields knew no lord.",
     "lines": [
-      "Behold the morn, that gilds our thatchèd eaves,",
-      "Where Marian bears the water from the well,",
-      "And patient oxen draw the harvest home.",
-      "We were not rich, yet had we all enough."
+      "They claimed our grain, our sons, our vow;",
+      "The earth asked hands, and gave us bread."
     ]
   },
   {
     "video": "calm",
-    "caption": "Evening, and bread to share.",
+    "caption": "We made room.",
     "lines": [
-      "The sun lies golden on the thatchèd eaves;",
-      "Round the small fire the neighbours break their bread;",
-      "A goodwife pours the water, children laugh."
+      "We shared our bread with those war drove to us.",
+      "No stranger’s name was weighed against his hunger."
     ]
   },
   {
     "video": "attack",
-    "caption": "Then the night turned red.",
-    "title": "The night the roads changed",
+    "title": "The Price of an Open Door",
+    "caption": "They bade us yield them.",
     "lines": [
-      "But hark! The night puts on a crimson cloak;",
-      "Our roofs are torches to the weeping sky.",
-      "Iron-clad strangers stride where children played,",
-      "And neighbours flee with all that hands can hold."
+      "We would not buy our peace with others’ chains.",
+      "Their answer burned upon our roofs."
     ]
   },
   {
     "video": "march",
-    "caption": "We left our homes. We did not leave one another.",
+    "caption": "We bore no crown.",
     "lines": [
-      "A weary line of mothers, beasts and banners,",
-      "Winding through the mist toward the unknown."
+      "We carried seed, and those who could not walk.",
+      "Our home was now the keeping of each other."
     ]
   },
   {
     "video": "hill",
-    "caption": "Beyond the last ridge, there was room to begin again.",
-    "title": "A place without a name",
+    "title": "A Hearth Before a Throne",
+    "caption": "Here, we begin again.",
     "lines": [
-      "Beyond the ridge the sun climbs up the valley.",
-      "Here let our banner stand upon the stone:",
-      "The families gather round; the oxen rest.",
-      "No walls, no throne, but water, wood and soil."
+      "No walls stood here to promise us tomorrow;",
+      "We had our hands, and what our hands might mend."
     ]
   },
   {
-    "video": "house",
-    "caption": "First, a roof. In time, perhaps, a town.",
+    "video": "founding_fire",
+    "title": "The Oath of the Homeless",
+    "caption": "One fire. One promise.",
     "lines": [
-      "First rise the beams; then thatch; then, God willing, a town.",
-      "Yon child runs laughing through the straw."
-    ]
-  },
-  {
-    "video": "market",
-    "caption": "One day these roads might bring neighbours instead of armies.",
-    "title": "The town we could make",
-    "lines": [
-      "Imagine streets where bargains sweetly sound,",
-      "Where scarlet banners flutter over bread,",
-      "And grain-carts roll in through an open gate.",
-      "Such a town needs patient hands and fair dealing."
-    ]
-  },
-  {
-    "video": "raiders",
-    "caption": "But the world has not forgotten us.",
-    "title": "The first hearth",
-    "lines": [
-      "Yet look: far torches on the darkening plain.",
-      "The world forgets us not, nor shall it long.",
-      "No throne awaits you; only these your people.",
-      "Make ready, friends; for peace is but a guest."
+      "Let none who seek our fire be cast away.",
+      "We lost a home. Let none lose hope in ours."
     ]
   }
 ];

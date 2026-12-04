@@ -1,0 +1,25 @@
+{
+  "file": "assets/v099/originals/monastery-hospitality.mp4",
+  "sha256": "40ff3a597c68f4608e9e45e5df1e89029ac2f3454d4fdedac6a27efeefea0038",
+  "bytes": 12648507,
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1344,
+        "height": 768
+      },
+      {
+        "codec_name": "aac"
+      }
+    ],
+    "format": {
+      "duration": "10.125000"
+    }
+  },
+  "zip_crc": "passed",
+  "full_decode": "passed",
+  "state": "received, not integrated"
+}

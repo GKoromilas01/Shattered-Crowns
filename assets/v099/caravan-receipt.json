@@ -1,0 +1,25 @@
+{
+  "file": "assets/v099/originals/first-caravan.mp4",
+  "bytes": 15166488,
+  "sha256": "6732d9d39f776eb107d7a0857215c357d21cdce9d5772a312023fac1dcc81aad",
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1344,
+        "height": 768
+      },
+      {
+        "codec_name": "aac"
+      }
+    ],
+    "format": {
+      "duration": "10.125000"
+    }
+  },
+  "zip_crc": "passed",
+  "full_decode": "passed",
+  "state": "received, not integrated"
+}

@@ -214,9 +214,9 @@ diffuseColor.rgb=base;
   addEventListener('keydown', e => { const t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if ('wasd'.includes(k) && k.length === 1 || k.startsWith('arrow')) { keysDown.add(k); if (cv.style.display !== 'none') e.preventDefault(); } if (k === 'shift') keysDown.add(k); });
   addEventListener('keyup', e => keysDown.delete(e.key.toLowerCase())); addEventListener('blur', () => { keysDown.clear(); edge.x = edge.y = 0; });
   document.addEventListener('mouseleave', () => { edge.x = edge.y = 0; });
-  let lastMix = 0; const PPL = {}; let pplReady = 0; const mixers = new Set();
+  let lastMix = 0; const PPL = {}; let pplReady = 0; const mixers = new Set(), rigStates = new Map();
   const PH = 21; // character height in world units (the keep is ~120 tall)
-  const fillClips = () => { try { const w = PPL.worker_rigged; if (!w) return; for (const [k, m] of Object.entries(PPL)) { if (m === w) continue; for (const n of ['chop', 'mine', 'Heavy_Hammer_Swing']) { if (m.clips[n] || !w.clips[n]) continue; const c = w.clips[n]; m.clips[n] = new THREE.AnimationClip(n, c.duration, c.tracks.filter(t => !/\.position$/.test(t.name)).map(t => t.clone())); } } } catch (e) { console.warn('clip share', e); } };
+  const fillClips = () => { try { const w = PPL.worker_rigged; if (!w) return; const newest = PPL.woodland_worker_rigged; for (const m of Object.values(PPL)) { for (const n of ['chop', 'mine', 'Heavy_Hammer_Swing', 'Carry_Heavy_Object_Walk', 'Idle_02', 'shoot_bow', 'harvest_sickle', 'harvest_cut', 'harvest_crop']) { const source = newest?.clips[n] ? newest : w; if (m.clips[n] || !source.clips[n]) continue; const c = source.clips[n]; m.clips[n] = new THREE.AnimationClip(n, c.duration, c.tracks.filter(t => /\.quaternion$/.test(t.name)).map(t => t.clone())); } } } catch (e) { console.warn('clip share', e); } };
   if (o.people && o.people.glbs) {
     const ld = new o.people.GLTFLoader(); let left = Object.keys(o.people.glbs).length;
     for (const [k, buf] of Object.entries(o.people.glbs)) ld.parse(buf, '', gltf => {
@@ -227,21 +227,25 @@ diffuseColor.rgb=base;
     }, err => { console.warn('character ' + k + ' failed', err); if (--left === 0) { fillClips(); pplReady = 1; } });
   }
   const pickModel = (type, team, id) => {
-    if (type === 'worker') return [ 'worker_rigged', 'woman_rigged', 'worker_rigged_b' ][id % 3];
+    if (type === 'worker') return [ 'worker_rigged', 'woman_rigged', PPL.woodland_worker_rigged ? 'woodland_worker_rigged' : 'worker_rigged_b' ][id % 3];
     if (type === 'archer') return 'archer_rigged';
     if (team === 1) return 'enemy_soldier_rigged';
     return id % 3 === 0 ? 'knight_rigged' : 'soldier_rigged';
   };
-  function rigged(type, team, id) {
-    const m = PPL[pickModel(type, team, id)]; if (!m) return null;
+  function rigged(type, team, id, modelOverride) {
+    const model = modelOverride || pickModel(type, team, id), m = PPL[model]; if (!m) return null;
     const holder = new Group(), body = o.people.SkeletonUtils.clone(m.scene); body.scale.setScalar(m.sc); body.position.y = m.foot; holder.add(body);
     const mixer = new THREE.AnimationMixer(body), act = {};
     for (const [n, c] of Object.entries(m.clips)) { act[n] = mixer.clipAction(c); }
-    mixer.update(Math.random() * 2); mixers.add(mixer);
-    return { holder, mixer, act, cur: null };
+    const timing = window.sc95WorkerAnimation?.variation(id) || {phase: Math.random(), rate: 1};
+    const r = { holder, body, mixer, act, cur: null, model, phase: timing.phase, rate: timing.rate, tools: {} };
+    body.traverse(obj => { if (/LeftHand$/.test(obj.name)) r.leftHand = obj; if (/RightHand$/.test(obj.name)) r.rightHand = obj; if (/Spine1$/.test(obj.name)) r.spine = obj; });
+    mixers.add(mixer); rigStates.set(mixer, r);
+    return r;
   }
   const has = (r, re) => Object.keys(r.act).find(n => re.test(n));
   function chooseClip(r, u, moving) {
+    if (window.sc95WorkerAnimation) return window.sc95WorkerAnimation.chooseClip(Object.keys(r.act), u, {moving, hunting: hunts.some(h => h.u === u && !h.a.dead), now: performance.now()});
     const o2 = u.order, tt = o2 && o2.target && o2.target.type;
     if (u.hp <= 0) return has(r, /dead|fall/i);
     if (u._hit && performance.now() - u._hit < 650) return has(r, /chop|hammer|shoot|attack|slash|combo|hook/i) || has(r, /^idle/i);
@@ -253,15 +257,36 @@ diffuseColor.rgb=base;
   }
   function playClip(r, name) {
     if (!name || r.cur === name) return; const next = r.act[name]; if (!next) return;
-    next.reset().fadeIn(.18).play(); if (r.cur && r.act[r.cur]) r.act[r.cur].fadeOut(.18); r.cur = name;
+    next.reset().setEffectiveTimeScale(r.rate).fadeIn(.18).play(); next.time = next.getClip().duration * r.phase; if (r.cur && r.act[r.cur]) r.act[r.cur].fadeOut(.18); r.cur = name;
+  }
+  function disposeRig(r) { if (!r) return; r.mixer.stopAllAction(); r.mixer.uncacheRoot(r.body); mixers.delete(r.mixer); rigStates.delete(r.mixer); }
+
+  // Tiny reusable hand tools; original worker mesh/materials are untouched.
+  const toolTemplates = new Map();
+  function toolTemplate(kind) {
+    if (toolTemplates.has(kind)) return toolTemplates.get(kind);
+    const group = new THREE.Group(), wood = new THREE.MeshStandardMaterial({color:0x765030,roughness:.95}), steel = new THREE.MeshStandardMaterial({color:0x8c9393,metalness:.5,roughness:.6});
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.65,6),wood); handle.position.y=-.22;
+    if (kind === 'bow') { const points=[]; for(let i=0;i<=16;i++){const a=-Math.PI*.45+i/16*Math.PI*.9;points.push(new THREE.Vector3(Math.cos(a)*.35-.08,Math.sin(a)*.65,0))} const curve=new THREE.CatmullRomCurve3(points);group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,.025,4,false),wood));const ends=[points[0],points[points.length-1]],line=new THREE.BufferGeometry().setFromPoints(ends);group.add(new THREE.Line(line,new THREE.LineBasicMaterial({color:0xd9ccb1}))); }
+    else if (kind === 'bundle') { const straw=new THREE.MeshStandardMaterial({color:0xc9a94f,roughness:1});for(let i=0;i<5;i++){const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.6,4),straw);stalk.position.set((i-2)*.055,-.15,(i%2)*.04);stalk.rotation.z=(i-2)*.07;group.add(stalk)} }
+    else { group.add(handle); if(kind==='sickle'){const blade=new THREE.Mesh(new THREE.TorusGeometry(.24,.025,4,12,Math.PI*1.1),steel);blade.position.set(.13,-.52,0);blade.rotation.z=Math.PI*.5;group.add(blade)}else{const head=new THREE.Mesh(new THREE.BoxGeometry(kind==='pick'?.65:.35,.16,.13),steel);head.position.y=-.52;group.add(head)} }
+    toolTemplates.set(kind,group);return group;
+  }
+  function setTool(r, kind) {
+    if (r.model !== 'woodland_worker_rigged') return;
+    for (const [name, obj] of Object.entries(r.tools)) obj.visible = name === kind;
+    if (!kind || r.tools[kind]) return;
+    const hand = kind === 'bow' ? r.leftHand : r.rightHand; if (!hand) return;
+    r.holder.updateMatrixWorld(true); const scale=new THREE.Vector3();hand.getWorldScale(scale);
+    const tool=toolTemplate(kind).clone();tool.scale.setScalar((kind==='bow'?7:4)/Math.max(.0001,Math.abs(scale.x)));hand.add(tool);r.tools[kind]=tool;
   }
 
   /* ---------- scene sync ---------- */
   const reg = { b: new Map(), n: new Map(), s: new Map(), u: new Map() };
   function sync(map, items, keyOf, make, update) {
     const seen = new Set();
-    for (const it of items) { const k = keyOf(it); seen.add(k); let e = map.get(k); if (e && e.sig !== (e.sigOf ? e.sigOf(it) : e.sig)) { scene.remove(e.root); e = null; map.delete(k); } if (!e) { e = make(it); if (!e) continue; map.set(k, e); scene.add(e.root); } update(e, it); }
-    for (const [k, e] of map) if (!seen.has(k)) { scene.remove(e.root); map.delete(k); }
+    for (const it of items) { const k = keyOf(it); seen.add(k); let e = map.get(k); if (e && e.sig !== (e.sigOf ? e.sigOf(it) : e.sig)) { scene.remove(e.root); disposeRig(e.r); e = null; map.delete(k); } if (!e) { e = make(it); if (!e) continue; map.set(k, e); scene.add(e.root); } update(e, it); }
+    for (const [k, e] of map) if (!seen.has(k)) { scene.remove(e.root); disposeRig(e.r); map.delete(k); }
   }
   const zOf = y => y;
   function mkBuilding(b) {
@@ -345,8 +370,11 @@ diffuseColor.rgb=base;
     else if (vp.scrollLeft !== lastSL || vp.scrollTop !== lastST || v.scale !== lastScale) { pushScroll(v); v = view(); } // the 3D camera owns the view; the game's own scroll (minimap frame) just follows it
     captureGround(s, ctx); if (groundKey) buildHeights(s); if (groundKey && skirtRef && !skirtRef.done && heightsKey) { refreshSkirt(); skirtRef.done = true; }
     if (heightsKey && skirtRef && skirtRef.key !== heightsKey) { refreshSkirt(); skirtRef.key = heightsKey; }
-    const qual = (window.sc71Effective && window.sc71Effective()) || 'high'; if (qual !== lastQual) { lastQual = qual; decorSetQ(qual); sun.castShadow = true; terrain.receiveShadow = true; if (skirtRef) skirtRef.mesh.receiveShadow = true; const ms = qual === 'high' ? 4096 : 1024; sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } cv.width = 0; }
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * ({ high: 1, medium: .9, low: .8 }[qual] || 1), pw = Math.round(v.vw * dpr), ph = Math.round(v.vh * dpr);
+    const qual = (window.sc71Effective && window.sc71Effective()) || 'high';
+    const display = window.sc94Performance?.profile(qual) || {lite: false, shadows: true, pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5) * ({high: 1, medium: .9, low: .8}[qual] || 1)};
+    const displayKey = qual + ':' + display.lite;
+    if (displayKey !== lastQual) { lastQual = displayKey; decorSetQ(display.lite ? 'low' : qual); renderer.shadowMap.enabled = display.shadows; sun.castShadow = display.shadows; terrain.receiveShadow = display.shadows; if (skirtRef) skirtRef.mesh.receiveShadow = display.shadows; const ms = qual === 'high' ? 4096 : 1024; sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } cv.width = 0; }
+    const dpr = display.pixelRatio, pw = Math.round(v.vw * dpr), ph = Math.round(v.vh * dpr);
     if (cv.width !== pw || cv.height !== ph) renderer.setSize(v.vw, v.vh, false), renderer.setPixelRatio(1), renderer.setSize(pw, ph, false);
     cv.style.width = v.vw + 'px'; cv.style.height = v.vh + 'px'; cv.style.left = v.vr.left + 'px'; cv.style.top = v.vr.top + 'px';
     rig.yaw += (goal.yaw - rig.yaw) * .25; rig.pitch += (goal.pitch - rig.pitch) * .25; if (Math.abs(goal.yaw - rig.yaw) < 1e-4) rig.yaw = goal.yaw;
@@ -372,11 +400,12 @@ diffuseColor.rgb=base;
     sync(reg.u, s.units.filter(u => u.hp > 0), u => u.id, u => { const r = pplReady ? rigged(u.type, u.team, u.id) : null; const g = r ? r.holder : person(u.type, u.team, u.id); const root = new Group(); root.add(g); return { root, g, r, px: u.x, py: u.y, sig: u.type + pplReady, sigOf: it => it.type + pplReady }; }, (e, u) => {
       const dx = u.x - e.px, dy = u.y - e.py; const moving = dx * dx + dy * dy > .01; if (moving) { e.heading = Math.atan2(dx, dy); e.walk = 1; e.still = 0; } else { e.walk = Math.max(0, (e.walk || 0) - .1); e.still = (e.still || 0) + 1; }
       e.px = u.x; e.py = u.y; if (e.heading !== undefined) e.g.rotation.y = e.heading;
-      if (e.r) { playClip(e.r, chooseClip(e.r, u, moving || e.still < 6)); e.root.position.set(u.x, hAt(u.x, u.y + 2), u.y + 2); }
+      if (e.r) { playClip(e.r, chooseClip(e.r, u, moving || e.still < 6)); const hunting=hunts.some(h=>h.u===u&&!h.a.dead);setTool(e.r,hunting?'bow':u.order?.type==='build'?'hammer':u.order?.type==='gather'?(u.order.target?.type==='tree'?'axe':'pick'):null);e.root.position.set(u.x, hAt(u.x, u.y + 2), u.y + 2); }
       else e.root.position.set(u.x, hAt(u.x, u.y + 2) + (e.walk ? Math.abs(Math.sin(time * 11 + u.id)) * 2.2 : 0), u.y + 2);
     });
+    harvestTick(s);
     if (waterMat.map) waterMat.map.offset.set((time * .004) % 1, (time * .002) % 1);
-    if (mixers.size) { const dtm = Math.min(.1, Math.max(.001, (performance.now() - (lastMix || performance.now())) / 1000)); lastMix = performance.now(); for (const mx of mixers) mx.update(dtm); if (nframe % 90 === 0) for (const mx of [...mixers]) { let n = mx.getRoot(); while (n && n !== scene) n = n.parent; if (!n) mixers.delete(mx); } }
+    if (mixers.size) { const dtm = Math.min(.1, Math.max(.001, (performance.now() - (lastMix || performance.now())) / 1000)); lastMix = performance.now(); for (const mx of mixers) {const r=rigStates.get(mx);if(r?.spineBase)r.spine.quaternion.copy(r.spineBase);mx.update(dtm);if(r?.farmer&&r.spine){r.spineBase=r.spine.quaternion.clone();if(r.cur==='harvest_sickle')r.spine.rotateX(.22);}} if (nframe % 90 === 0) for (const mx of [...mixers]) { let n = mx.getRoot(); while (n && n !== scene) n = n.parent; if (!n) {mixers.delete(mx);rigStates.delete(mx);} } }
     decorTick(); faunaTick(); shakeTick(s); huntTick(); carryTick(); puffTick(); renderer.render(scene, cam); drawHud(s, v, Math.min(window.devicePixelRatio || 1, 2)); nframe++;
     if (!pending) { pending = true; queueMicrotask(grabOverlay); } // the game paints its own overlays after this call returns: copy them for the next frame
     return true;
@@ -386,14 +415,14 @@ diffuseColor.rgb=base;
   /* ---------- input: pointer events on #field become game coordinates; middle = pan, right-drag = rotate/tilt ---------- */
   const origCapture = field.setPointerCapture.bind(field); field.setPointerCapture = id => { try { origCapture(id); } catch (e) { } };
   let busy = false, rot = null, pan = null, swallowUntil = 0, clickAt = null;
-  setTimeout(() => { try { if (!window.__sc83Hint && window.sc50UI && window.sc50UI.notify) { window.__sc83Hint = 1; window.sc50UI.notify('Controls', 'Drag the ground to move the map. Drag starting on a person (or hold Shift): select a group. Right-drag: turn and tilt. Wheel: zoom. Double-click a person: select all of that kind.'); } } catch (_) { } }, 6000);
+  // Controls remain in Help; startup no longer stacks an automatic tutorial toast.
   const mk = (e, cx, cy, type) => { const init = { bubbles: true, cancelable: true, composed: true, view: window, clientX: cx, clientY: cy, screenX: e.screenX, screenY: e.screenY, button: e.button, buttons: e.buttons, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, detail: e.detail };
     if (type.startsWith('pointer')) return new PointerEvent(type, Object.assign(init, { pointerId: e.pointerId, pointerType: e.pointerType, isPrimary: e.isPrimary, width: e.width, height: e.height, pressure: e.pressure })); return new MouseEvent(type, init); };
   function onEv(e) {
     if (busy || e.target !== field || cv.style.display === 'none') return;
     const t = e.type, v = view(); applyCam(v);
     if (t === 'pointerdown' && e.button === 0) clickAt = { x: e.clientX, y: e.clientY };
-    if (t === 'pointerup' && e.button === 0 && clickAt && Math.hypot(e.clientX - clickAt.x, e.clientY - clickAt.y) < 6 && !(window.scBuildArmed && window.scBuildArmed())) { const g0 = groundAt(e.clientX, e.clientY, v); clickAt = null; /* v0.83.1: a click on empty ground with nobody selected moves the camera there */ setTimeout(() => { try { const none = !(window.scRTSSelected && window.scRTSSelected.length) && !window.scRTSInspectedBuilding; if (none && g0 && tx !== null) { userMoved = true; tx = clamp(g0.x, 0, W); ty = clamp(g0.y, 0, H); pushScroll(view()); } } catch (_) { } }, 60); }
+    // Plain clicks select/command only; camera movement requires drag, keys or explicit controls.
     const now = performance.now();
     if (e.button === 1 || ((t === 'pointermove' || t === 'mousemove') && (e.buttons & 4))) {
       e.stopImmediatePropagation(); e.preventDefault();
@@ -531,6 +560,21 @@ diffuseColor.rgb=base;
   const herds = new Map(); let herdN = 0, herdAt = 0;
   /* v0.87: crop fields for Wheat / Cornfield farms (the type is chosen in the farm's own panel) */
   const fields = new Map();
+  const harvesters = new Map(); let harvestAt = 0;
+  function harvestTick(s) {
+    const policy=window.sc95WorkerAnimation;if(!policy||!PPL.woodland_worker_rigged)return;
+    const now=performance.now();
+    if(now-harvestAt>1000){harvestAt=now;
+      const desired=policy.farmWorkers(s.buildings,s.farmStaff||[],id=>{const b=s.buildings.find(b=>b.id===id);return b?ftOf(b):null}),keep=new Set();
+      for(const row of desired){const field=fields.get(row.farmId),b=s.buildings.find(b=>b.id===row.farmId);if(!field||field.ty==='animals'||!b)continue;keep.add(row.id);
+        let e=harvesters.get(row.id);if(!e){const r=rigged('worker',0,row.id,'woodland_worker_rigged');if(!r)continue;r.farmer=true;e={...row,r,root:r.holder};scene.add(e.root);harvesters.set(row.id,e)}
+        e.root.position.set(b.x+(row.slot-1)*15,hAt(b.x,b.y+68)+1.6,b.y+65+(row.slot%2)*9);e.root.rotation.y=(row.slot-1)*.25;
+        playClip(e.r,row.motion);setTool(e.r,row.motion==='harvest_sickle'?'sickle':row.motion==='harvest_crop'?'bundle':null);
+      }
+      for(const[id,e]of harvesters)if(!keep.has(id)){scene.remove(e.root);disposeRig(e.r);harvesters.delete(id)}
+    }
+    for(const e of harvesters.values())e.r.mixer.timeScale=s.cityPaused?0:1;
+  }
   /* v0.91: low wooden fence (posts + two rails) along a list of points, following the terrain */
   function makeFence(pts) {
     const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: 0x7a5530, roughness: 1 });
@@ -676,7 +720,7 @@ diffuseColor.rgb=base;
     let nu = null, nd = 1e9; for (const h of hunts) if (h.a === a && h.u.hp > 0) { const d = Math.hypot(h.u.x - a.x, h.u.y - a.z); if (d < nd) { nd = d; nu = h.u; } }
     if (!nu) { if (a.fleeT && now < a.fleeT) { nu = { x: a.fleeX, y: a.fleeY, speed: 40 }; nd = Math.hypot(nu.x - a.x, nu.y - a.z); } else { a.hunted = false; a.sta = 5; return false; } }
     if (nd >= 95) return false;
-    const base = nu.speed || 40; let sp; if (a.sta > 0) { a.sta -= dt; sp = base * .85; } else sp = base * .4;
+    const base = nu.speed || 40; let sp; if (a.sta > 0) { a.sta -= dt * 2.5; sp = base * .85; } /* owner: shorten the fast pursuit phase to about40% */ else sp = base * .4;
     const dx = a.x - nu.x, dz = a.z - nu.y, d = Math.max(1, Math.hypot(dx, dz)), ux = dx / d, uz = dz / d;
     if (a.hvx === undefined) { a.hvx = ux; a.hvz = uz; }
     const kk = Math.min(1, dt * 4); a.hvx += (ux - a.hvx) * kk; a.hvz += (uz - a.hvz) * kk; { const hl = Math.max(1e-3, Math.hypot(a.hvx, a.hvz)); a.hvx /= hl; a.hvz /= hl; }
@@ -704,6 +748,7 @@ diffuseColor.rgb=base;
   }
   function setVisible(vis) { cv.style.display = vis ? 'block' : 'none'; ov.style.display = vis ? 'block' : 'none'; field.style.opacity = vis ? '0' : ''; syncUi(); }
   window.sc73HeightAt = hAt; window.sc73Hunt = { fauna: () => fauna, hunts, log: hlog, herds, carries, fields, nodes: () => curNodes, hitFx };
+  window.sc95Workers={harvesters,rigStates};
   window.sc73Screen = (x, y) => { const v = view(), p = proj(x, hAt(x, y), y, v); return p ? { x: v.vr.left + p.x, y: v.vr.top + p.y } : null; };
-  return { frame, focus(x, y) { tx = clamp(x, 0, W); ty = clamp(y, 0, H); userMoved = true; }, setVisible, dispose() { clearInterval(uiTimer); for (const t of EVT) vp.removeEventListener(t, onEv, true); ui.remove(); ov.remove(); field.style.opacity = ''; renderer.dispose(); cv.remove(); }, stats: () => ({ b: reg.b.size, n: reg.n.size, u: reg.u.size, s: reg.s.size }), renderer, debug: { rmc, U, gcv, ovc, field, get t() { return [tx, ty, lastSL, lastST, lastScale, centredOn, initUntil, performance.now()]; }, reg, rig, goal, scene, renderer, hAt, groundAt: (x, y) => groundAt(x, y, view()), cam } };
+  return { frame, focus(x, y) { tx = clamp(x, 0, W); ty = clamp(y, 0, H); userMoved = true; }, setVisible, dispose() { for(const r of rigStates.values()) disposeRig(r); harvesters.clear(); clearInterval(uiTimer); for (const t of EVT) vp.removeEventListener(t, onEv, true); ui.remove(); ov.remove(); field.style.opacity = ''; renderer.dispose(); cv.remove(); }, stats: () => ({ b: reg.b.size, n: reg.n.size, u: reg.u.size, s: reg.s.size }), renderer, debug: { rmc, U, gcv, ovc, field, get t() { return [tx, ty, lastSL, lastST, lastScale, centredOn, initUntil, performance.now()]; }, reg, rig, goal, scene, renderer, hAt, groundAt: (x, y) => groundAt(x, y, view()), cam } };
 }

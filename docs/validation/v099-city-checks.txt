@@ -1,0 +1,4 @@
+PASS preload behind intro; duration {'step': 0, 'elapsed': 0.73020000000298, 'duration': 15.911764705882353, 'paused': False, 'holding': False}
+PASS funeral reading time/pause, skip, first paint cover, no automatic controls hint, resumed city, no page errors
+PASS card dialog in real city
+PASS real-city illustrated card/details, school exterior-to-interior transition, film skip/resume and cooldown queue

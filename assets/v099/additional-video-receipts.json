@@ -1,0 +1,48 @@
+[
+  {
+    "file": "originals/founding-fire.mp4",
+    "sha256": "e2f4fc2cf72e67eeede0043b1ae3a385169054572bb16976437813438af9ef13",
+    "bytes": 12477523,
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1344,
+          "height": 768
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.125000"
+      }
+    },
+    "state": "received, not integrated"
+  },
+  {
+    "file": "originals/empty-throne.mp4",
+    "sha256": "6442de8365ba19541b2793bb77b45c38bb04c90a93aa726520990f6679a6c9e9",
+    "bytes": 6593155,
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1344,
+          "height": 768
+        },
+        {
+          "codec_name": "aac"
+        }
+      ],
+      "format": {
+        "duration": "10.125000"
+      }
+    },
+    "state": "received, not integrated"
+  }
+]

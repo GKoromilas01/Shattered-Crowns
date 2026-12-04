@@ -1,3 +1,13 @@
+> **Latest owner playtest backlog:** [Staged roadmap](PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.
+
+## Local0.97 candidate —4December2026
+Owner approved0.96 and requested narrow audio/pause/input fixes. Read validation/v097-audio-input.md for real-pointer reproduction (1pxmovement misread as70pxdrag) and bounded patch. Build on full0.96 with scripts/build-v097.py; never replace the whole historical audio/controller core from older sources. Keep Oath story/music/motions. Prior gameCI still running at last observation; no game push/cancellation. Publication remains prepared PR92 pending owner/Claude merge.
+
+## Current local0.96 candidate —4December2026
+Owner approved The Oath of the Homeless and all-film poetic rewrite. Source changes committed; see NARRATIVE_DIRECTION.md and validation/v096-oath.md. New funeral retained,18cinematic real-media checks and real-city startup/camera/worker/film controls passed. Complete ZIP includes narrative handoff. Sand Labs PR92 prepared for0.96; not claimed live. Prior0.95 gameCI was still running when inspected, so no additional game push/cancellation. Do not lose this local0.96 continuation or overwrite with old compact HUD branches.
+
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 # v0.74 "A Real 3D World" — handoff for any AI engine (1 Dec 2026)
 
 Branch `work/v073-3d` (local commits only, no PR yet). Owner: Ioannis "Giannis" Koromilas (replies in Greek; he wants honesty about what is real 3D).
@@ -342,6 +352,23 @@ Fences: makeFence/ringPts/rectPts in game3d.js; wheat/corn fields get a rectangu
 - Events: decision countdown now pauses while the card is open (data-sc50-open), default deadline 45 s, timeout message names the event; top-bar pill shortened (`⚠ title · 22 s`, max 230 px, ellipsis) so the button row no longer overflows.
 - Tested (t_v92.py, t_v92b.py headless): pre-build modal text, zone hits (house/road in field true, outside false, canPlace false), click-through true, animal ring zone r=70, no page errors. NOT verified: sheep wandering over time (headless runs ~1 fps so timers barely advance), real placement of a farm through the pre-build flow end to end, event pause behaviour in a real play session.
 
+
+## v0.93.0 — recovered owner ZIP
+- Owner supplied four 30 MiB-or-smaller parts, joined to 100,149,456 bytes. ZIP CRC passed; SHA-256 `f838c8904a9ea4df0c0e658841c15cb1d4ff65429480488807b37b052be788e4`.
+- Contains `index.html` + `START-HERE.txt`; no extra handoff or Leonardo upload inventory. Game declares 0.93.0. Exact embedded 3D source recovered into src/v073/game3d.js; 0.93 rock/gold variation and mining chips retained.
+
+## v0.94.0 candidate — owner-approved performance work (4 December 2026)
+- Owner clarification: gameplay after films is relatively smooth; the main stalls happen in films. No hunting/animal/crop changes requested or made.
+- `src/v094/performance.js`: map drawing stops behind opening/scene film overlays, including paused/buffering films, and during boot/start screens/hidden tabs. Simulation tick remains outside the draw gate; story players retain their existing pause ownership and captions.
+- Settings (both start screen and in-game) add optional Light test mode, 30/20 map FPS, Check performance and Apply recommendation. Light mode disables shadow rendering, uses 0.65 map pixel ratio and low decoration density. Manual High/Medium/Low exits Light mode; normal existing graphics remain selectable.
+- Automatic check measures browser frame delivery only after the real 3D city is ready, with 1.5 s warmup + 4 s sample. Loading, films, paused city, hidden tabs and changed settings restart/exclude samples. Measurement/recommendation never applies itself. Existing Auto remains an explicit player choice. Results cannot claim a higher untested tier when measured on Low or in Light mode.
+- `src/v094/media-loader.js`: no eager conversion of every film, and no timer parsing the entire music/video catalogue during playback.
+- Web build: all 17 films and 22 tracks stored as original individual media files; the catalogue is small and inline. No transcoding/quality loss/new assets. Removes the old 85 MB all-media synchronous fetch/JSON parse from web startup. Offline standalone still contains original embedded media.
+- Rebuild from owner HTML: `python scripts/build-v094.py /path/to/0.93/index.html /path/to/standalone/index.html web`. Recover standalone from committed web via `node scripts/ensure-index.cjs` or `python scripts/join-web.py web out.html`. Never commit generated root index.html (~149 MB).
+- Verification and outstanding publication status: see `docs/validation/v094-performance.md`. No merge authorized. No game push while the observed PR97 verify job is running.
+
+## v0.95 worker integration — 4 December 2026
+Owner confirmed0.94 performs well, then authorized worker integration and GitHub upload after checks. Branch feat/v095-worker-harvest. See docs/validation/v095-worker-harvest.md and docs/superpowers/plans/2026-12-04-worker-harvest.md for scope, tests, limitations and delivery. Prepared GLB retains owner geometry/color/66-joint rig, strips horizontal clip travel, adds rotation-only legacy work/idle clips. No new generations. Three farm actors represent current economic staff, not additional population or orders. New retreat AI, cavalry and unused ship3D assets are out of scope. Never merge own PR.
 
 ## v0.93.0 (2026-12-03 late) - rock/gold variety + mining effects
 - src/v073/game3d.js (+ paired JSON copy in index.html): nodeObj0 now picks 4 rock shapes (boulder, jagged slab, spires, cluster), 3 rock tints, size 0.8-1.4x, 3 gold-vein layouts x 3 gold materials, chosen by hash of node x,y.

@@ -1,0 +1,1 @@
+PASS standalone with all external requests blocked: city entry, all24films/22music values, embedded new film decode,Skip/resume; no page errors
