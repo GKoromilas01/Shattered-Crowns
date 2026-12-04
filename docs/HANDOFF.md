@@ -1,3 +1,5 @@
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 ## URGENT CREDIT-LIMIT HANDOFF
 Owner requested immediate ZIP/checkpoint. Read [START-HERE-CLAUDE.md](../START-HERE-CLAUDE.md) for complete status, media, remaining checks and continuation.Sand Labs now hosts the 0.70 development checkpoint; protected release remains separate. See validation/v070-ci-repair.md for the CI fixture repair.
 

@@ -1,3 +1,5 @@
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 # Handoff for Codex (Claude -> Codex), 2026-12-03
 
 Read first: AGENTS.md, docs/ASSET_INVENTORY.md, docs/V074_HANDOFF.md (v0.84.0 section), docs/OWNER_IDEAS_NEXT.md. Branch: work/v073-3d. Last commit 77bb308 (v0.84.0). Owner is Greek: reply in short Greek. Do not self-merge. Before each new version, tell the owner what it contains and get his OK. Each version = small visible graphics upgrade + several checkable changes.

@@ -1,3 +1,5 @@
+> **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.
+
 # v0.74 "A Real 3D World" — handoff for any AI engine (1 Dec 2026)
 
 Branch `work/v073-3d` (local commits only, no PR yet). Owner: Ioannis "Giannis" Koromilas (replies in Greek; he wants honesty about what is real 3D).
