@@ -1,0 +1,14 @@
+/* Six large, readable settlement targets; reuse existing camp and crest art. */
+#sc995Atlas .sc995Flag{transform:translate(-50%,-85%);min-width:60px;gap:0;isolation:isolate}
+.sc997VillageIcon{display:block;width:48px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px #111)}
+#sc995Atlas .sc995Flag .sc995Banner{position:absolute;left:-6px;top:2px;width:25px;height:31px}
+.sc995FlagLabel{display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.15;padding:4px 7px}
+.sc995FlagLabel small{display:block;font-size:9px;color:#dfcfac;margin-top:3px}
+.sc995Flag[aria-pressed=true] .sc995FlagLabel small{color:#344231}
+#sc995Atlas .sc995Flag[data-continent=frostward]{transform:translate(-50%,-50%)}
+#sc995Atlas .sc995Flag[data-continent=southveil]{transform:translate(-50%,-100%);flex-direction:column-reverse}
+#sc995Atlas .sc995Flag[data-continent=southveil] .sc995Banner{top:auto;bottom:2px}
+.sc995Scene{position:relative;gap:12px;float:none!important;width:auto!important}
+.sc997Emblem{width:78px;height:90px;display:grid;place-items:center;flex:none;border:1px solid #b99a6580;border-radius:50%;background:#162e24b0}
+.sc997Emblem svg{display:block;width:63px;height:76px}
+@media(max-width:850px){.sc997VillageIcon{width:36px;height:30px}.sc995FlagLabel{font-size:10px;padding:3px 5px}.sc995FlagLabel small{font-size:8px;margin-top:2px}#sc995Atlas .sc995Flag .sc995Banner{width:21px;height:26px;left:-2px;top:0}.sc995Scene{height:92px;margin-bottom:12px}.sc997Emblem{width:68px;height:80px}}

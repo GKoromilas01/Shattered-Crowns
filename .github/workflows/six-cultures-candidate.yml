@@ -1,0 +1,56 @@
+name: Six cultures candidate (not release approval)
+on:
+  push:
+    branches: [feat/v0997-six-cultures-atlas]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  six-cultures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact accepted predecessor, never old main
+        id: build
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html owner-v0995.html
+          node scripts/build-v0996.cjs owner-v0995.html owner-v0996.html
+          node scripts/build-v0997.cjs owner-v0996.html index.html
+          SC997_GAME=index.html SC997_BASELINE=owner-v0996.html node --test tests/cultures-v0997.test.cjs
+          node scripts/package-v0997.cjs index.html owner-preview.zip
+          mkdir extracted-preview
+          unzip -q owner-preview.zip -d extracted-preview
+      - name: Six playable regions and save identities
+        run: node --test --test-concurrency=1 tests/atlas-v0997.test.cjs
+      - name: Existing entry, saves and roads
+        if: always() && steps.build.outcome == 'success'
+        run: node --test --test-concurrency=1 tests/entry.test.cjs tests/saves.test.cjs tests/road-state.test.cjs
+      - name: Complete package and real offline/HTTP sound
+        if: always() && steps.build.outcome == 'success'
+        env:
+          SC997_PREVIEW_ZIP: owner-preview.zip
+          SC995_PREVIEW_DIR: extracted-preview/Shattered_Crowns_0.99.7_Preview
+        run: node --test --test-concurrency=1 tests/package-v0997.test.cjs tests/package-audio-v0995.test.cjs
+      - name: Real work sounds, original films and actual 3D worker
+        if: always() && steps.build.outcome == 'success'
+        env:
+          SC996_PREVIEW_DIR: extracted-preview/Shattered_Crowns_0.99.7_Preview
+        run: node --test --test-concurrency=1 tests/work-effects-v0996.test.cjs tests/work-story-v0996.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-cultures-evidence
+          path: test-results/
+          retention-days: 7

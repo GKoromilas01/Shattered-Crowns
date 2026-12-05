@@ -1,3 +1,15 @@
+# 0.99.7 — Six cultural homelands (owner candidate)
+
+One starting village per region on the same painted map: Mediolanum / Romans,
+Bibracte / Celts, Al-Hira / Arabs, Birka / Vikings, Corinth / Greeks, Chang'an /
+Chinese. Village marker art and separate selected emblem reuse existing assets.
+Sixth Celtic start has a real native playable/save identity; previous five IDs,
+economies and all 128 archived settlements/16 kingdoms retained. English UI.
+Accepted 0.99.6 music, work effects, original films and verse unchanged. No new
+generation or credits. Architecture, culture music and southern terrain repaint
+remain later work. Evidence/limits: docs/CONTINUATION_V0997_SIX_CULTURES.md.
+No merge or production deployment.
+
 # 0.99.6 — Work sounds and dramatic opening (owner candidate)
 
 Restores the 18 original wood/stone/gold/build/collapse samples and their missing
