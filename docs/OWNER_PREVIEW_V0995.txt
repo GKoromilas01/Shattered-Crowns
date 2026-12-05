@@ -1,8 +1,9 @@
 SHATTERED CROWNS 0.99.5 — THREE BEGINNINGS
 Owner preview. Not a production release.
 
-Validation: exact-file preservation and all seven new atlas/browser cases passed.
-The wider historical entry/save/road regression run was not complete at packaging.
+Validation: candidate workflow passed all 29 unique cases: preservation 2/2,
+atlas/browser 7/7 and historical entry/save/road 20/20. Desktop/mobile/3D
+screenshots reviewed. This does not cover every repository or live-release gate.
 Do not treat this preview as a fully verified production release.
 
 1. Extract this ZIP into its own new folder.

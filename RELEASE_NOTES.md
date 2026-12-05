@@ -5,8 +5,9 @@ habitable continent. Simple village cards, guarded start/cancel and visible
 Return; all 128 settlements, 16 kingdoms and five profiles retained in data.
 Built additively from the exact owner-played 0.99.4, not the older main. Original
 city code/layout, music, films, 3D assets, economy and save codec unchanged.
-Two preservation checks and seven new atlas/browser cases passed remotely;
-wider historical regressions still pending at preview packaging. Not a release,
+Candidate workflow passed all 29 unique cases: preservation 2/2, atlas/browser
+7/7, historical entry/save/road 20/20. Desktop/mobile/3D screenshots reviewed.
+Not full repository/production verification. Not a release,
 merge or deployment. Current continuation: docs/CONTINUATION_V0995_ATLAS.md.
 
 #0.99.4 — Opening story re-edit

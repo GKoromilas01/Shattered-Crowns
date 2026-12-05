@@ -1,4 +1,4 @@
-> New atlas WIP: [0.99.5 three beginnings](CONTINUATION_V0995_ATLAS.md). Built from the hash-verified owner-played 0.99.4, not main. Browser checks pending; not a release.
+> Current owner preview: [0.99.5 three beginnings](CONTINUATION_V0995_ATLAS.md). Built from the hash-verified owner-played 0.99.4, not main. Candidate workflow passed 29/29; screenshots reviewed. Not full production verification. No merge/deploy. Await owner playtest before new features.
 
 > Latest opening candidate: [0.99.4 continuation](CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
 

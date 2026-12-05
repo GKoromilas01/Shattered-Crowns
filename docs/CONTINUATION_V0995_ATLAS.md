@@ -1,6 +1,16 @@
 # 0.99.5 — Three beginnings (owner map preview; not production)
 
 ## Latest verification finding
+Final run 47540564943 at test commit
+`6759fddc9063ff77a32736070480b723e6e8c6f7` completed successfully:
+preservation 2/2, atlas 7/7 and historical entry/save/road 20/20: **29/29**.
+The separate corrected Return-to-Game job also passed 3/3 (duplicate coverage,
+not three additional unique tests). Final artifacts: atlas 15941980758,
+resume 15941123703. Logs confirm zero failures in all three suites.
+Desktop/mobile atlas and actual 3D screenshots from run 47539258657 were
+visually inspected: title, Back, three flags and familiar city are present.
+This remains an owner preview, not production release approval.
+
 Run 47539258657 completed: 26/29 passed. All atlas, road/Undo, codec, corruption,
 portable import/export, storage denial, cross-tab and ten-simulated-minute
 checks passed. The three failures are old Menu resume expectations. The pinned
@@ -10,7 +20,7 @@ Two narrow assertions now expect resumed play. The reload test records the
 snapshot synchronously immediately after the original restore returns, before
 the deliberate unpause can advance gathering and timers; it still asserts the
 entire snapshot exactly and verifies restore was paused, then play resumes.
-A focused three-case job plus the unchanged full focused suite will verify this.
+A focused three-case job and the final consolidated rerun both verify this.
 No additional production JavaScript or game-file byte changed.
 
 ## Current checkpoint — read this before historical notes
@@ -23,10 +33,11 @@ Standalone SHA256: `3f01cc11399f2bdd97cd3b7133be5007cf78e7fb757a2bb564c77e6639d7
 Baseline preservation and ALL SEVEN new atlas/browser cases passed remotely,
 including desktop/mobile, all three starts/save-codec roundtrips, hidden-origin
 cancellation/state preservation, visible Return and actual 3D return.
-Run 47539258657 repeated these successfully with lighter diagnostics. Its older
-entry/save/road regression step was still running when the preview was packaged.
-Do not claim all CI green or full release verification. Earlier failed runs and
-the fixes below are recorded intentionally, not hidden.
+Run 47539258657 repeated these successfully with lighter diagnostics. Its final
+26/29 result preceded the final corrected 29/29 run detailed above.
+The candidate-specific workflow is green. This is not a claim that every
+repository suite, production smoke or live deployment has been verified.
+Earlier failed runs and fixes below remain recorded intentionally, not hidden.
 
 Owner requested a ZIP to test, then a pause before further features. Deliverable:
 `Shattered_Crowns_0.99.5_Preview.zip`, with a separate versioned folder,
@@ -34,8 +45,10 @@ standalone index.html, READ_ME_FIRST.txt, HANDOFF.md and BUILD_INFO.json.
 The original 0.99.4 is untouched and recoverable from the pinned public commit.
 No merge, production deployment, paid generation or other app changes.
 
-Next AI: read final legacy CI results and inspect final screenshots before any
-production-readiness claim; preserve this exact baseline and all hidden data.
+Next AI: preserve this exact tested baseline and all hidden data. Candidate
+checks passed and screenshots were reviewed; broader production gates are not
+run by this owner-preview workflow. npm ci reports one moderate development-
+dependency audit warning; investigate separately, no forced lockfile upgrade.
 Wait for owner's playtest feedback before expanding features. Do NOT resume
 from main, release.json, old 0.70/0.74 handoffs, or regenerate existing media.
 
