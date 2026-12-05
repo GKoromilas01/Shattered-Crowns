@@ -6,7 +6,7 @@ after(async()=>{await browser?.close();server?.close();});
 async function setup(t){const {page:p}=await browserPage(t,browser,{entryFlow:true});await p.goto(url);await p.evaluate(()=>scAudio.configure({music:false,effects:true,muted:false,volume:35}));await p.locator('#unlock').click();await p.waitForFunction(()=>scAudio.status().contextState==='running');return p;}
 async function hit(p,type,near=1){return p.evaluate(async({type,near})=>{window.dispatchEvent(new CustomEvent('sc-work-hit',{detail:{type,near}}));let peak=0;for(let i=0;i<35;i++){peak=Math.max(peak,scAudio.status().level);await new Promise(r=>setTimeout(r,10));}return peak;},{type,near});}
 for(const type of ['tree','stone','gold','build','collapse'])test(type+' work produces a quiet but audible real WebAudio signal',async t=>{
- const p=await setup(t);await hit(p,type);await p.waitForTimeout(1200);const peak=await hit(p,type);assert.ok(peak>.0005,type+' near work must be audible; RMS '+peak);assert.ok(peak<.25,type+' must remain restrained at default volume; RMS '+peak);
+ const p=await setup(t);await hit(p,type);await p.waitForTimeout(1200);const peak=await hit(p,type);console.log(type+' default-volume work RMS '+peak);assert.ok(peak>.002,type+' near work must be audible; RMS '+peak);assert.ok(peak<.25,type+' must remain restrained at default volume; RMS '+peak);
  await p.evaluate(()=>scAudio.configure({effects:false}));await p.waitForTimeout(150);assert.equal(await hit(p,type),0,'Effects off is silent, including active work tails');
 });
 test('work sound respects far distance, overview and explicit mute',async t=>{
