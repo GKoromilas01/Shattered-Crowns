@@ -177,3 +177,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 - 0.99.2: assets/v0992/runtime/realm-dawn-cover.webp is a clean0.5second frame extracted from owner realm-dawn.mp4,960px wide,for matching loading/handoff appearance. No AI generation. Carry bundle is simple procedural cloth-coloured ellipsoid,not a replacement character asset.
 
 -5December2026: owner-provided Leonardo deathbed still preserved as assets/opening-reedit/king-last-hours-reference.jpg;opening re-edit reference only,not yet integrated. See OPENING_REEDIT_NEXT.md.
+
+-5December2026: owner Hailuo deathbed video10.125seconds preserved assets/opening-reedit/king-last-hours-original.mp4;compared sampled frames with funeral/realm_dawn,retain for opening re-edit. Not yet integrated.
