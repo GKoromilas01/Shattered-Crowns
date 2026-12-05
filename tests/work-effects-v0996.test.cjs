@@ -13,4 +13,6 @@ test('work sound respects far distance, overview and explicit mute',async t=>{
  const p=await setup(t);assert.equal(await hit(p,'tree',.1),0);
  await p.evaluate(()=>{window.scCampaign={status:()=>({overview:true})};});assert.equal(await hit(p,'tree'),0,'No city work through the world map');
  await p.evaluate(()=>{window.scCampaign={status:()=>({overview:false})};scAudio.configure({muted:true});});assert.equal(await hit(p,'tree'),0);
+ await p.evaluate(()=>{scAudio.configure({muted:false});window.scCitySave={status:()=>({paused:true})};});assert.equal(await hit(p,'tree'),0,'Paused city stays quiet');
+ await p.evaluate(()=>{window.scCitySave={status:()=>({paused:false})};const film=document.createElement('div');film.id='sc47Intro';document.body.append(film);});assert.equal(await hit(p,'tree'),0,'Opening film stays quiet');
 });

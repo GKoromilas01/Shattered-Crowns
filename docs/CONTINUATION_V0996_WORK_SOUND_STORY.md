@@ -19,9 +19,46 @@ work-SFX block; later volume-only math tests could not detect the missing hookup
 Original real sample block is preserved in f06ad02:web/index.html, scWorkSfx.
 Reuse its exact sample bytes, CC0 rubberduck provenance recorded in V074_HANDOFF.
 Do not roll back the fixed 21-track playlist or local-file music security path.
-Add real work-event PCM tests first (run 47567262365 pending at checkpoint).
-Then restore decoder/sample handling with pause/map/intro/mute/effects guards,
-bounded cleanup and audible but restrained near-camera mix; no global music gain.
+Red run 47567262365 confirmed five failed work cases, each RMS exactly 0;
+the silence-guard case passed. The restored 18 original MP3 payloads are all
+byte-identical to f06ad02:web/index.html (local deep comparison passed).
+Controller now warms the one-time decoder after unlock, listens to work events,
+tracks sources in existing effect lifecycle for immediate off/cleanup, gates
+pause/map/intro/mute/effects and limits voices/rate. The distance mix already
+contains .7, applied ONCE rather than compounded. Music/selection gains unchanged.
+First restoration run 47568106439 passed work fixtures, package/local/HTTP sound
+and real opening caption display, but failed actual 3D work audio. Diagnostic
+run 47568548266 showed 25 genuine tree events, near=1, context running, effects
+on, no pause, yet mix=0 and PCM=0. Current normal camera is ~1300 world units
+away; the old 350..850 distance envelope silenced it completely.
+New sc97WorkAudio implementation in src/v0996/work-distance.js keeps normal
+views audible through 1400, then fades to zero at 2400; retains .7 reduction,
+focus proximity and all mute/pause/film guards. No camera movement/zoom change.
+Node regression failed on the old distance mix and passes on the corrected
+built artifact. The new actual 3D rerun must pass before delivery.
+
+## Subtitle review
+Opening 0.99.4 was coherent original verse but comparatively plain narration.
+0.99.6 strengthens dramatic imagery/cadence while preserving the ten original
+films/order and story facts. Original English, not Shakespeare quotations or
+an attribution claim. Keep the approved shared-bread line and hearth-before-
+throne promise. Existing milestone poetry already fits and is left unchanged.
+Each cue fits actual ffprobe film duration with .5s end margin, no more than
+two lines, and <=3 words/second after fades. No new freezes/longer films or
+render/layout changes. Same transparent italic subtitle treatment.
+
+## Build and local verification
+Narrow hash-guarded build from 0.99.5, replacing only scAudioController,
+sc97WorkAudio and sc50OpeningStoryModule plus declared version. Reverse comparison
+proves every other city/map/model/music/video/save/control byte unchanged.
+188 inline scripts syntax-checked. Six Node cases passed (preservation,
+cue timing, 21-track cycle and distance mix). Actual ZIP integrity test passed
+all 47 original external media hashes. Exact 0.99.6 HTML SHA256:
+345ea34fe63de7dbd44482ef416a5f8eb1a5e209b88186548e7b179ac39bd99d.
+Full npm test attempted, blocked before tests: pinned Chromium download hosts
+403/400 and local browser missing. Do NOT report a full npm-suite pass. Remote
+candidate checks cover the work PCM, actual original films/3D worker events,
+offline/HTTP music/effects and existing atlas/entry/save/road cases separately.
 
 ## Owner-approved world placement, NEXT world slice (not this fix)
 Keep the supplied painted map/coastlines. Six regions already exist visually:

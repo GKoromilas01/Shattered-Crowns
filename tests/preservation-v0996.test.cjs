@@ -2,7 +2,7 @@ const{test}=require('node:test'),assert=require('node:assert/strict'),fs=require
 const base=process.env.SC996_BASELINE||'index.html';
 test('work/story build preserves all other city, map, media and save bytes',{skip:!fs.existsSync(base)&&'Owner 0.99.5 input required'},()=>{
  const original=fs.readFileSync(base,'utf8'),out=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'sc996-preserve-')),'index.html');const info=build(base,out);assert.equal(info.inlineScriptsChecked,188);
- let html=fs.readFileSync(out,'utf8');for(const id of ['scAudioController','sc50OpeningStoryModule']){const re=new RegExp('<script\\b[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</script>');html=replace(html,id,original.match(re)[1]);}
+ let html=fs.readFileSync(out,'utf8');for(const id of ['scAudioController','sc97WorkAudio','sc50OpeningStoryModule']){const re=new RegExp('<script\\b[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</script>');html=replace(html,id,original.match(re)[1]);}
  assert.equal(html.replace("window.scGameVersion='0.99.6'","window.scGameVersion='0.99.5'"),original);
 });
 test('opening cues leave room to read on the unchanged real films',()=>{

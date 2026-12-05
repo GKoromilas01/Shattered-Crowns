@@ -12,7 +12,7 @@ Owner preview; no production deployment or merge.
    pause or world-map inspection. Existing music and selection cues remain.
 
 Map/city artwork, models, economy, controls, roads and save code are unchanged.
-All 47 original music/video files are included; 19 original work samples are
+All 47 original music/video files are included; 18 original work samples are
 restored in the audio controller, with their original bytes unchanged.
 Keep important saves exported before changing folders/browser file locations.
 

@@ -29,6 +29,7 @@ jobs:
           node scripts/build-v0995.cjs owner-v0994.html owner-v0995.html
           SC996_BASELINE=owner-v0995.html node --test tests/preservation-v0996.test.cjs tests/playlist-v0992.test.cjs tests/work-audio-v097.test.cjs
           node scripts/build-v0996.cjs owner-v0995.html index.html
+          SC996_GAME=index.html node --test tests/work-distance-v0996.test.cjs
           node scripts/package-v0996.cjs index.html owner-preview.zip
           mkdir extracted-preview
           unzip -q owner-preview.zip -d extracted-preview
