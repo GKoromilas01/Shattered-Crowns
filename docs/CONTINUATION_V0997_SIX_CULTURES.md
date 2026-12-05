@@ -1,6 +1,37 @@
 # 0.99.7 — six homelands and historical village names
 
-## DELIVERY CHECKPOINT — owner requests ZIP before remaining credits expire
+## VERIFIED CONTINUATION — 6 December 2026
+Owner accepts 0.99.7 and authorises continued development. Previously pending
+candidate run 47573456116, job 145841334056, completed SUCCESS. Exact tested
+runtime/test commit: 2bf0fa881f0a741c3edabb23196706dd8d76d236.
+ALL 41 targeted cases passed, zero failures or skips: 2 Node catalogue/preservation,
+8 six-region/native-start/save-return browser, 20 existing entry/save/road,
+3 package/offline-file/HTTP sound, 8 work-audio/original-film/actual-3D-worker.
+Includes corruption, portable import, storage denial, cross-tab guards and ten
+simulated minutes. Actual 3D work peak RMS .0024030836286901207; five isolated work
+event types RMS .071..228. Digital signal checks are not physical listening.
+All 47 original external media hashes retained. Desktop 1366px/mobile 390px atlas
+and real 3D city screenshots visually inspected. Evidence artifact 15955846291,
+SHA256 17a91088c50176311d9e6e0ea2f67bf4ee7b0b12b8537d3f09e7c31c4017e3d0.
+
+GAME IS UNCHANGED from the ZIP already accepted by owner. Only handoff/readme
+updated in the same 0.99.7 package; no micro-version required. Game SHA256 stays
+34e197c2ee505207d272dd8369eb63590cdd766f6b7c2cfd559aed1f9c381a3c.
+No merge or production deployment. Verified focused OWNER PREVIEW, not a claim
+every repository/production gate is green. Full local npm test remains blocked
+by Chromium/download hosts. Separate broad run 47573456117: live-smoke PASS,
+quick/verify still running when checked; its generic build is not the hash-built
+owner preview workflow. Do not equate live smoke with deploying this candidate.
+
+Next meaningful slice: cultural visual identity using EXISTING assets first.
+Read ASSET_INVENTORY.md before claiming missing art or generating more. Keep the
+approved shared 21-track playlist unchanged until separately scoped music work.
+No new spend. Nonblocking polish backlog: compact phone card can need scrolling
+to Begin; southern snowy terrain still awaits the agreed limited valley repaint;
+six playable city layouts currently retain shared architecture. Future distinct
+architecture/clothing/music must NOT be described as already implemented.
+
+## HISTORICAL DELIVERY CHECKPOINT — state at first ZIP delivery
 Current runtime/test commit: 2bf0fa881f0a741c3edabb23196706dd8d76d236.
 Draft PR: https://github.com/GKoromilas01/Shattered-Crowns/pull/105
 Candidate run: https://github.com/GKoromilas01/Shattered-Crowns/actions/runs/47573456116

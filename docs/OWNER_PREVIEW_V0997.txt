@@ -1,8 +1,10 @@
 SHATTERED CROWNS 0.99.7 — SIX HOMELANDS
 
-PARTIALLY VERIFIED OWNER PREVIEW: map and six start/save-identity checks pass.
-The longer existing save/road and real audio/3D checks are still pending at
-delivery. Keep accepted 0.99.6 and important exported saves. See HANDOFF.md.
+VERIFIED FOCUSED OWNER PREVIEW: all 41 targeted cases now pass, including the
+previously pending save/road, offline/HTTP sound and actual 3D work-audio checks.
+The game is unchanged from the earlier 0.99.7 ZIP; only these notes are updated.
+Keep accepted 0.99.6 and important exported saves. Full production approval is
+separate; see HANDOFF.md for exact evidence and remaining limitations.
 
 Extract the WHOLE ZIP, then open index.html INSIDE Shattered_Crowns_0.99.7_Preview.
 Leave the media folder next to index.html. Do not open the file inside the ZIP.
