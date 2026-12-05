@@ -1,0 +1,27 @@
+#scKingdomPanel.sc995Active{width:min(1440px,96vw);max-width:96vw;max-height:94dvh;padding:0;background:#172e29;color:#f1e4c7;border:1px solid #b49962;border-radius:12px;overflow:auto}
+#scKingdomPanel.sc995Active>:not(.sc995Atlas){display:none!important}
+#sc995Atlas{padding:20px;box-sizing:border-box;font:15px/1.5 system-ui,sans-serif}
+#sc995Atlas *{box-sizing:border-box}
+.sc995Head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sc995Eyebrow{font:11px/1.5 system-ui;letter-spacing:.18em;color:#d4b87b;margin:0 0 6px}
+#sc995Atlas h2{font:normal 30px/1.1 Georgia,serif;margin:0;color:#ffedc5}
+#sc995Atlas h3{font:normal 25px/1.2 Georgia,serif;margin:8px 0;color:#ffedc5}
+#sc995Atlas button{float:none;cursor:pointer;font:inherit;color:#f6e8c8;border:1px solid #b99a65;border-radius:6px;background:#253c32}
+#sc995Atlas button:focus-visible,#sc995Atlas summary:focus-visible{outline:3px solid #fff0ab;outline-offset:4px}
+.sc995Back{padding:8px 16px}.sc995Instruction{margin:8px 0 16px;color:#c8ccb7;font-size:13px}
+.sc995Layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.sc995Map{position:relative;width:100%;border-radius:8px;overflow:hidden;border:1px solid #8e784e;background:#294c61}
+.sc995Map>img{display:block;width:100%;height:auto;aspect-ratio:7/4}
+#sc995Atlas .sc995Flag{position:absolute;transform:translate(-50%,-80%);display:flex;flex-direction:column;align-items:center;padding:0;min-width:44px;min-height:44px;border:0;background:none;filter:drop-shadow(0 3px 3px #0009)}
+.sc995Banner{display:block;width:43px;height:53px;transition:transform .15s}.sc995Banner svg{width:100%;height:100%}
+#sc995Atlas .sc995Flag:hover .sc995Banner,#sc995Atlas .sc995Flag[aria-pressed=true] .sc995Banner{transform:translateY(-4px) scale(1.12)}
+.sc995FlagLabel{padding:3px 7px;background:#172e29ed;border:1px solid #b99a65;border-radius:4px;font-size:11px;white-space:nowrap;color:#fff0c7}
+.sc995Flag[aria-pressed=true] .sc995FlagLabel{background:#e8c982;color:#172e29}
+.sc995Card{min-width:0;padding:16px;border:1px solid #6f7855;border-radius:8px;background:linear-gradient(145deg,#293e31,#1c312b)}
+.sc995Card p{font-size:13px;margin:10px 0}.sc995Card .sc995VillageName{color:#d8bc81;font-size:14px}
+.sc995Scene{height:105px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#8b845142,transparent 70%);margin:-4px 0 12px}.sc995Scene:empty{display:none}.sc995Scene img{max-width:100%;max-height:105px;object-fit:contain}
+.sc995Facts{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;border-block:1px solid #657050;padding:10px 0;margin:12px 0}.sc995Facts dt{color:#bfc7ae}.sc995Facts dd{margin:0;text-align:right;font-weight:600}
+.sc995Hint{color:#e0c58c}.sc995Card details{font-size:12px}.sc995Card summary{cursor:pointer;color:#c9ccb6;padding:6px 0}
+#sc995Atlas .sc995Begin{display:block;width:100%;padding:12px 8px;margin:16px 0 0;background:#d6b66e;color:#1a2c25;font-weight:700}
+@media(max-width:850px){.sc995Layout{grid-template-columns:1fr}.sc995Card{min-height:0}.sc995Scene{float:right;width:115px;margin:0 0 8px 12px}.sc995Card .sc995Facts{clear:both}#sc995Atlas{padding:12px}#sc995Atlas h2{font-size:24px}.sc995Banner{width:32px;height:40px}.sc995FlagLabel{font-size:9px;padding:2px 4px}}
+@media(prefers-reduced-motion:reduce){.sc995Banner{transition:none}}
