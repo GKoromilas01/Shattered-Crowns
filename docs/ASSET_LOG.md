@@ -175,3 +175,25 @@ Aristotle wide still now visually inspected: full marble bust fits within wide f
 Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP CRC passed, saved assets/v099/originals/confucius-bust.jpg. Visually inspected square bust: distinct Chinese traditional scholar interpretation, warm ivory/gold and dark olive background; smoother carving than Aristotle, visible generated inscriptions on robe. Suitable pilot candidate; remove/avoid unsupported inscriptions before final portrait UI use. Not historical likeness verification or integrated asset. Marcus Aurelius attempt appeared too close to Aristotle; pause that identity, do not mislabel it. Avoid using Aristotle face reference for every identity; specify shared material/light/background in text.
 
 - 0.99.2: assets/v0992/runtime/realm-dawn-cover.webp is a clean0.5second frame extracted from owner realm-dawn.mp4,960px wide,for matching loading/handoff appearance. No AI generation. Carry bundle is simple procedural cloth-coloured ellipsoid,not a replacement character asset.
+
+-5December2026: owner-provided Leonardo deathbed still preserved as assets/opening-reedit/king-last-hours-reference.jpg;opening re-edit reference only,not yet integrated. See OPENING_REEDIT_NEXT.md.
+
+-5December2026: owner Hailuo deathbed video10.125seconds preserved assets/opening-reedit/king-last-hours-original.mp4;compared sampled frames with funeral/realm_dawn,retain for opening re-edit. Not yet integrated.
+
+-5December2026: owner Marcus Aurelius and Seneca artistic bust originals retained assets/wisdom-next/;not integrated. See NEXT_VERSION_SLICE_2026-12-05.md for visual and attribution caveats.
+
+-5December2026: owner Sun Tzu artistic bust retained assets/wisdom-next/sun-tzu-original.jpg;not integrated. Small generated base seal requires exclusion from displayed viewport.
+
+-5December2026: owner Saadi and revised Aristotle originals preserved assets/wisdom-next/saadi-original.jpg and aristotle-revised-original.jpg. Existing runtime portraits retained;new candidates not integrated.
+
+-5December2026: owner revised Confucius retained assets/wisdom-next/confucius-revised-original.jpg;not duplicate of received next portraits. Unwanted upper-right generated writing must not appear in final card. Not integrated.
+
+-5December2026: owner Thucydides original preserved assets/wisdom-next/thucydides-original.jpg;visually reviewed,not integrated.
+
+-5December2026: owner Cicero original retained assets/wisdom-next/cicero-original.jpg;not integrated. Similarity to Seneca requires card-grid review.
+
+-5December2026: owner Ibn Khaldun original preserved assets/wisdom-next/ibn-khaldun-original.jpg;visually reviewed,not integrated.
+
+-5December2026: owner Plato candidate retained assets/wisdom-next/plato-original.jpg;not integrated/authenticated likeness. Generated bald crown deviates from prompt;pedestal excluded from future viewport.
+
+-5December2026: owner Socrates original preserved assets/wisdom-next/socrates-original.jpg;visually reviewed artistic candidate,not integrated. Portrait-generation batch now closed pending source audit/card comparison.
