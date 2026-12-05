@@ -1,6 +1,13 @@
 SHATTERED CROWNS 0.99.6 — WORK SOUNDS & DRAMATIC OPENING
 Owner preview; no production deployment or merge.
 
+Verification: 45/45 targeted candidate checks passed, including genuine 3D
+worker events -> audible output, all five work kinds, silence guards, actual
+film subtitle display, native-file/HTTP music, media hashes and 27 existing
+atlas/entry/save/road cases. Full repository/local npm suite was not completed:
+local Chromium is missing and its download hosts are blocked. Not production
+release approval. Exact commit/run/evidence are recorded in HANDOFF.md.
+
 1. Extract the WHOLE ZIP into a new folder. Keep your older working folder.
 2. Leave media/ beside index.html. Do not copy the HTML alone elsewhere.
 3. Open index.html in Chrome. New Game -> Enter city -> choose a village.
@@ -8,8 +15,9 @@ Owner preview; no production deployment or merge.
 5. In your city, keep the camera near workers cutting wood, mining or building.
    Their original work sounds are restored, restrained but audible. Distant
    works fade out. Sound -> Sound effects controls these independently of Music.
-6. Existing mute/volume preferences remain respected. No sound during films,
-   pause or world-map inspection. Existing music and selection cues remain.
+6. Existing mute/volume preferences remain respected. New work hits do not begin
+   during films, pause or world-map inspection. Music keeps its existing behavior;
+   selection cues remain. Normal 3D city zoom no longer hard-mutes nearby work.
 
 Map/city artwork, models, economy, controls, roads and save code are unchanged.
 All 47 original music/video files are included; 18 original work samples are
