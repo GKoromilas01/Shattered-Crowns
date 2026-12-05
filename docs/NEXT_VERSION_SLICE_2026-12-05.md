@@ -38,3 +38,6 @@ Received next-portrait candidates now six:Marcus,Seneca,Sun Tzu,Saadi,revisedAri
 
 ## Latest requested expansion
 Owner finds Chinese faces too similar and explicitly requests two additional portraits:Greek Thucydides and a Roman selected by agent. Select Cicero,clean-shaven,receding short hair,rounded fuller face,as a sourceable writer and distinct silhouette. Thucydides angular mature Greek face,close beard,cropped hair. Generate one at a time without content references. Prior remaining Ibn Khaldun is deferred,not silently cancelled;reconcile roster before release. Both need exact source-checked passages before display. No new portraits generated or integrated at this checkpoint.
+
+## Thucydides received
+Owner generation_1f1f0420... retained assets/wisdom-next/thucydides-original.jpg. Visually inspected square ivory/olive portrait,short hair,full compact beard,mantle,no visible writing. Accept artistic depiction,not authenticated likeness;style repeats collection intentionally but differs from receding-haired Aristotle. Not integrated. Latest owner explicitly retains Ibn Khaldun:next sequence Cicero then Ibn Khaldun (supersedes earlier deferred status). Cicero prompt should use mature clean-shaven fuller asymmetric face,receding straight hair,toga,no emperor armour/laurel/inscriptions. Quotations remain subject to exact source check.
