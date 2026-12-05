@@ -10,15 +10,25 @@ all 22 MP3s and 25 WebMs, checking every original Git blob against immutable
 Sand-Labs-Public commit 28638f8bb301fc51acf7970c292d4f7b62493a30.
 Corrected ZIP integrity/media test passes 47/47, with identical HTML SHA256 below.
 No audio-controller, effects, world-map, economy, controls or save changes.
-Actual file:// and HTTP playback/effect browser tests added; results pending.
+First packaged browser run: HTTP real recording PCM, selection-effect PCM,
+music/effects toggles and mute/volume passed. Native file decoded and played,
+but its meter fixture failed: Chrome forbids captureStream() for file-origin
+media. This is expected browser security, not a game failure; do not bypass it.
+Native rerun asserts actual decoding, advancing playback, unmuted/nonzero native
+output and effects PCM; HTTP measures nonzero PCM for the identical original MP3.
+Final native rerun pending at this checkpoint.
 Full npm test attempted locally but cannot start: Chromium absent and download
 hosts blocked (403/400). Use CI evidence, never present that as a green full suite.
 Previous 29/29 verifies unchanged game, not completeness of the faulty package;
 the new ZIP-level gate addresses that blind spot. No new media/costs.
 Owner emblem-in-card request is recorded for later; not in this audio-only fix.
-Owner wonders whether six villages were agreed. Last recorded agreement is one
-per habitable continent, hence three. No additional starts added; settle six as
-a future scope decision, independent of fixed equal online team sizes.
+LATEST OWNER CLARIFICATION: **6 CONTINENTS**, not six towers (speech transcription
+was corrected by the owner's explicit English message). One village on each:
+six continents/six villages is the revised target. Do not implement two villages
+per continent. Current 0.99.5 still shows three starts on the existing map;
+the six-continent geography/starts change is separate from this media-only repair.
+Do not silently count arbitrary islands as new continents or claim it delivered.
+Online equal team sizes remain independent of geographical/culture count.
 Do not merge/deploy. Deliver repaired 0.99.5 media ZIP, then await owner feedback.
 
 ## Latest verification finding
