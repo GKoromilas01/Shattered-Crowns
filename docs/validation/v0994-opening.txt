@@ -1,0 +1,11 @@
+SHOT 0 realm_dawn 0.1
+SHOT 1 village 9.5
+SHOT 2 king_last_hours 21.9
+SHOT 3 funeral 31.3
+SHOT 4 empty_throne 37.3
+SHOT 5 calm 46.7
+SHOT 6 attack 56.4
+SHOT 7 march 75.5
+SHOT 8 hill 86.6
+SHOT 9 founding_fire 105.6
+PASS all10real shots at native speed;all12subtitle cues within bounds/readable;no early2second cut;natural completion/resume;no page errors;elapsed 116.48

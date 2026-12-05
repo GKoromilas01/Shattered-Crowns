@@ -1,3 +1,5 @@
+> Latest opening candidate: [0.99.4 continuation](docs/CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
+
 > Next-version scope and asset step: [5December plan](docs/NEXT_VERSION_SLICE_2026-12-05.md). Planned,not shipped;4–5new wisdom authors per version.
 
 > Latest future opening edit: [reuse existing films and step-by-step deathbed bridge](docs/OPENING_REEDIT_NEXT.md). Not yet integrated;0.99.3remains current candidate.

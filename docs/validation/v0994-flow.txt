@@ -1,0 +1,1 @@
+PASS native-duration,no reading hold,predecoded overlapping crossfade,manual pause,final frame retained until painted world,cleanup/resume;no page errors

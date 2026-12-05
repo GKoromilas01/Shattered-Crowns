@@ -1,3 +1,7 @@
+#0.99.4 — Opening story re-edit
+
+Reuses existing village films to establish ordinary life before the king’s final hours. Adds owner-supplied bedside scene,then connects mourning,succession conflict,refuge and exile to the founding oath. Original dramatic English subtitles have authored readable cue timings;native-speed films and decoded-frame dissolves remain. No gameplay/economy/music changes. Source and local checks: docs/CONTINUATION_V0994_OPENING.md. Review candidate;publication status is recorded in continuation.
+
 ## 0.99 candidate — A shared fire
 Six owner-supplied films extend the opening and milestone stories. Original poetic captions connect the succession crisis, refuge and founding oath; school joins old exterior and new interior footage. Caravan and monastery films are replayable. Automatic films queue with a90active-second interval.
 
