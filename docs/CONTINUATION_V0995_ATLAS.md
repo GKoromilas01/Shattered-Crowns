@@ -72,3 +72,22 @@ although its old profile says 100. New card displays 220; no simulation change.
 Still to do: read final CI logs, fix confirmed failures, inspect desktop/mobile
 screenshots, validate hidden-origin saves and 3D, then record exact tested head.
 Only after that prepare an owner preview. Do not overwrite or release 0.99.4.
+
+## Confirmed findings after CI run 2
+5/7 new browser cases passed: desktop/mobile map and all three start/save-codec
+checks. Screenshot review found a real new-UI bug: the old global header-hiding
+rule also hid the new dialog header/Return button. Use a scoped div instead;
+add explicit title/Return visibility and real pointer-click checks.
+
+The Brookstead case was blocked by the original farm-choice popup, not a save
+failure. The fixture now waits for boot completion and chooses its real Not now
+button before measuring atlas cancellation and state preservation. No farm code
+changed. Actual 3D had reached ready/enabled before hitting the hidden Return.
+
+Initial historical tests also failed before reaching most assertions: their
+shared fixture only set a localStorage 2D preference, but owner-played 0.99.4
+uses the explicit ?view=2d mode instead. Updated test-only initialization adds
+that query through same-origin history before game code runs. Native 3D case
+opts out with view3d:true. No production renderer changes or removed assertions.
+Remote screenshot evidence for run 2: artifact 15908451961; no page JS errors.
+These corrections require a fresh exact-head CI run; not yet claimed passed.

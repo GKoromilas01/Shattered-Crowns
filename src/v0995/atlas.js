@@ -13,7 +13,9 @@
  if(starts.some(s=>!profiles.some(p=>p.id===s.id)))throw Error('Three-village atlas: starting profile missing');
  const node=(tag,parent,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
  const root=node('section',dialog,undefined,'sc995Atlas');root.id='sc995Atlas';
- const head=node('header',root,undefined,'sc995Head'),headText=node('div',head);
+ // The existing game intentionally hides document headers. Use a scoped div,
+ // otherwise that old rule hides this dialog's title and Return button too.
+ const head=node('div',root,undefined,'sc995Head'),headText=node('div',head);
  node('p',headText,'SHATTERED CROWNS','sc995Eyebrow');node('h2',headText,'Choose your beginning');
  const back=node('button',head,'Back','sc995Back');back.type='button';back.id='sc995Back';back.addEventListener('click',()=>ui.close());
  node('p',root,'Choose a banner. Discover its village, then begin your story.','sc995Instruction');
