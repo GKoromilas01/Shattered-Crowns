@@ -6,6 +6,34 @@ on:
 permissions:
   contents: read
 jobs:
+  resume:
+    name: Focused Return-to-Game regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact owner baseline plus the atlas
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html index.html
+      - name: Exact restore before resumed clock and narrow controls
+        run: node --test --test-name-pattern='Saved city survives|Save Menu stays' tests/saves.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-candidate-evidence
+          path: test-results/
+          retention-days: 7
   atlas:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

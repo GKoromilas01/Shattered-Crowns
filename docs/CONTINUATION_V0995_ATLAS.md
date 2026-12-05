@@ -1,5 +1,18 @@
 # 0.99.5 — Three beginnings (owner map preview; not production)
 
+## Latest verification finding
+Run 47539258657 completed: 26/29 passed. All atlas, road/Undo, codec, corruption,
+portable import/export, storage denial, cross-tab and ten-simulated-minute
+checks passed. The three failures are old Menu resume expectations. The pinned
+0.99.4 `src/v050/entry.js` already calls resumeCity() after restore, intentionally
+unpausing Return to Game. Do not change production behavior to satisfy old tests.
+Two narrow assertions now expect resumed play. The reload test records the
+snapshot synchronously immediately after the original restore returns, before
+the deliberate unpause can advance gathering and timers; it still asserts the
+entire snapshot exactly and verifies restore was paused, then play resumes.
+A focused three-case job plus the unchanged full focused suite will verify this.
+No additional production JavaScript or game-file byte changed.
+
 ## Current checkpoint — read this before historical notes
 Draft PR: https://github.com/GKoromilas01/Shattered-Crowns/pull/103
 Branch: `work/v0995-three-village-atlas`.
