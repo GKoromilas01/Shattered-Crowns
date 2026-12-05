@@ -1,3 +1,5 @@
+> Latest world direction: [six settlements and expandable continents](WORLD_MAP_NEXT_2026-12-05.md). Art/campaign plan,not implemented behavior.
+
 > Latest opening candidate: [0.99.4 continuation](CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
 
 > Next-version scope and asset step: [5December plan](NEXT_VERSION_SLICE_2026-12-05.md). Planned,not shipped;4–5new wisdom authors per version.
