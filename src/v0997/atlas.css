@@ -5,8 +5,9 @@
 .sc995FlagLabel{display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.15;padding:4px 7px}
 .sc995FlagLabel small{display:block;font-size:9px;color:#dfcfac;margin-top:3px}
 .sc995Flag[aria-pressed=true] .sc995FlagLabel small{color:#344231}
-#sc995Atlas .sc995Flag[data-continent=frostward]{transform:translate(-50%,-22%)}
-#sc995Atlas .sc995Flag[data-continent=southveil]{transform:translate(-50%,-100%)}
+#sc995Atlas .sc995Flag[data-continent=frostward]{transform:translate(-50%,-50%)}
+#sc995Atlas .sc995Flag[data-continent=southveil]{transform:translate(-50%,-100%);flex-direction:column-reverse}
+#sc995Atlas .sc995Flag[data-continent=southveil] .sc995Banner{top:auto;bottom:2px}
 .sc995Scene{position:relative;gap:12px;float:none!important;width:auto!important}
 .sc997Emblem{width:78px;height:90px;display:grid;place-items:center;flex:none;border:1px solid #b99a6580;border-radius:50%;background:#162e24b0}
 .sc997Emblem svg{display:block;width:63px;height:76px}

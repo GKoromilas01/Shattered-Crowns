@@ -1,3 +1,5 @@
+> **CURRENT: [0.99.7 six cultural homelands](CONTINUATION_V0997_SIX_CULTURES.md), draft PR #105, branch feat/v0997-six-cultures-atlas.** Six cultural villages on the SAME map, English historical names and separate visible emblems. Exact accepted 0.99.6 is baseline; accepted sound/story unchanged. Read actual verification/delivery state, not older main. No merge/deploy.
+
 > **CURRENT: [0.99.6 work sound and dramatic opening](CONTINUATION_V0996_WORK_SOUND_STORY.md), draft PR #104, branch fix/v0996-work-sound-story.** Restore missing production work audio and strengthen opening verse from exact complete 0.99.5. Read current evidence/limitations; no merge/deploy. Agreed six-region culture placement is recorded NEXT, not shipped here.
 
 > Current: [0.99.5 complete-media correction and future six-continent target](CONTINUATION_V0995_ATLAS.md). First ZIP omitted media; repaired package restores all 47 original files, with real local/HTTP sound verification. Game HTML unchanged. FUTURE: six continents/cultures, one village each (Romans, Greeks, Celts, Vikings, Arabs, Chinese), distinct identity/music per continent. Current map still has three starts. No merge/deploy.

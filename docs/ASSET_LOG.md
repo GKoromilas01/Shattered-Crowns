@@ -1,3 +1,10 @@
+## 5 December 2026 — six homeland map markers (0.99.7 candidate)
+Unmodified owner-approved 0.99.5 JPEG reused, same bytes and coastlines. Reuses
+sc47Art camp/site_village and six existing atlas banner charge drawings as
+fictional village emblems (not claims of historical heraldic authenticity).
+No generated/bought/redrawn assets, download, music replacement or credits.
+Distinct culture architecture/music and limited southern valleys remain future.
+
 ## 5 December 2026 — existing work samples restored in 0.99.6 candidate
 Restored all 18 original work MP3 payloads from f06ad02:web/index.html, byte-
 identical comparison passed: tree/stone/gold/build/collapse. Existing project
