@@ -181,3 +181,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 -5December2026: owner Hailuo deathbed video10.125seconds preserved assets/opening-reedit/king-last-hours-original.mp4;compared sampled frames with funeral/realm_dawn,retain for opening re-edit. Not yet integrated.
 
 -5December2026: owner Marcus Aurelius and Seneca artistic bust originals retained assets/wisdom-next/;not integrated. See NEXT_VERSION_SLICE_2026-12-05.md for visual and attribution caveats.
+
+-5December2026: owner Sun Tzu artistic bust retained assets/wisdom-next/sun-tzu-original.jpg;not integrated. Small generated base seal requires exclusion from displayed viewport.
