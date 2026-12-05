@@ -1,3 +1,5 @@
+> **CURRENT: [0.99.6 work sound and dramatic opening](CONTINUATION_V0996_WORK_SOUND_STORY.md), draft PR #104, branch fix/v0996-work-sound-story.** Restore missing production work audio and strengthen opening verse from exact complete 0.99.5. Read current evidence/limitations; no merge/deploy. Agreed six-region culture placement is recorded NEXT, not shipped here.
+
 > Current: [0.99.5 complete-media correction and future six-continent target](CONTINUATION_V0995_ATLAS.md). First ZIP omitted media; repaired package restores all 47 original files, with real local/HTTP sound verification. Game HTML unchanged. FUTURE: six continents/cultures, one village each (Romans, Greeks, Celts, Vikings, Arabs, Chinese), distinct identity/music per continent. Current map still has three starts. No merge/deploy.
 
 > Latest opening candidate: [0.99.4 continuation](CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
@@ -225,3 +227,5 @@ See `docs/DESIGN_GROWTH_AND_WAR.md`: everyone starts as a village and grows; mul
 - Festival and feast reuse the existing `window.scFestival` rules (Theater / Bakery, 90 s cooldown, saved).
 - Voice: group selections now speak after slow box drags and hotkey selections (`lastCanvas` is also refreshed on pointerup in the field and on selection hotkeys).
 - Tests: tests/menus.test.cjs and tests/market.test.cjs (quick tier), tests/voices.test.cjs.
+> CURRENT: [0.99.6 work sound and dramatic opening](CONTINUATION_V0996_WORK_SOUND_STORY.md), branch fix/v0996-work-sound-story. Missing work-event audio restored from original samples; original ten-film opening verse strengthened. Read exact tests/results before readiness claims. Six-region culture placement/limited southern valleys are recorded for NEXT, not shipped here. No merge/deploy.
+

@@ -1,0 +1,79 @@
+name: Work sound and story candidate (not release approval)
+on:
+  push:
+    branches: [fix/v0996-work-sound-story]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  work-sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Real work-event output and silence guards
+        run: node --test --test-concurrency=1 tests/work-effects-v0996.test.cjs
+      - name: Build exact owner preview and preserve unchanged systems
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html owner-v0995.html
+          SC996_BASELINE=owner-v0995.html node --test tests/preservation-v0996.test.cjs tests/playlist-v0992.test.cjs tests/work-audio-v097.test.cjs
+          node scripts/build-v0996.cjs owner-v0995.html index.html
+          SC996_GAME=index.html node --test tests/work-distance-v0996.test.cjs
+          node scripts/package-v0996.cjs index.html owner-preview.zip
+          mkdir extracted-preview
+          unzip -q owner-preview.zip -d extracted-preview
+      - name: Complete package and real local-file/HTTP sound
+        env:
+          SC996_PREVIEW_ZIP: owner-preview.zip
+          SC995_PREVIEW_DIR: extracted-preview/Shattered_Crowns_0.99.6_Preview
+        run: node --test --test-concurrency=1 tests/package-v0996.test.cjs tests/package-audio-v0995.test.cjs
+      - name: Actual opening captions and 3D worker output
+        env:
+          SC996_PREVIEW_DIR: extracted-preview/Shattered_Crowns_0.99.6_Preview
+        run: node --test --test-concurrency=1 tests/work-story-v0996.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-sound-evidence
+          path: test-results/
+          retention-days: 7
+  regression:
+    name: Existing game and saves
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact owner successor
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html owner-v0995.html
+          node scripts/build-v0996.cjs owner-v0995.html index.html
+      - name: Existing atlas, entry, save and road checks
+        run: node --test --test-concurrency=1 tests/atlas-v0995.test.cjs tests/entry.test.cjs tests/saves.test.cjs tests/road-state.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-story-regression-evidence
+          path: test-results/
+          retention-days: 7

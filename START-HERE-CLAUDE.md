@@ -1,3 +1,5 @@
+> **CURRENT continuation: 0.99.6 / PR #104.** Read [docs/CONTINUATION_V0996_WORK_SOUND_STORY.md](docs/CONTINUATION_V0996_WORK_SOUND_STORY.md) first. Branch `fix/v0996-work-sound-story`, exact complete 0.99.5 baseline. Work-audio restoration and stronger original opening verse; no main rebuild, merge or deployment. Six-region culture placement follows this sound patch; not implemented yet.
+
 > **Superseding continuation — 0.99.5 atlas owner preview:** read [docs/CONTINUATION_V0995_ATLAS.md](docs/CONTINUATION_V0995_ATLAS.md). Branch `work/v0995-three-village-atlas`, draft PR #103. The owner-played 0.99.4 is pinned by artifact hash. The 0.70 checkpoint below is historical and MUST NOT be used as the new baseline. Preserve all media/controls/saves; no merge or deployment. Read current test results in the new continuation and wait for owner preview feedback before new features.
 
 > **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
@@ -50,3 +52,5 @@ Next graphics/gameplay plan: docs/FUTURE_VISUAL_GAMEPLAY_UPGRADES.md. First repr
 
 ## ZIP usage
 Playable ZIP: extract, open index.html (or serve folder with a local web server). Full-source ZIP includes rebuild sources/assets/tests/docs; run npm ci and install Playwright Chromium only if doing development/testing. No API key or cloud account needed for this offline game/media checkpoint. Preserve city backup before switching versions; saves are browser/origin-local.
+> Current checkpoint: docs/CONTINUATION_V0996_WORK_SOUND_STORY.md, branch fix/v0996-work-sound-story. Read before older notes. Narrow sound/story successor to complete 0.99.5; do not rebuild from old main. Current map remains three-start; agreed six-region/culture placement is next. No merge/deploy; inspect current verification before release claims.
+

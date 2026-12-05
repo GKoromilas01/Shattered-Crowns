@@ -1,3 +1,14 @@
+# 0.99.6 — Work sounds and dramatic opening (owner candidate)
+
+Restores the 18 original wood/stone/gold/build/collapse samples and their missing
+work-event connection, tracks effect cleanup, and calibrates distance attenuation
+to the current normal 3D camera instead of hard-muting it. Music files, ordered
+21-track playlist and selection gains are unchanged. Stronger original dramatic
+English opening verse on the same ten films, with readable timed cues and the
+same transparent italic styling. No new generation, map/city/model/economy/save
+or control changes. Complete 47-file media package retained. Exact verification
+and limits: docs/CONTINUATION_V0996_WORK_SOUND_STORY.md. No merge/deployment.
+
 # 0.99.5 — Three beginnings (owner map preview)
 
 Owner-supplied storybook map with three visible village banners, one per main
