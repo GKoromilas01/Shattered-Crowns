@@ -23,10 +23,14 @@ jobs:
         run: |
           curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
           node scripts/build-v0995.cjs owner-v0994.html index.html
-      - name: Preservation, new atlas, actual 3D, entry, save and road checks
+      - name: Exact baseline preservation
         env:
           SC995_BASELINE: owner-v0994.html
-        run: node --test --test-concurrency=1 tests/atlas-v0995-preservation.test.cjs tests/atlas-v0995.test.cjs tests/entry.test.cjs tests/saves.test.cjs tests/road-state.test.cjs
+        run: node --test tests/atlas-v0995-preservation.test.cjs
+      - name: New atlas, three starts and actual 3D
+        run: node --test --test-concurrency=1 tests/atlas-v0995.test.cjs
+      - name: Existing entry, save and road regressions
+        run: node --test --test-concurrency=1 tests/entry.test.cjs tests/saves.test.cjs tests/road-state.test.cjs
       - name: Retain evidence; no release or deployment
         if: always()
         uses: actions/upload-artifact@v4

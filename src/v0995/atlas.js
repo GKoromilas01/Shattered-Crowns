@@ -37,7 +37,10 @@
   node('p',card,c.name,'sc995Eyebrow');node('h3',card,s.title);node('p',card,p.name,'sc995VillageName');node('p',card,s.story);
   const stats=node('dl',card,undefined,'sc995Facts');node('dt',stats,'Initial residents');node('dd',stats,String(p.population));node('dt',stats,'Your role');node('dd',stats,'Village governor');
   node('p',card,s.hint,'sc995Hint');
-  const more=node('details',card);node('summary',more,'History & starting supplies');node('p',more,k.name+' · '+k.motto);node('p',more,'Realm ruler: '+k.ruler);node('p',more,k.history);node('p',more,p.description);node('p',more,p.gold+' gold · '+p.wood+' wood · '+p.stone+' stone · '+p.food+' food');
+  // The pinned 0.99.4 init gives home 220 food; its old profile still says 100.
+  // Do not change the simulation or repeat that stale catalogue number.
+  const startingFood=id==='home'?220:p.food;
+  const more=node('details',card);node('summary',more,'History & starting supplies');node('p',more,k.name+' · '+k.motto);node('p',more,'Realm ruler: '+k.ruler);node('p',more,k.history);node('p',more,p.description);node('p',more,p.gold+' gold · '+p.wood+' wood · '+p.stone+' stone · '+startingFood+' food');
   const current=document.getElementById('sc1310Welcome').hidden&&engine.status().scenario==='city'&&engine.status().originId===id;
   const start=node('button',card,current?'Return to your village':'Begin in this village','sc995Begin');start.type='button';start.id='sc995Begin';start.addEventListener('click',()=>begin(id));return true;
  }

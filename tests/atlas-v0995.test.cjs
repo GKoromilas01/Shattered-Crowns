@@ -1,7 +1,7 @@
 const {test,before,after}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),vm=require('node:vm');
 const {launchBrowser,browserPage}=require('./support/browser.cjs');
 let browser,server,url;before(async()=>{server=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html');r.end(fs.readFileSync('index.html'))});await new Promise(r=>server.listen(0,'127.0.0.1',r));url='http://127.0.0.1:'+server.address().port;browser=await launchBrowser()});after(async()=>{await browser?.close();server?.close()});
-async function page(t,width=1366,view3d=false){const {page:p}=await browserPage(t,browser,{entryFlow:true,view3d,viewport:{width,height:820}});p.setDefaultTimeout(60000);await p.goto(url);await p.locator('#sc50New').waitFor();return p;}
+async function page(t,width=1366,view3d=false){const {page:p}=await browserPage(t,browser,{entryFlow:true,view3d,viewport:{width,height:820}});p.setDefaultTimeout(15000);await p.goto(url);await p.locator('#sc50New').waitFor();return p;}
 async function open(p){await p.locator('#sc50New').click();await p.locator('#sc50Enter').click();await p.locator('#sc995Atlas').waitFor();}
 for(const width of [390,1366])test('three readable starts, preserved data and no crowded atlas at '+width,async t=>{
  const p=await page(t,width);await open(p);

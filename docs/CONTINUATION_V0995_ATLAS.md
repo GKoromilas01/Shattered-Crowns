@@ -51,3 +51,24 @@ review before a full-suite success claim. Separate candidate workflow performs
 focused checks; it does not replace required release verification.
 
 No merge or production deployment authorized.
+
+## GitHub checkpoint and current continuation
+Owner explicitly approved upload of the isolated testing branch. Remote branch:
+`work/v0995-three-village-atlas`; initial remote commit
+`72bc2e3b8ec87c0d651b83859a07d7d4a1839dde` (same tree as local `248b85d`).
+Git CLI has no configured push credentials; use the configured GitHub connector
+for authorized branch writes, never extract or ask for account passwords.
+
+Initial run: https://github.com/GKoromilas01/Shattered-Crowns/actions/runs/47462587704
+Chromium installation and hash-guarded build passed remotely. Browser suite was
+still running when this checkpoint was written; do not infer success.
+Follow-up separates preservation, new UI/3D and historical regression steps so
+a failed new-UI check is not hidden behind long legacy timeouts. Ordinary new-UI
+locator timeout reduced to 15 seconds; navigation and 3D readiness retain their
+separate limits. No assertions removed.
+
+Audited minor description fix: home init in pinned 0.99.4 actually has 220 food,
+although its old profile says 100. New card displays 220; no simulation change.
+Still to do: read final CI logs, fix confirmed failures, inspect desktop/mobile
+screenshots, validate hidden-origin saves and 3D, then record exact tested head.
+Only after that prepare an owner preview. Do not overwrite or release 0.99.4.
