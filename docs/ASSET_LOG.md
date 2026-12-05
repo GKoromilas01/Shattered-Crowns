@@ -199,3 +199,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 -5December2026: owner Socrates original preserved assets/wisdom-next/socrates-original.jpg;visually reviewed artistic candidate,not integrated. Portrait-generation batch now closed pending source audit/card comparison.
 
 -5December2026: assets/v0994/runtime/king-last-hours.webm derived from owner deathbed MP4,1120px VP9,silent,native10.125seconds. Original preserved assets/opening-reedit/king-last-hours-original.mp4. Only new runtime film in0.99.4.
+
+-5December2026: owner-generated Earth-layout map rejected;original archived assets/world-map-review/rejected-earth-layout-original.jpg for audit only. Owner locks existing fictional geography assets/v029/world-map.webp;future art must enrich it without changing shores.
