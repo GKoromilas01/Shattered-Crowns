@@ -18,7 +18,7 @@ function pack(input,output){
  }
  fs.copyFileSync(path.join(ROOT,'docs/OWNER_PREVIEW_V0995.txt'),path.join(dir,'READ_ME_FIRST.txt'));
  fs.copyFileSync(path.join(ROOT,'docs/CONTINUATION_V0995_ATLAS.md'),path.join(dir,'HANDOFF.md'));
- fs.writeFileSync(path.join(dir,'BUILD_INFO.json'),JSON.stringify({version:'0.99.5',packageRevision:'complete-media',gameSHA256:hash,baselineCommit:receipt.commit,media:receipt.files,productionDeployed:false},null,2));
+ fs.writeFileSync(path.join(dir,'BUILD_INFO.json'),JSON.stringify({version:'0.99.5',packageRevision:'complete-media',gameSHA256:hash,baselineCommit:receipt.commit,media:receipt.files,verification:{gameRun:'https://github.com/GKoromilas01/Shattered-Crowns/actions/runs/47540564943',gameCases:29,packagedSoundRun:'https://github.com/GKoromilas01/Shattered-Crowns/actions/runs/47565606631',packageCases:1,soundCases:2,scope:'Original media hashes, real file playback and HTTP recording/effect signal; not full production approval'},productionDeployed:false},null,2));
  const zip=path.join(stage,'preview.zip');execFileSync('zip',['-q','-r','-9',zip,name],{cwd:stage});execFileSync('unzip',['-t',zip]);
  fs.mkdirSync(path.dirname(output),{recursive:true});fs.copyFileSync(zip,output);
  return{output,bytes:fs.statSync(output).size,mediaFiles:refs.length,gameSHA256:hash,stage:dir};

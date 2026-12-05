@@ -1,5 +1,25 @@
 # 0.99.5 — Three beginnings (owner map preview; not production)
 
+## AUTHORITATIVE FUTURE WORLD TARGET — owner reconfirmed 5 December
+Six continents, six cultures, ONE starting village per continent (six villages):
+**Romans, Greeks, Celts, Vikings, Arabs, Chinese**. These were already recorded
+in docs/CULTURES_V073.md (1 December) and docs/V074_HANDOFF.md, not a new guess.
+Codex initially missed that record while interpreting the painted map as three
+main habitable landmasses; do not repeat or preserve that mistaken target.
+The owner explicitly reconfirms differentiation BY CONTINENT: architecture,
+workers/soldiers/clothing, emblem distinct from a flag, local story/atmosphere,
+and cultural music identity. Keep fictional realm lore and stable save IDs.
+No Ottomans, Egyptians or Persians added to the chosen six; old proposals stay
+historical. Future culture music is not six new purchases or six total tracks:
+reuse/tag existing approved tracks; the historical target was three per culture.
+Current shared fixed 21-track loop remains unchanged until that later slice.
+Keep all 128 older settlements/16 kingdoms archived in data, not in primary UI.
+Do not silently count arbitrary islands as new continents, add two villages per
+continent, or claim six starts shipped. Current preview has THREE starts; proper
+six-continent geography/starts and emblem-in-card are the next separately tested
+world slice after this audio repair. Do not lose approved current city graphics,
+controls, music or save data. No paid generation without separate cost approval.
+
 ## Owner audio report — complete-media package correction
 Owner likes the map/interface but reports no music; also asks to check effects.
 Root cause proven: delivered ZIP had only HTML/docs, while sc47Media references
@@ -16,18 +36,23 @@ but its meter fixture failed: Chrome forbids captureStream() for file-origin
 media. This is expected browser security, not a game failure; do not bypass it.
 Native rerun asserts actual decoding, advancing playback, unmuted/nonzero native
 output and effects PCM; HTTP measures nonzero PCM for the identical original MP3.
-Final native rerun pending at this checkpoint.
+Final run 47565606631 at commit
+`1a0f7307985673b6d35723cbf2573f0ae4e68566` completed the offline-media
+job successfully: ZIP integrity/original hashes 1/1 plus native-file and HTTP
+sound cases 2/2. Confirmed real recording progress/decoding, native unmuted output,
+HTTP nonzero PCM, selection-effect nonzero PCM with music off, independent
+music/effects switches, mute/unmute and volume. This is measured browser evidence,
+not a claim to have listened through the owner's speakers. Full atlas/save rerun
+in that workflow is still in progress at this checkpoint; unchanged runtime
+already passed 29/29 in 47540564943. All package media bytes match pinned 0.99.4.
 Full npm test attempted locally but cannot start: Chromium absent and download
 hosts blocked (403/400). Use CI evidence, never present that as a green full suite.
 Previous 29/29 verifies unchanged game, not completeness of the faulty package;
 the new ZIP-level gate addresses that blind spot. No new media/costs.
 Owner emblem-in-card request is recorded for later; not in this audio-only fix.
 LATEST OWNER CLARIFICATION: **6 CONTINENTS**, not six towers (speech transcription
-was corrected by the owner's explicit English message). One village on each:
-six continents/six villages is the revised target. Do not implement two villages
-per continent. Current 0.99.5 still shows three starts on the existing map;
-the six-continent geography/starts change is separate from this media-only repair.
-Do not silently count arbitrary islands as new continents or claim it delivered.
+was corrected by explicit English). The six named cultures are recovered above.
+Current 0.99.5 still has three starts; world expansion is separate from audio.
 Online equal team sizes remain independent of geographical/culture count.
 Do not merge/deploy. Deliver repaired 0.99.5 media ZIP, then await owner feedback.
 

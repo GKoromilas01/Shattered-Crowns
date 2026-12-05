@@ -6,6 +6,16 @@ includes all 22 original music files and 25 original videos. The game HTML,
 map, settings, audio engines and gameplay are byte-identical to the tested
 0.99.5. Mystras remains archived but excluded from the active 21-track playlist.
 Keep media/ beside index.html. Do not copy index.html alone to another folder.
+Corrected ZIP passes all original-media hash checks; browser tests of local-file
+music playback, HTTP recording signal, selection-effects signal and independent
+sound/mute/volume controls pass. Full local npm test remains blocked by missing
+Chromium/download restrictions; unchanged game previously passed 29 candidate
+checks. This is still an owner preview, not production release approval.
+
+FUTURE WORLD: owner reconfirmed SIX continents/cultures (Roman, Greek, Celtic,
+Viking, Arab, Chinese), one starting village each, distinct architecture,
+clothing, emblems and music identity per continent. This media-only correction
+still has the existing three-start map. The six-continent world is NOT shipped.
 
 Validation: candidate workflow passed all 29 unique cases: preservation 2/2,
 atlas/browser 7/7 and historical entry/save/road 20/20. Desktop/mobile/3D

@@ -1,5 +1,11 @@
 # Cultures and continents (owner decisions, latest 1 Dec 2026 17:51)
 
+> Reconfirmed by owner 5 December: SIX CONTINENTS, six cultures from the list
+> below, one initial VILLAGE per continent, and differentiated architecture,
+> clothing, emblems, atmosphere and music identity BY CONTINENT. This is future
+> world work, not implemented in the three-start 0.99.5 audio-repair package.
+> Latest continuation: CONTINUATION_V0995_ATLAS.md. Preserve old data/save IDs.
+
 **LATEST (1 Dec 2026): six peoples, one continent and one capital city each: Roman, Greek, Celts, Vikings, Arabs, Chinese. The Ottomans are removed (owner). This supersedes the seven-style text below.** All six continents are active; the player picks one people at the start and the other five are rivals. The 128 older cities stay in the data, hidden. City names are still the owner's to give (do not invent final names). Music: all tracks play at the start whatever people is chosen, but every track carries a culture tag so each people gets its own later (3 tracks each wanted; Vikings still need a new original track). The earlier idea of Egyptians and Persians is not used. Every oriental / Egyptian / Ottoman-style track goes to the Arabs (nile, arab_al_qahira and any other Ottoman-tagged track); silkroad stays Chinese-tagged with chinese_lijiang.
 
 (Older text, partly superseded:)
