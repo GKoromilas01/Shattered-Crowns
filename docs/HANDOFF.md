@@ -1,3 +1,5 @@
+> Next-version scope and asset step: [5December plan](NEXT_VERSION_SLICE_2026-12-05.md). Planned,not shipped;4–5new wisdom authors per version.
+
 > Next opening media work: [re-edit continuation](OPENING_REEDIT_NEXT.md). Owner wants one Leonardo step at a time;reuse existing films.
 
 > Latest: [0.99.3 ordered music-loop correction](CONTINUATION_V0993_MUSIC_LOOP.md). Owner excludes Mystras;one unified21-track list.
