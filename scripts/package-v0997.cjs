@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cryp
 const ROOT=path.resolve(__dirname,'..'),receipt=require('../tests/fixtures/owner-v0994-media.json');
 function pack(input,output){
  const html=fs.readFileSync(input),hash=crypto.createHash('sha256').update(html).digest('hex');
- if(hash!=='73cfa38a50eeb907540a55a2d0e804da14cf78bb089eae8512534337827635e6')throw Error('Refusing to replace the tested 0.99.7 game');
+ if(hash!=='ebeedf2f1d64af48c362c8ec7a602b0f91b53f403f13aa5b96baff9f3cf074bb')throw Error('Refusing to replace the tested 0.99.7 game');
  const data=JSON.parse(html.toString().match(/<script\b[^>]*id="sc47Media"[^>]*>([\s\S]*?)<\/script>/)[1]);
  const refs=Object.values(data).flatMap(Object.values).filter(x=>!x.startsWith('data:'));
  if(refs.length!==47||new Set(refs).size!==47)throw Error('Unexpected media registry');
