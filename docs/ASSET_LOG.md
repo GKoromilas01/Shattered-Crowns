@@ -185,3 +185,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 -5December2026: owner Sun Tzu artistic bust retained assets/wisdom-next/sun-tzu-original.jpg;not integrated. Small generated base seal requires exclusion from displayed viewport.
 
 -5December2026: owner Saadi and revised Aristotle originals preserved assets/wisdom-next/saadi-original.jpg and aristotle-revised-original.jpg. Existing runtime portraits retained;new candidates not integrated.
+
+-5December2026: owner revised Confucius retained assets/wisdom-next/confucius-revised-original.jpg;not duplicate of received next portraits. Unwanted upper-right generated writing must not appear in final card. Not integrated.
