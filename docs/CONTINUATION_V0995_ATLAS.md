@@ -1,4 +1,30 @@
-# 0.99.5 — Three beginnings (work in progress)
+# 0.99.5 — Three beginnings (owner map preview; not production)
+
+## Current checkpoint — read this before historical notes
+Draft PR: https://github.com/GKoromilas01/Shattered-Crowns/pull/103
+Branch: `work/v0995-three-village-atlas`.
+Game-code head: `ec8fe22adc95b6c560154c7b36cfa1411987ac44`.
+Diagnostic/test-only follow-up: `5c870c2a5a9de2ff34f780697a2eaa5b19bd5974`.
+Standalone SHA256: `3f01cc11399f2bdd97cd3b7133be5007cf78e7fb757a2bb564c77e6639d701b0`.
+
+Baseline preservation and ALL SEVEN new atlas/browser cases passed remotely,
+including desktop/mobile, all three starts/save-codec roundtrips, hidden-origin
+cancellation/state preservation, visible Return and actual 3D return.
+Run 47539258657 repeated these successfully with lighter diagnostics. Its older
+entry/save/road regression step was still running when the preview was packaged.
+Do not claim all CI green or full release verification. Earlier failed runs and
+the fixes below are recorded intentionally, not hidden.
+
+Owner requested a ZIP to test, then a pause before further features. Deliverable:
+`Shattered_Crowns_0.99.5_Preview.zip`, with a separate versioned folder,
+standalone index.html, READ_ME_FIRST.txt, HANDOFF.md and BUILD_INFO.json.
+The original 0.99.4 is untouched and recoverable from the pinned public commit.
+No merge, production deployment, paid generation or other app changes.
+
+Next AI: read final legacy CI results and inspect final screenshots before any
+production-readiness claim; preserve this exact baseline and all hidden data.
+Wait for owner's playtest feedback before expanding features. Do NOT resume
+from main, release.json, old 0.70/0.74 handoffs, or regenerate existing media.
 
 ## Authoritative baseline: do not regress the owner's game
 Owner played offline 0.99.4 from Sand-Labs-Public commit

@@ -1,3 +1,5 @@
+> **Current task: 0.99.5 three-village atlas.** Read [docs/CONTINUATION_V0995_ATLAS.md](docs/CONTINUATION_V0995_ATLAS.md) and [docs/HANDOFF.md](docs/HANDOFF.md). Branch `work/v0995-three-village-atlas`, draft PR #103. Exact owner-played 0.99.4 is the baseline; do not resume from main or any older candidate named below. No merge or deployment. After owner ZIP delivery, wait for playtest feedback before more features.
+
 > **Latest owner playtest backlog:** [Staged roadmap](docs/PLAYTEST_ROADMAP_2026-12-04.md). Implement gradually; preserve the approved working game. Future proverb timing is10minutes first/20minutes later, superseding older6minute rules.
 
 > **Current owner-approved story and subtitle direction (4 December2026):** Read [The Oath of the Homeless](docs/NARRATIVE_DIRECTION.md) before changing story, films or captions. Applies to every game video: emotionally rich original Shakespeare-inspired English, consistent existing visual style, maximum reuse of old clips, preserved approved music/motions. Includes succession crisis, village sheltering refugees, destruction, shared exile and founding oath. Distinguish approved direction from shipped code.

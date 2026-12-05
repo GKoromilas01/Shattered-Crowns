@@ -1,3 +1,5 @@
+> **Superseding continuation — 0.99.5 atlas owner preview:** read [docs/CONTINUATION_V0995_ATLAS.md](docs/CONTINUATION_V0995_ATLAS.md). Branch `work/v0995-three-village-atlas`, draft PR #103. The owner-played 0.99.4 is pinned by artifact hash. The 0.70 checkpoint below is historical and MUST NOT be used as the new baseline. Preserve all media/controls/saves; no merge or deployment. Read current test results in the new continuation and wait for owner preview feedback before new features.
+
 > **ASSETS: read [docs/ASSET_INVENTORY.md](docs/ASSET_INVENTORY.md) before claiming anything is missing.** It lists the 7 rigged animated characters (not yet wired), 55 models, textures, sprites, ~22 music tracks and videos.
 
 # START HERE — Shattered Crowns0.70 handoff

@@ -1,0 +1,34 @@
+SHATTERED CROWNS 0.99.5 — THREE BEGINNINGS
+Owner preview. Not a production release.
+
+Validation: exact-file preservation and all seven new atlas/browser cases passed.
+The wider historical entry/save/road regression run was not complete at packaging.
+Do not treat this preview as a fully verified production release.
+
+1. Extract this ZIP into its own new folder.
+2. Keep your working 0.99.4 folder. Do not overwrite or delete it.
+3. Open index.html in Chrome, as you did with 0.99.4.
+4. Choose New Game, then Enter city (or Begin with the Advisor).
+5. Choose one of the three banners, inspect the village and begin.
+6. During play, World map opens the same new atlas. Return to city closes it.
+
+Only the world-map presentation and starting choices have changed.
+The original city interface, controls, 3D assets, films, music, economy and save
+codec remain unchanged. Other settlements and all five original origin profiles
+are retained in the data, not deleted. Existing save files can still be imported.
+Browser-local saves may depend on the file/folder you open: keep the old folder
+and export any important old city before moving it. Nothing is migrated or
+overwritten automatically by extracting this ZIP.
+
+The camp picture is an existing founding illustration. New individual leader
+portraits and separate cultural building sets have not been added yet.
+
+Please check:
+- The map shows exactly three banners, one on each main habitable continent.
+- Each banner opens its village card and can start the village.
+- Back / Return to city and Escape work without losing your current city.
+- Your familiar city controls, music and opening are still present.
+
+HANDOFF.md records the baseline, changes, tests and remaining limitations for
+Claude or any other assistant. BUILD_INFO.json records the exact game-file hash.
+This package does not merge or deploy anything to the online game.

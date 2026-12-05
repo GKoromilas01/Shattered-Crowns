@@ -1,3 +1,14 @@
+# 0.99.5 — Three beginnings (owner map preview)
+
+Owner-supplied storybook map with three visible village banners, one per main
+habitable continent. Simple village cards, guarded start/cancel and visible
+Return; all 128 settlements, 16 kingdoms and five profiles retained in data.
+Built additively from the exact owner-played 0.99.4, not the older main. Original
+city code/layout, music, films, 3D assets, economy and save codec unchanged.
+Two preservation checks and seven new atlas/browser cases passed remotely;
+wider historical regressions still pending at preview packaging. Not a release,
+merge or deployment. Current continuation: docs/CONTINUATION_V0995_ATLAS.md.
+
 #0.99.4 — Opening story re-edit
 
 Reuses existing village films to establish ordinary life before the king’s final hours. Adds owner-supplied bedside scene,then connects mourning,succession conflict,refuge and exile to the founding oath. Original dramatic English subtitles have authored readable cue timings;native-speed films and decoded-frame dissolves remain. No gameplay/economy/music changes. Source and local checks: docs/CONTINUATION_V0994_OPENING.md. Review candidate;publication status is recorded in continuation.

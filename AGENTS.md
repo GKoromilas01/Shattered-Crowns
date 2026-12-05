@@ -1,3 +1,5 @@
+> **Current atlas continuation: [0.99.5 / owner preview](docs/CONTINUATION_V0995_ATLAS.md), branch `work/v0995-three-village-atlas`, draft PR #103.** Start here for this task. Owner-played baseline is the immutable offline 0.99.4, not main or release.json. Use `scripts/build-v0995.cjs` with the hash-verified input for this additive atlas build; do not reconstruct it from older generated files. No merge/deploy. Read current validation status before claiming readiness. Earlier version pointers below are historical context.
+
 > Latest opening candidate: [0.99.4 continuation](docs/CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
 
 > Next-version scope and asset step: [5December plan](docs/NEXT_VERSION_SLICE_2026-12-05.md). Planned,not shipped;4–5new wisdom authors per version.
