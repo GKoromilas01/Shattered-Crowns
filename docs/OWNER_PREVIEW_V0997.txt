@@ -1,0 +1,20 @@
+SHATTERED CROWNS 0.99.7 — SIX HOMELANDS
+
+Extract the WHOLE ZIP, then open index.html INSIDE Shattered_Crowns_0.99.7_Preview.
+Leave the media folder next to index.html. Do not open the file inside the ZIP.
+Keep your prior working version and exported saves.
+
+New Game > Enter city > choose a village on the map.
+Six cultures, one village in each of six regions:
+Mediolanum / Romans; Bibracte / Celts; Al-Hira / Arabs;
+Birka / Vikings; Corinth / Greeks; Chang'an / Chinese.
+Click a village to see its emblem, then Begin in this village.
+World map > Return to your village does not create a replacement city.
+
+Music, work effects, opening films and the existing city graphics are unchanged.
+Historical names inspire a fictional world; these are not reconstructed ancient
+cities. Culture-specific buildings and separate soundtracks are future work.
+The southern map terrain has not been repainted in this preview.
+
+HANDOFF.md records build identity, preservation and actual verification evidence.
+Owner preview only, not merged or deployed to production.
