@@ -41,3 +41,8 @@ Owner finds Chinese faces too similar and explicitly requests two additional por
 
 ## Thucydides received
 Owner generation_1f1f0420... retained assets/wisdom-next/thucydides-original.jpg. Visually inspected square ivory/olive portrait,short hair,full compact beard,mantle,no visible writing. Accept artistic depiction,not authenticated likeness;style repeats collection intentionally but differs from receding-haired Aristotle. Not integrated. Latest owner explicitly retains Ibn Khaldun:next sequence Cicero then Ibn Khaldun (supersedes earlier deferred status). Cicero prompt should use mature clean-shaven fuller asymmetric face,receding straight hair,toga,no emperor armour/laurel/inscriptions. Quotations remain subject to exact source check.
+
+## Cicero received; final generation step
+Owner generation_1f1f0424... preserved assets/wisdom-next/cicero-original.jpg. Inspected ivory/olive clean-shaven toga bust,no visible lettering. Attractive but youthful generic Roman features resemble received Seneca;do not claim authenticated Cicero likeness or strongly distinct facial identity. Retain original;compare in actual card grid before deciding replacement/re-generation. No runtime integration.
+
+Next final portrait Ibn Khaldun:imagined medieval North African Arab historian,angular mature face,short trimmed beard,broad plain turban and simple layered scholarly robe,three-quarter turn right,matte ivory on olive. Distinguish from soft long-bearded Saadi. No seals/calligraphy/text. After receipt stop asset generation and complete source audit,timing/assembly and review build. Ibn Khaldun Muqaddimah translation/licensing/source must be verified;no unsourced quotations.

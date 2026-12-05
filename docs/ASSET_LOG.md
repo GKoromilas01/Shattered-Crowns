@@ -189,3 +189,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 -5December2026: owner revised Confucius retained assets/wisdom-next/confucius-revised-original.jpg;not duplicate of received next portraits. Unwanted upper-right generated writing must not appear in final card. Not integrated.
 
 -5December2026: owner Thucydides original preserved assets/wisdom-next/thucydides-original.jpg;visually reviewed,not integrated.
+
+-5December2026: owner Cicero original retained assets/wisdom-next/cicero-original.jpg;not integrated. Similarity to Seneca requires card-grid review.
