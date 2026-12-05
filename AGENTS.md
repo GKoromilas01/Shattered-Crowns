@@ -1,3 +1,5 @@
+> **Current atlas continuation: [0.99.5 / complete-media repair and SIX-continent target](docs/CONTINUATION_V0995_ATLAS.md), branch `work/v0995-three-village-atlas`, draft PR #103.** Read the latest checkpoint. Future: six cultures/continents (Romans, Greeks, Celts, Vikings, Arabs, Chinese), one village each, differentiated art/emblem/music BY CONTINENT. Current map still has three starts, not six. Build from the hash-verified offline 0.99.4 with `scripts/build-v0995.cjs`; package with `scripts/package-v0995.cjs` so media/ is never omitted. Never rebuild from older main/release.json. No merge/deploy. Earlier pointers below are historical context.
+
 > Latest opening candidate: [0.99.4 continuation](docs/CONTINUATION_V0994_OPENING.md). New narrative edit;other staged features remain separate.
 
 > Next-version scope and asset step: [5December plan](docs/NEXT_VERSION_SLICE_2026-12-05.md). Planned,not shipped;4–5new wisdom authors per version.

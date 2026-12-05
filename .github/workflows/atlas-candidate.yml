@@ -1,0 +1,107 @@
+name: Three-village atlas candidate (not release approval)
+on:
+  push:
+    branches: ['work/v0995-three-village-atlas']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-media:
+    name: Actual offline ZIP music and effects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build and package all immutable owner media
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html index.html
+          node scripts/package-v0995.cjs index.html owner-preview.zip
+          mkdir extracted-preview
+          unzip -q owner-preview.zip -d extracted-preview
+      - name: Check actual ZIP and original media hashes
+        env:
+          SC995_PREVIEW_ZIP: owner-preview.zip
+        run: node --test tests/package-v0995.test.cjs
+      - name: Real local-file and HTTP music, effects and controls
+        env:
+          SC995_PREVIEW_DIR: extracted-preview/Shattered_Crowns_0.99.5_Preview
+        run: node --test --test-concurrency=1 tests/package-audio-v0995.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-media-evidence
+          path: test-results/
+          retention-days: 7
+  resume:
+    name: Focused Return-to-Game regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact owner baseline plus the atlas
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html index.html
+      - name: Exact restore before resumed clock and narrow controls
+        run: node --test --test-name-pattern='Saved city survives|Save Menu stays' tests/saves.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-candidate-evidence
+          path: test-results/
+          retention-days: 7
+  atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Fetch immutable owner-played baseline and build with hash guard
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/GKoromilas01/Sand-Labs-Public/28638f8bb301fc51acf7970c292d4f7b62493a30/index.html --output owner-v0994.html
+          node scripts/build-v0995.cjs owner-v0994.html index.html
+      - name: Exact baseline preservation
+        env:
+          SC995_BASELINE: owner-v0994.html
+        run: node --test tests/atlas-v0995-preservation.test.cjs
+      - name: New atlas, three starts and actual 3D
+        run: node --test --test-concurrency=1 tests/atlas-v0995.test.cjs
+      - name: Existing entry, save and road regressions
+        run: node --test --test-concurrency=1 tests/entry.test.cjs tests/saves.test.cjs tests/road-state.test.cjs
+      - name: Retain evidence; no release or deployment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-candidate-evidence
+          path: test-results/
+          retention-days: 7

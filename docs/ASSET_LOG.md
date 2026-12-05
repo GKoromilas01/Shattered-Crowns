@@ -1,3 +1,15 @@
+## 5 December 2026 — owner-approved storybook world map (0.99.5 WIP)
+Original JPEG preserved at assets/v0995/world-map-original.jpg (582,486 bytes),
+from generation_1f1f0493-afd1-6760-8ce2-acd7a1373675_images.zip.
+Leonardo output filename identifies Seedream 5.0 Flash; owner screenshot before
+generation shows Private Mode ON; exact subscription tier/cost not independently
+verified. Owner approved use after visual review. No agent generation or spend.
+Source reference: existing fictional map, not Earth. Painterly mountain/forest/
+river detail; coastlines broadly retained, exact geographic fidelity not claimed.
+No visible labels/watermarks/brands in reviewed image. Original bytes embedded;
+existing map/data retained. Runtime integration WIP; not commercially released.
+Hash and validation status: CONTINUATION_V0995_ATLAS.md.
+
 ## v0.70 — seven owner-supplied Leonardo media files
 Received28 November2026: four Hailuo03 MP4s (Homes/Market/Growth/Parade), three Music-v1 MP3s (Crown Anthem I, Crown Anthem II, Roman Rebuilding). Explicit owner request to integrate all files. Owner screenshot showed Private Mode ON; account subscription tier and each generation price not independently verified. No agent-side generation or credits. Original bytes, archive names, actual durations, source/runtime SHA256: `assets/v070/inventory.json`. Optimized silent VP9 video copies only; original MP3s unchanged. Videos visually inspected as supplied, no added caption text baked in. Runtime overlays supply matching italic captions. MP3 vocal language/lyrics not inferred or claimed verified. See MILESTONE70.md.
 

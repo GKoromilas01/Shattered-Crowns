@@ -1,0 +1,51 @@
+SHATTERED CROWNS 0.99.5 — THREE BEGINNINGS
+Owner preview. Not a production release.
+
+CORRECTED MEDIA PACKAGE: the first ZIP accidentally omitted media/. This package
+includes all 22 original music files and 25 original videos. The game HTML,
+map, settings, audio engines and gameplay are byte-identical to the tested
+0.99.5. Mystras remains archived but excluded from the active 21-track playlist.
+Keep media/ beside index.html. Do not copy index.html alone to another folder.
+Corrected ZIP passes all original-media hash checks; browser tests of local-file
+music playback, HTTP recording signal, selection-effects signal and independent
+sound/mute/volume controls pass. Full local npm test remains blocked by missing
+Chromium/download restrictions; unchanged game previously passed 29 candidate
+checks. This is still an owner preview, not production release approval.
+
+FUTURE WORLD: owner reconfirmed SIX continents/cultures (Roman, Greek, Celtic,
+Viking, Arab, Chinese), one starting village each, distinct architecture,
+clothing, emblems and music identity per continent. This media-only correction
+still has the existing three-start map. The six-continent world is NOT shipped.
+
+Validation: candidate workflow passed all 29 unique cases: preservation 2/2,
+atlas/browser 7/7 and historical entry/save/road 20/20. Desktop/mobile/3D
+screenshots reviewed. This does not cover every repository or live-release gate.
+Do not treat this preview as a fully verified production release.
+
+1. Extract this ZIP into its own new folder.
+2. Keep your working 0.99.4 folder. Do not overwrite or delete it.
+3. Open index.html in Chrome from inside the extracted folder, as with 0.99.4.
+4. Choose New Game, then Enter city (or Begin with the Advisor).
+5. Choose one of the three banners, inspect the village and begin.
+6. During play, World map opens the same new atlas. Return to city closes it.
+
+Only the world-map presentation and starting choices have changed.
+The original city interface, controls, 3D assets, films, music, economy and save
+codec remain unchanged. Other settlements and all five original origin profiles
+are retained in the data, not deleted. Existing save files can still be imported.
+Browser-local saves may depend on the file/folder you open: keep the old folder
+and export any important old city before moving it. Nothing is migrated or
+overwritten automatically by extracting this ZIP.
+
+The camp picture is an existing founding illustration. New individual leader
+portraits and separate cultural building sets have not been added yet.
+
+Please check:
+- The map shows exactly three banners, one on each main habitable continent.
+- Each banner opens its village card and can start the village.
+- Back / Return to city and Escape work without losing your current city.
+- Your familiar city controls, music and opening are still present.
+
+HANDOFF.md records the baseline, changes, tests and remaining limitations for
+Claude or any other assistant. BUILD_INFO.json records the exact game-file hash.
+This package does not merge or deploy anything to the online game.
