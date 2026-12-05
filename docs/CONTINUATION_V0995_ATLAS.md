@@ -1,5 +1,26 @@
 # 0.99.5 — Three beginnings (owner map preview; not production)
 
+## Owner audio report — complete-media package correction
+Owner likes the map/interface but reports no music; also asks to check effects.
+Root cause proven: delivered ZIP had only HTML/docs, while sc47Media references
+47 external files under media/. These files existed unchanged in web/media and
+the pinned owner 0.99.4 distribution. Original ZIP regression failed specifically
+with Missing offline media: media/music/dawn.mp3. Hash-guarded packager restores
+all 22 MP3s and 25 WebMs, checking every original Git blob against immutable
+Sand-Labs-Public commit 28638f8bb301fc51acf7970c292d4f7b62493a30.
+Corrected ZIP integrity/media test passes 47/47, with identical HTML SHA256 below.
+No audio-controller, effects, world-map, economy, controls or save changes.
+Actual file:// and HTTP playback/effect browser tests added; results pending.
+Full npm test attempted locally but cannot start: Chromium absent and download
+hosts blocked (403/400). Use CI evidence, never present that as a green full suite.
+Previous 29/29 verifies unchanged game, not completeness of the faulty package;
+the new ZIP-level gate addresses that blind spot. No new media/costs.
+Owner emblem-in-card request is recorded for later; not in this audio-only fix.
+Owner wonders whether six villages were agreed. Last recorded agreement is one
+per habitable continent, hence three. No additional starts added; settle six as
+a future scope decision, independent of fixed equal online team sizes.
+Do not merge/deploy. Deliver repaired 0.99.5 media ZIP, then await owner feedback.
+
 ## Latest verification finding
 Final run 47540564943 at test commit
 `6759fddc9063ff77a32736070480b723e6e8c6f7` completed successfully:

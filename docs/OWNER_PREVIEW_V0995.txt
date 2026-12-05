@@ -1,6 +1,12 @@
 SHATTERED CROWNS 0.99.5 — THREE BEGINNINGS
 Owner preview. Not a production release.
 
+CORRECTED MEDIA PACKAGE: the first ZIP accidentally omitted media/. This package
+includes all 22 original music files and 25 original videos. The game HTML,
+map, settings, audio engines and gameplay are byte-identical to the tested
+0.99.5. Mystras remains archived but excluded from the active 21-track playlist.
+Keep media/ beside index.html. Do not copy index.html alone to another folder.
+
 Validation: candidate workflow passed all 29 unique cases: preservation 2/2,
 atlas/browser 7/7 and historical entry/save/road 20/20. Desktop/mobile/3D
 screenshots reviewed. This does not cover every repository or live-release gate.
@@ -8,7 +14,7 @@ Do not treat this preview as a fully verified production release.
 
 1. Extract this ZIP into its own new folder.
 2. Keep your working 0.99.4 folder. Do not overwrite or delete it.
-3. Open index.html in Chrome, as you did with 0.99.4.
+3. Open index.html in Chrome from inside the extracted folder, as with 0.99.4.
 4. Choose New Game, then Enter city (or Begin with the Advisor).
 5. Choose one of the three banners, inspect the village and begin.
 6. During play, World map opens the same new atlas. Return to city closes it.
