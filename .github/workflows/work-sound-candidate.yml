@@ -1,0 +1,31 @@
+name: Work sound and story candidate (not release approval)
+on:
+  push:
+    branches: [fix/v0996-work-sound-story]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  work-sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SC_TEST_TRACES: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Real work-event output and silence guards
+        run: node --test --test-concurrency=1 tests/work-effects-v0996.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-sound-evidence
+          path: test-results/
+          retention-days: 7
