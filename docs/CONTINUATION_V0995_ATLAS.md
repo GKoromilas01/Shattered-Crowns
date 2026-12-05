@@ -91,3 +91,13 @@ that query through same-origin history before game code runs. Native 3D case
 opts out with view3d:true. No production renderer changes or removed assertions.
 Remote screenshot evidence for run 2: artifact 15908451961; no page JS errors.
 These corrections require a fresh exact-head CI run; not yet claimed passed.
+
+## Corrected map checks
+Run 47538080494 at game-code commit
+`ec8fe22adc95b6c560154c7b36cfa1411987ac44` passed baseline preservation and
+all seven new atlas/browser cases, including real pointer Return controls and
+3D. Legacy regressions were still running at this checkpoint.
+The focused workflow now sets SC_TEST_TRACES=0 to avoid repeatedly snapshotting
+the 69 MB embedded-media DOM. All assertions, browser errors and screenshots
+remain; the shared helper defaults to full tracing for other workflows. This is
+test-diagnostics-only, not a production change or a removed acceptance gate.

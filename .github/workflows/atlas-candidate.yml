@@ -9,6 +9,8 @@ jobs:
   atlas:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      SC_TEST_TRACES: '0'
     steps:
       - uses: actions/checkout@v4
         with:
