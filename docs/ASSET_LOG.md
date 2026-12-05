@@ -195,3 +195,5 @@ Owner uploaded generation_1f1eff00-20ea-6620-ae2a-53e521722103_images.zip. ZIP C
 -5December2026: owner Ibn Khaldun original preserved assets/wisdom-next/ibn-khaldun-original.jpg;visually reviewed,not integrated.
 
 -5December2026: owner Plato candidate retained assets/wisdom-next/plato-original.jpg;not integrated/authenticated likeness. Generated bald crown deviates from prompt;pedestal excluded from future viewport.
+
+-5December2026: owner Socrates original preserved assets/wisdom-next/socrates-original.jpg;visually reviewed artistic candidate,not integrated. Portrait-generation batch now closed pending source audit/card comparison.
