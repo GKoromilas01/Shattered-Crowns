@@ -1,3 +1,12 @@
+## 5 December 2026 — existing work samples restored in 0.99.6 candidate
+Restored all 18 original work MP3 payloads from f06ad02:web/index.html, byte-
+identical comparison passed: tree/stone/gold/build/collapse. Existing project
+provenance labels these rubberduck CC0 metal/wood recordings (see V074_HANDOFF).
+No new download, generation, recording, re-encoding, purchase or credits.
+The stale source-controller replacement had dropped them; score/music files
+remain unchanged. Current source: src/v070/audio-controller.js. This is reuse,
+not an independent new legal verification of the historical licence receipt.
+
 ## 5 December 2026 — owner-approved storybook world map (0.99.5 WIP)
 Original JPEG preserved at assets/v0995/world-map-original.jpg (582,486 bytes),
 from generation_1f1f0493-afd1-6760-8ce2-acd7a1373675_images.zip.
