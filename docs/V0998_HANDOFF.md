@@ -80,3 +80,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.21 re-issue — sha 31e913d2be889243565a409d3d083e62062021eafc067872db60d01caee61083
 - Bug: tale modal on the culture selection screen was invisible because the start screen is a top-layer <dialog id=scKingdomPanel> and body is visibility:hidden. Fix: modal uses popover=manual + showPopover() + inline visibility:visible!important (works in-game and on the selection screen).
+
+## 0.99.21 re-issue 2 — sha 4af5b2c1d92f4158218d77e61832efb125ecc8b6da087784463cb65f26b830c3
+- The selection screen is a modal <dialog id=scKingdomPanel>: everything outside it is inert, so the tale modal must be appended INSIDE the open dialog (no popover) with inline display:flex/visibility:visible !important; outside a dialog it uses popover=manual. Close button verified. Known quirk: Esc closes the whole selection dialog (page's own handler fires first); Close button is the intended way.
