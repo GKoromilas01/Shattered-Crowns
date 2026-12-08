@@ -176,3 +176,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.30 r3 — keep panel stale fix
 - Owner: clicking keep (Celts, continue-from-save) left bottom-left on a labourer; ruler link only appeared after training a Scout (i.e. after a UI refresh). Not reproducible headless (tested home, briar-3, briar-4, brookstead, saffron-3, also after resume). Fix: 250ms watcher in main closure calls updateUI() whenever inspectedBuilding/selected change, and clears unit selection when a keep is newly inspected. Also fixed CSS "u2014" literal in the clickable goal.
+
+## 0.99.31 — Aldmark trade
+- Root cause of keep-click failing: unit pick radius max(43,r+32) beats buildings; workers standing at the door got selected. Fix: if click within building.radius and nearest unit >22 away, prefer the building.
+- Aldmark trade panel (button appears once kingdom seen; needs scHarbour.boats().length>0): 4 fixed offers via sc66World.pay/gain, 15 s delay, one at a time. Simple prototype, not tied to ports/boat missions or saves (timer lost on reload; cargo paid up front!).
+- Island upgraded: 7 cottages, pier, moored ship.
+- Tested headless: click priority, no-ship message, pay+delivery. Island visuals unseen.
+- Not done: ship model graphics, Spy (needs rival kingdoms), animals.
