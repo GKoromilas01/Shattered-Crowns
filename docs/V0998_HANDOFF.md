@@ -4,3 +4,7 @@ Built by Claude on 2026-12-08 as a small patch of the EXACT accepted owner 0.99.
 - Tested in headless Chromium: version 0.99.8, all six selections set the right colour, no page errors, screenshot checked (Vikings). NOT run through the full CI or the long save/road/audio/3D tests. Owner ZIP: Shattered_Crowns_0.99.8_Preview.zip.
 - Owner decision: continue on the Codex 0.99.x line. My older 0.93 line (rocks, mining effects, branch work/v073-3d, PR #97) is NOT merged into 0.99.x; PR #97 CI timed out (see private ATLAS-HANDOFF section 9). Decide with the owner whether to port the 0.93 rocks/effects.
 - Not done (needs art/credits, owner has not supplied): green valleys in the snowy south of the map; farm-window icons (wait for Leonardo wheat image); culture-specific buildings and music.
+
+## 0.99.9 (same night): culture colour on clothes
+scripts/build-v0999.py patches the exact 0.99.8 HTML (output sha256 9175bfb1657e96a232016382ce69f7e79c1057d71dafb2a5dc5208a5607c844f). Team-0 rigged characters get cloned materials tinted 55% toward the culture colour (cultCol() reads scCampaign.status().originId); the fallback procedural people use the colour too. Enemy (team 1) untouched, stays red; Romans use violet in-game so they never match the enemy red. Tested: version 0.99.9, starts a Vikings village, no page errors. NOT inspected up close and NOT in the full CI. Owner asked that war sides be distinguishable; check zoomed screenshots first.
+Note: 0.99.7 already contains the v0.93 rock/gold variants and mining effects (checked in the HTML), so nothing to port.
