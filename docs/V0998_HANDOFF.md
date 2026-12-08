@@ -169,3 +169,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Verified headless: rewards, minimap marker, mesh counts (island 13, ruins 30), no page errors. NOT visually verified: island/ruin appearance (couldn't move camera headlessly); ship-driven reveal not tested with a real ship.
 - Not done: animals, actual diplomacy/trade with Aldmark, map size unchanged (owner agreed to keep it).
 - Next ideas: Aldmark trade via port, ship graphics, Spy/Generals.
+
+## 0.99.30 r2 — goal click fix
+- Owner (Chang'an save) clicked keep but bottom-left stayed on a labourer, so couldn't open the ruler's tale. Tested sc66World.inspect(keep) in home/briar-3/brookstead: ruler link present in all. Fix: goal banner "Click your Keep…" is now clickable (calls inspect(keep)), shows "— click here". Root cause of the mis-click (worker under cursor) not reproduced.
+- Loading screen dark bottom band: likely transient fullscreen resize; overlay is position:fixed inset:0; not changed.
