@@ -4,5 +4,7 @@ One per culture, same prompt template, one at a time. Cloth lies roughly x 310-1
 - celts_green_knot.jpg: OK (2026-12-08). Green + bronze triple-spiral knot; wider frame than Romans, crop x 140-1200, y 115-650.
 - arabs_gold_star.jpg: OK (2026-12-08). Saffron gold + brown eight-pointed geometric star; crop x 185-1160, y 110-655.
 - vikings_blue_longship.jpg: OK (2026-12-08). Ocean blue + silver dragon-prow longship; crop x 105-1235, y 85-680.
-Pending: Greeks teal, Chinese rose.
-- REJECTED_vikings_eagle_try1.jpg: owner rejected (2026-12-08): a bird, not Viking. Redo with a dragon-prow longship, no birds. Owner note: the double-headed eagle symbolises the Roman Empire/Byzantium (East and West); consider it for the Greeks (medieval Greek/Byzantine) or Romans, his choice.
+- greeks_teal_temple.jpg: OK (2026-12-08). Teal + white marble temple, cream border; crop x 133-1212, y 67-698.
+
+- spare_blue_silver_eagle_for_later.jpg: not used for Vikings; owner says KEEP it for a later culture or use. Owner note: the double-headed eagle symbolises the Roman Empire/Byzantium (East and West); consider it for the Greeks (medieval Greek/Byzantine) or Romans, his choice.
+- chinese_rose_dragon.jpg: OK (2026-12-08). crop x20-1326,y28-736.

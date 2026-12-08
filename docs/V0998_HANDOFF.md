@@ -17,3 +17,10 @@ scripts/build-v09911.py patches exact 0.99.10 HTML (output sha256 e25f00c82c5cf3
 
 ## 0.99.12: house pennants, stronger worker tint, clickable village label
 scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 house (reg.b update callback, culture colour, waving); tintMat now takes strength: workers .9, soldiers .55 (experiment: watch worker skin); #sc9910Village click opens sc995Atlas. Tested headless Chromium: starts, no page errors, pennant seen near the house chimney. NOT in full CI. Next ideas (not started): worker sash/vest mesh instead of material tint; six Leonardo culture flags (only banner_blue/green/crimson exist); southern map valleys art; culture-specific buildings/music.
+
+## 0.99.13 (2026-12-08)
+- All 6 Leonardo culture flags (assets/culture-flags, crops in README + scripts/build-v09913.py) on keep flag, house pennants, selection card, village pill. Chinese = chinese_rose_dragon.jpg (key brookstead).
+- Workers: tint .9 -> .6 plus small cultural belt (torus on holder). Soldiers unchanged.
+- Shadow start glitch NOT fixed; need owner phone video. No diagnostic added.
+- Plan stages for war: no war until after first-10-minutes pass; 0.99.16-18 threat/choice, 0.99.19-22 raids, post-1.0 big war.
+- Base: exact 0.99.12 html (sha e34d72a0...); out sha b3da014b...
