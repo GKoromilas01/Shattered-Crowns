@@ -145,3 +145,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Known: veil darkens rather than hides objects; outside the W×H map area no darkness; nodes/trees in fog still visible (dim). Next: hide nodes in fog, dim "previously explored" areas, minimap fog, scout-only resource discovery.
 - Test: tile click queues scout; explored cells 216→475 after scout moved; save() ok with scout. Real-time movement not testable headless (game ~0.01x), used direct ticks + debug hooks.
 - Owner ideas to schedule: culture-specific castles + houses (Leonardo concept → Meshy image-to-3D, pilot Vikings + Arabs), ships movement/graphics phase 1, more proverb cards, Armory Meshy model (needs owner-generated GLB; sandbox cannot reach api.meshy.ai), Spy (needs rival kingdoms on world map), maybe Healer unit linked to houses.
+
+### 0.99.28 r2 — Scout feedback fix (owner: "Scout does nothing, no click sound")
+- Cause: the Scout tile had no click-sound/affordability wiring, and the 'Not enough resources' / 'queued' messages only went to #status (not visible). Owner had ~53-77 gold (Scout 60).
+- Fix: sound handler regex now /Worker|Scout/; sc31 'scout' for affordability colour; new window.scToast (bottom-centre toast) used by spawn() for queued / not enough resources.

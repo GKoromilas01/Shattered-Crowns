@@ -170,11 +170,16 @@ window.scFogPaint=function(g,s){if(!ex||s.W!==WW||s.H!==HH){setup(s.W,s.H);retur
 """
 rep("</body>",fog+"</body>")
 
-rep("['🏹','Archer','archer'],['🛡️','Upgrade','upgradeKeep']","['🏹','Archer','archer'],['🔭','Scout · 60 gold','scout'],['🛡️','Upgrade','upgradeKeep']")
+rep("['🏹','Archer','archer'],['🛡️','Upgrade','upgradeKeep']","['🏹','Archer','archer'],['🔭','Scout','scout'],['🛡️','Upgrade','upgradeKeep']")
 rep("scene.fog = new THREE.Fog(0xc9dbe6, 3800, 9500);","scene.fog = new THREE.Fog(0xc9dbe6, 3800, 9500); try { const fcv = window.scFogCanvas && window.scFogCanvas(W, H); if (fcv) { const ft = new THREE.CanvasTexture(fcv); const fm = new Mesh(new PlaneGeometry(W, H), new MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); fm.rotation.x = -Math.PI / 2; fm.position.set(W / 2, 42, H / 2); fm.renderOrder = 999; fm.frustumCulled = false; fm.onBeforeRender = () => { if (window.scFogDirty && window.scFogDirty()) ft.needsUpdate = true; }; scene.add(fm); window.scFogMesh = fm; } } catch (_) { }")
 rep("worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},\n  upgradeKeep","worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},scout:{gold:60},\n  upgradeKeep") if False else None
 rep("const costs={worker:{gold:50,wood:0},soldier:{gold:80,wood:0},archer:{gold:100,wood:30}};","const costs={worker:{gold:50,wood:0},soldier:{gold:80,wood:0},archer:{gold:100,wood:30},scout:{gold:60,wood:0}};")
 rep("worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},","worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},scout:{gold:60},")
+rep("label.startsWith('soldier')?'soldier':'';if(k&&b.dataset.sc31!==k)","label.startsWith('soldier')?'soldier':label.startsWith('scout')?'scout':'';if(k&&b.dataset.sc31!==k)")
+rep("b.closest('#sc140Commands')&&/Worker/.test(b.textContent)","b.closest('#sc140Commands')&&/Worker|Scout/.test(b.textContent)")
+rep("if(gold<cost[0]||wood<cost[1])return msg('Not enough resources.');","if(gold<cost[0]||wood<cost[1]){window.scToast&&window.scToast('Not enough resources: '+type+' needs '+cost[0]+' gold'+(cost[1]?' and '+cost[1]+' wood':'')+'.');return msg('Not enough resources.');}")
+rep("msg(`${type} queued (${scTrainTime(type)} seconds to train).`);","msg(`${type} queued (${scTrainTime(type)} seconds to train).`);window.scToast&&window.scToast(type[0].toUpperCase()+type.slice(1)+' is being trained ('+scTrainTime(type)+' s). It appears next to the '+((type==='soldier'||type==='archer')?'Armory':'Keep')+'.');")
+rep("window.scFogTick=function","window.scToast=function(text){let d=document.getElementById('sc9928Toast');if(!d){d=document.createElement('div');d.id='sc9928Toast';d.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:99999;padding:9px 16px;border-radius:10px;background:rgba(24,40,32,.95);border:1px solid #d9c27a;color:#f3e6b0;font:600 14px system-ui;pointer-events:none;transition:opacity .4s;max-width:80vw;text-align:center';document.body.appendChild(d)}d.textContent=text;d.style.opacity='1';clearTimeout(window.__toastT);window.__toastT=setTimeout(()=>{d.style.opacity='0'},3200)};\nwindow.scFogTick=function")
 # soldiers/archers must not be selectable building labels etc: nothing else
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
