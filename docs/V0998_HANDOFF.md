@@ -161,3 +161,11 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Scout tile had no ICON entry (looked grey/blank) → telescope SVG added.
 - Added window.scSelectScout + floating "Scout" button under "Idle workers" (selects/cycles scouts).
 - Next: 0.99.30 naval exploration/overseas kingdom (see above); owner asked for suggestions.
+
+## 0.99.30 — Beyond the Sea
+- Boats (window.scHarbour.boats()) reveal fog r=300 (throttled 400ms).
+- Overseas kingdom "Aldmark": 3D island group at (1500,1180) in the south sea (hidden under fog veil until explored); on discovery +200 gold, toast, gold diamond on minimap; persisted in localStorage 'sc9930-k:<cityId>'.
+- 6 ancient ruins on land (deterministic by cityId, scCanPlace-validated, >470 from keep); Scout discovery gives 90–120 of gold/wood/stone/food; found state in 'sc9930-r:<cityId>'; 3D ruin pillars via hAt in the water-add rep.
+- Verified headless: rewards, minimap marker, mesh counts (island 13, ruins 30), no page errors. NOT visually verified: island/ruin appearance (couldn't move camera headlessly); ship-driven reveal not tested with a real ship.
+- Not done: animals, actual diplomacy/trade with Aldmark, map size unchanged (owner agreed to keep it).
+- Next ideas: Aldmark trade via port, ship graphics, Spy/Generals.
