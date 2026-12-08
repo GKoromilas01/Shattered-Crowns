@@ -138,3 +138,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Keep no longer trains soldiers/archers (tiles hidden via CSS in #sc140Commands; spawn() blocked unless window.__armoryTrain set by Armory panel). 3 starting units remain. Owner idea: Keep later gets Advisors/Spies; Advisor currently hired in Armory.
 - Armory film slowed 2x with ffmpeg (setpts=2*PTS, minterpolate blend, vp9 crf33): assets/videos/armory.webm now 10.2 s.
 - Test: save() ok with armory+house sites, Keep soldier click spends 0, Armory queues soldier, Keep tiles display none.
+
+## 0.99.28 — Scout + fog of war (pilot)
+- NEW unit type 'scout' (scUnitTypes, addUnit stats [60,118,0,0,9], cost 60 gold, 10 s, trained at Keep; tile 'Scout · 60 gold'; 3D model worker_rigged_b — placeholder look). Not a worker, so idle-worker auto-build ignores it.
+- Fog: module sc9928Script. 40px grid over the 2450x1600 field; scFogTick (called from scConstructionTick) reveals r=110 around friendly units, 150 buildings, 330 keep, 260 scouts. Persisted in localStorage 'sc9928-fog:<cityId>'. 3D: dark CanvasTexture veil plane at y=42 inserted after scene.fog in startGame3D (renders over trees/buildings; parallax offset a few tens of px). 2D fallback via scFogPaint in draw().
+- Known: veil darkens rather than hides objects; outside the W×H map area no darkness; nodes/trees in fog still visible (dim). Next: hide nodes in fog, dim "previously explored" areas, minimap fog, scout-only resource discovery.
+- Test: tile click queues scout; explored cells 216→475 after scout moved; save() ok with scout. Real-time movement not testable headless (game ~0.01x), used direct ticks + debug hooks.
+- Owner ideas to schedule: culture-specific castles + houses (Leonardo concept → Meshy image-to-3D, pilot Vikings + Arabs), ships movement/graphics phase 1, more proverb cards, Armory Meshy model (needs owner-generated GLB; sandbox cannot reach api.meshy.ai), Spy (needs rival kingdoms on world map), maybe Healer unit linked to houses.

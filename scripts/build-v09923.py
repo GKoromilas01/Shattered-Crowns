@@ -98,8 +98,8 @@ rep("function scConstructionTick(dt){\n",r"""function scConstructionTick(dt){
  if(window.__advHire>0){window.__advHire-=dt;if(window.__advHire<=0){window.__advHire=0;window.scAdvisorHired=true;try{localStorage.setItem('sc9926-adv:'+scCityIdentity,'1')}catch(_){}msg('Your Advisor has arrived: buildings now go up 25% faster.');window.dispatchEvent(new Event('sc9926-hire'));try{window.scBuildingMenus&&window.scBuildingMenus.render(true)}catch(_){}}}
 """)
 # ---- goals: two more checks ----
-rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1},{t:'Place any building: idle workers come to build it by themselves',k:'crew',n:1},{t:'Click the Armory, then hire an Advisor (+25% build speed)',k:'hire',n:1}];")
-rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});window.addEventListener('sc9924-crew',()=>{cnt.crew++;if(based)adv()});window.addEventListener('sc9926-hire',()=>{cnt.hire++;if(based)adv()});")
+rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1},{t:'Place any building: idle workers come to build it by themselves',k:'crew',n:1},{t:'Click the Armory, then hire an Advisor (+25% build speed)',k:'hire',n:1},{t:'Train a Scout at your Keep, then send it far away to light up the map',k:'explore',n:1}];")
+rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0,explore:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0,explore:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});window.addEventListener('sc9924-crew',()=>{cnt.crew++;if(based)adv()});window.addEventListener('sc9926-hire',()=>{cnt.hire++;if(based)adv()});window.addEventListener('sc9928-explore',()=>{cnt.explore++;if(based)adv()});")
 
 # ---- Armory panel + free-count label ----
 js=r"""
@@ -130,6 +130,51 @@ rep("bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))",r"""bind:h=
 
 rep("b.required!==scConstructionTimes[b.type])fail();","b.required!==scConstructionTimes[b.type]&&b.required!==Math.round(scConstructionTimes[b.type]*5/3))fail();")
 rep("</body>",'<style id="sc9927Style">#sc140Commands button[data-sc31=soldier],#sc140Commands button[data-sc31=archer]{display:none!important}</style></body>')
+
+# ---- 0.99.28: Scout unit + fog of war ----
+rep("scUnitTypes=['worker','soldier','archer'];","scUnitTypes=['worker','soldier','archer','scout'];")
+rep("let stats={worker:[55,58,6,15,8],soldier:[115,64,15,24,23],archer:[70,60,10,120,29]}[type];","let stats={worker:[55,58,6,15,8],soldier:[115,64,15,24,23],archer:[70,60,10,120,29],scout:[60,118,0,0,9]}[type];")
+rep("function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30]}[type];","function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30],scout:[60,0]}[type];")
+rep("['worker','soldier','archer'].forEach(type=>el(type).onclick=()=>spawn(type));","['worker','soldier','archer','scout'].forEach(type=>el(type).onclick=()=>spawn(type));")
+rep("const scTrainTimes={worker:12,soldier:18,archer:24};","const scTrainTimes={worker:12,soldier:18,archer:24,scout:10};")
+rep('<button id="archer">Train Archer (100 gold, 30 wood)</button>','<button id="archer">Train Archer (100 gold, 30 wood)</button><button id="scout">Train Scout (60 gold)</button>')
+rep("Worker:'worker',Soldier:'soldier',Archer:'archer',Upgrade:'upgradeKeep'}","Worker:'worker',Soldier:'soldier',Archer:'archer',Scout:'worker',Upgrade:'upgradeKeep'}")
+rep("if (type === 'archer') return 'archer_rigged';","if (type === 'archer') return 'archer_rigged'; if (type === 'scout') return 'worker_rigged_b';")
+rep("lastStatus={drawn,duplicateObjects};","lastStatus={drawn,duplicateObjects};try{window.scFogPaint&&window.scFogPaint(g,s)}catch(_){}")
+rep("function scConstructionTick(dt){\n","function scConstructionTick(dt){\n try{window.scFogTick&&window.scFogTick(units,buildings,dt)}catch(_){}\n")
+fog=r"""
+<script id="sc9928Script">(function(){
+const CELL=40;let cols=0,rows=0,ex=null,ver=0,paintVer=-1,fc=null,city=null,initCount=0,fired=false,lastSave=0,WW=0,HH=0;
+function setup(W,H){if(cols&&WW===W&&HH===H)return;WW=W;HH=H;cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);ex=new Uint8Array(cols*rows);ver++;paintVer=-1;}
+function reveal(x,y,r){let ch=false;const c0=Math.max(0,Math.floor((x-r)/CELL)),c1=Math.min(cols-1,Math.floor((x+r)/CELL)),r0=Math.max(0,Math.floor((y-r)/CELL)),r1=Math.min(rows-1,Math.floor((y+r)/CELL));for(let j=r0;j<=r1;j++)for(let i=c0;i<=c1;i++){const cx=i*CELL+CELL/2,cy=j*CELL+CELL/2;if((cx-x)*(cx-x)+(cy-y)*(cy-y)<=r*r&&!ex[j*cols+i]){ex[j*cols+i]=1;ch=true}}if(ch)ver++;}
+function count(){let n=0;for(let i=0;i<ex.length;i++)n+=ex[i];return n}
+window.scFog={explored:count,isExplored:(x,y)=>{if(!ex)return true;const i=Math.floor(x/CELL),j=Math.floor(y/CELL);return i<0||j<0||i>=cols||j>=rows||!!ex[j*cols+i]},reset:()=>{if(ex){ex.fill(0);ver++}}};
+window.scFogTick=function(units,buildings,dt){
+  const W=window.sc66World;if(!W)return;const id=W.cityId&&W.cityId();if(!cols){setup(2450,1600)}
+  if(city!==id){city=id;if(ex)ex.fill(0);fired=false;try{const s=localStorage.getItem('sc9928-fog:'+id);if(s&&s.length===ex.length){for(let i=0;i<s.length;i++)ex[i]=s.charCodeAt(i)-48}}catch(_){}ver++;initCount=-1}
+  let scouts=0;for(const u of units){if(u.team!==0||!(u.hp>0))continue;if(u.type==='scout'){scouts++;reveal(u.x,u.y,260)}else reveal(u.x,u.y,110)}
+  for(const b of buildings){if(b.team!==0||!(b.hp>0))continue;reveal(b.x,b.y,b.type==='keep'?330:150)}
+  if(initCount<0)initCount=count();
+  if(scouts&&!fired&&count()-initCount>70){fired=true;window.dispatchEvent(new Event('sc9928-explore'))}
+  const now=performance.now();if(now-lastSave>8000){lastSave=now;try{let s='';for(let i=0;i<ex.length;i++)s+=String.fromCharCode(48+ex[i]);localStorage.setItem('sc9928-fog:'+id,s)}catch(_){}}
+};
+function repaint(W,H){
+  if(!fc||fc.width!==W||fc.height!==H){fc=document.createElement('canvas');fc.width=W;fc.height=H;paintVer=-1}
+  if(paintVer===ver)return false;paintVer=ver;const f=fc.getContext('2d');f.globalCompositeOperation='source-over';f.clearRect(0,0,W,H);f.fillStyle='rgba(8,11,16,0.78)';f.fillRect(0,0,W,H);f.globalCompositeOperation='destination-out';
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){if(!ex[j*cols+i])continue;const cx=i*CELL+CELL/2,cy=j*CELL+CELL/2,gr=f.createRadialGradient(cx,cy,CELL*.3,cx,cy,CELL*1.15);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');f.fillStyle=gr;f.beginPath();f.arc(cx,cy,CELL*1.15,0,6.2832);f.fill()}
+  return true}
+window.scFogCanvas=(W,H)=>{setup(W,H);repaint(W,H);return fc};
+window.scFogDirty=()=>{if(!fc)return false;return repaint(fc.width,fc.height)};
+window.scFogPaint=function(g,s){if(!ex||s.W!==WW||s.H!==HH){setup(s.W,s.H);return}repaint(s.W,s.H);g.drawImage(fc,0,0)};
+})();</script>
+"""
+rep("</body>",fog+"</body>")
+
+rep("['🏹','Archer','archer'],['🛡️','Upgrade','upgradeKeep']","['🏹','Archer','archer'],['🔭','Scout · 60 gold','scout'],['🛡️','Upgrade','upgradeKeep']")
+rep("scene.fog = new THREE.Fog(0xc9dbe6, 3800, 9500);","scene.fog = new THREE.Fog(0xc9dbe6, 3800, 9500); try { const fcv = window.scFogCanvas && window.scFogCanvas(W, H); if (fcv) { const ft = new THREE.CanvasTexture(fcv); const fm = new Mesh(new PlaneGeometry(W, H), new MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); fm.rotation.x = -Math.PI / 2; fm.position.set(W / 2, 42, H / 2); fm.renderOrder = 999; fm.frustumCulled = false; fm.onBeforeRender = () => { if (window.scFogDirty && window.scFogDirty()) ft.needsUpdate = true; }; scene.add(fm); window.scFogMesh = fm; } } catch (_) { }")
+rep("worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},\n  upgradeKeep","worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},scout:{gold:60},\n  upgradeKeep") if False else None
+rep("const costs={worker:{gold:50,wood:0},soldier:{gold:80,wood:0},archer:{gold:100,wood:30}};","const costs={worker:{gold:50,wood:0},soldier:{gold:80,wood:0},archer:{gold:100,wood:30},scout:{gold:60,wood:0}};")
+rep("worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},","worker:{gold:50},soldier:{gold:80},archer:{gold:100,wood:30},scout:{gold:60},")
 # soldiers/archers must not be selectable building labels etc: nothing else
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
