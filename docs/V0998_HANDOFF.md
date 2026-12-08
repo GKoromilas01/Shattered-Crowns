@@ -183,3 +183,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Island upgraded: 7 cottages, pier, moored ship.
 - Tested headless: click priority, no-ship message, pay+delivery. Island visuals unseen.
 - Not done: ship model graphics, Spy (needs rival kingdoms), animals.
+
+## 0.99.31 r2
+- Real root cause of keep click ignored: building-panel code `showBuilding(b){if(menu==='build')return;...}` and `showKeep(force)` skip when Construction menu is active (menu==='build'), which is the state after selecting a worker. Fix: keep/fortress now bypass that guard and call showKeep(true). (Not reproduced headless; verified by code reading + owner symptom: Units tab showed the ruler.)
+- Scout tile now shows price via the sc1362 prices map.
