@@ -102,5 +102,5 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.23 re-issues (same build script)
 - r2: Armory card cost+icon (cost tables keyed by label exist in 6 scripts; keys map in sc27; commandIcon branch), tale goal text shortened and banner clickable (pointer-events set per goal).
-- r3: New Game used window.confirm() when a save exists; the browser dialog drops the page out of full screen and the menu reset to home, so the owner could not start a game. Replaced with in-page two-click confirmation (window.__scNewArm). Never use window.confirm/alert in this game.
+- r3/r4: New Game used window.confirm() when a save exists; the browser dialog drops the page out of full screen and the menu reset to home. r3 used a two-click in-page confirm (owner disliked it); r4 removes the confirm entirely (New Game only opens the culture screen, nothing is destroyed). Never use window.confirm/alert in this game.
 - OPEN: owner asks whether more builders speed construction (code: 1/1.6/2.1/2.5 per game-s for 1/2/3/4+ builders, only workers within radius+13 count); my headless test could not select different workers per site — measure properly next version.
