@@ -77,3 +77,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Deposits regrow after 600 game-s (≈30 real min at pace 1/3) with tree 200 / gold 160 / stone 200 (was 45 s with 240/300/260 — i.e. resources were effectively infinite, so the 10k keep upgrade was reachable too easily). UI strings updated.
 - Correction: my earlier note that 10k was unreachable was wrong (see above).
 - Still TODO (owner agreed): Armory building (soldiers/archers/spies/advisors trained there, not at Keep), Academy (generals), queens/advisors/spies; culture-specific castle+house models, pilot Vikings + Arabs via Meshy, then other 4. No barracks/armory/academy building exists in code yet (only ROLE map entries) — needs: construction menu entry, cost table, placement, 3D model mapping, train queue spawn at that building.
+
+## 0.99.21 re-issue — sha 31e913d2be889243565a409d3d083e62062021eafc067872db60d01caee61083
+- Bug: tale modal on the culture selection screen was invisible because the start screen is a top-layer <dialog id=scKingdomPanel> and body is visibility:hidden. Fix: modal uses popover=manual + showPopover() + inline visibility:visible!important (works in-game and on the selection screen).
