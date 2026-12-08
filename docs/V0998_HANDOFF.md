@@ -24,3 +24,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Shadow start glitch NOT fixed; need owner phone video. No diagnostic added.
 - Plan stages for war: no war until after first-10-minutes pass; 0.99.16-18 threat/choice, 0.99.19-22 raids, post-1.0 big war.
 - Base: exact 0.99.12 html (sha e34d72a0...); out sha b3da014b...
+
+## 0.99.14 (2026-12-08)
+- Flags on selection-map pins (replace old crest shield); circular emblem top-right of selection card removed (owner request). In-game start banner (scStartBanner) still old crest: candidate for next.
+- Owner clarified two modes: Against computer and Online (massive persistent, needs new-player shield; async Travian-style recommended). War already exists in code (scWarTick: warning at 480 game-s = ~24 real min, first raid +240, waves every 360, max 6; game pace 1/3). Proposed for 0.99.15 (awaiting owner OK): warning ~10 real min with visible scout, first small raid ~15 min (2 units), growing waves; start menu gets Against computer / Online (coming soon).
