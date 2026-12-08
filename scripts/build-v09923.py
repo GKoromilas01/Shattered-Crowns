@@ -66,6 +66,9 @@ rep("if(el.__h!==h){el.innerHTML=h;el.__h=h}el.style.display='block';","if(el.__
 rep("Theater:[80,90,25],","Theater:[80,90,25],Armory:[100,80,40],",6)
 rep("Theater:'theater',School:'school',Chapel:'chapel'","Theater:'theater',School:'school',Armory:'armory',Chapel:'chapel'")
 rep("if(key==='school'){const k=size/80;","if(key==='armory'){const k=size/80;g.translate(size/2,size*.78);g.scale(k*1.15,k*1.15);armoryArt(g,0,0);return true;}if(key==='school'){const k=size/80;")
+
+# ---- New Game: in-page confirmation instead of window.confirm (the browser dialog kicks the page out of full screen and the menu resets) ----
+rep("&&!window.confirm('Start a new game? Unsaved changes will be replaced. Existing saves will be kept. Its future autosaves may rotate the three autosave slots; your manual save stays separate.'))return;stage='new';render()","&&!window.__scNewArm){window.__scNewArm=true;message='Starting a new game replaces unsaved changes; your saves are kept. Press New Game again to confirm.';paintStatus();setTimeout(()=>{window.__scNewArm=false;message='';paintStatus()},9000);return}window.__scNewArm=false;message='';stage='new';render()")
 # ---- goals: two more checks ----
 rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1}];")
 rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});")

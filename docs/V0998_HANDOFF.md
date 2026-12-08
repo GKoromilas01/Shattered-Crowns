@@ -99,3 +99,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Tests: /tmp/t9928 (flow), t9930 (render), t9932 (real click placement: costs deducted), t9933 (film). Errors none.
 - OWNER IDEAS (2026-12-08): many more graphics wanted, static and video, same style/palette: more proverb cards (about 10 exist), more first-building films, animations. Leonardo credits available; the same art may be reused in other Sand Labs apps. Candidates to propose: films for house/farm/well/granary/bakery/clinic/Academy, proverb cards per culture, ruler portraits for queens/advisors/spies/generals, Armory per-culture art. Owner never wants Leonardo for the Armory film; I make video with vidIQ (cannot download from videogen.vidiq.com in the sandbox: owner downloads and attaches).
 - STILL TODO: Meshy Armory model; Vikings+Arabs castle/house pilot; advisors/spies/queens; Academy/generals; green valleys; PR/CI.
+
+## 0.99.23 re-issues (same build script)
+- r2: Armory card cost+icon (cost tables keyed by label exist in 6 scripts; keys map in sc27; commandIcon branch), tale goal text shortened and banner clickable (pointer-events set per goal).
+- r3: New Game used window.confirm() when a save exists; the browser dialog drops the page out of full screen and the menu reset to home, so the owner could not start a game. Replaced with in-page two-click confirmation (window.__scNewArm). Never use window.confirm/alert in this game.
+- OPEN: owner asks whether more builders speed construction (code: 1/1.6/2.1/2.5 per game-s for 1/2/3/4+ builders, only workers within radius+13 count); my headless test could not select different workers per site — measure properly next version.
