@@ -120,3 +120,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - NEW: auto-crew — placing a building with no worker selected sends the 4 nearest non-building workers. Goal added. Time-left readout kept.
 - Gathering rates NOT changed (owner said "all resources" — clarify whether he meant gather speed; ask).
 - Existing saved foundations keep old required time.
+
+## 0.99.25 — idle workers only
+- Owner correction: auto-crew must take ONLY idle workers (!u.order); workers gathering/working keep their job. Fixed.
+- NEW: idle workers auto-join the nearest unfinished foundation (max 4 per site), checked every ~1 s in scConstructionTick.
+- Test (direct ticks): 3 workers, 1 gathering -> 2 assigned at placement; when the gatherer became idle it joined (3). Version string 0.99.25 set by hand after build (build script outputs 0.99.23).
+- Open: gather-speed meaning of "all resources" unclarified; Armory Meshy model; advisors/generals; Academy.
