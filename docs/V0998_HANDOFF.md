@@ -72,3 +72,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Equal start for all 6: only Keep, gold 240/wood 220/stone 60/food 120, population 8 (origin JSON patched, runtime removal of non-keep team-0 buildings before el('pause')). HUD counter ignores init-time sc:built via window.__scCityLive.
 - Keep upgrade cost/gate 10,000 stone+wood+gold (owner order). Deposits today total ~4-6k per resource so unreachable; owner must decide: regrowing deposits / bigger deposits / markets.
 - OWNER REQUIREMENTS (must do, plan with owner): queens, advisors, spies etc. trained from Keep or new Armory building together with soldiers; generals made by war AND by military academies/schools; new buildings (Armory, Academy). Propose design next.
+
+## 0.99.21 (build09921.py, base 0.99.20) — sha 9fbe83ff4ad6dbf02516f681d97e90eda5f067965e0521526cd30b1ae315f725
+- Deposits regrow after 600 game-s (≈30 real min at pace 1/3) with tree 200 / gold 160 / stone 200 (was 45 s with 240/300/260 — i.e. resources were effectively infinite, so the 10k keep upgrade was reachable too easily). UI strings updated.
+- Correction: my earlier note that 10k was unreachable was wrong (see above).
+- Still TODO (owner agreed): Armory building (soldiers/archers/spies/advisors trained there, not at Keep), Academy (generals), queens/advisors/spies; culture-specific castle+house models, pilot Vikings + Arabs via Meshy, then other 4. No barracks/armory/academy building exists in code yet (only ROLE map entries) — needs: construction menu entry, cost table, placement, 3D model mapping, train queue spawn at that building.
