@@ -28,3 +28,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 ## 0.99.14 (2026-12-08)
 - Flags on selection-map pins (replace old crest shield); circular emblem top-right of selection card removed (owner request). In-game start banner (scStartBanner) still old crest: candidate for next.
 - Owner clarified two modes: Against computer and Online (massive persistent, needs new-player shield; async Travian-style recommended). War already exists in code (scWarTick: warning at 480 game-s = ~24 real min, first raid +240, waves every 360, max 6; game pace 1/3). Proposed for 0.99.15 (awaiting owner OK): warning ~10 real min with visible scout, first small raid ~15 min (2 units), growing waves; start menu gets Against computer / Online (coming soon).
+
+## 0.99.15 (2026-12-08)
+- Keep Upgrade: cost 300 gold + 250 stone (was 80/100); button hidden until gold>=400 and stone>=300 (reads #resGold/#resStone; game rewrites those each frame so test via window.sc9915Check()).
+- Shadow start glitch: headless cannot reproduce (brightness constant). Mitigation UNVERIFIED: sun.shadow.intensity 0 for first 90 frames then ramps to .62.
+- Intro music: owner opens file:// so nativeFileMusic path; fileEl.volume used smoothed music gain (.32 for non-playlist styles -> 1.2), causing quiet start. Now constant 1.2 while file track plays. UNVERIFIED by ear.
+- Start-screen banner (#scStartBanner) replaced by culture flag image.
+- Owner praised flags/colours. King image idea: advised against for now (card already has camp art + flag).
