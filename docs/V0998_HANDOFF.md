@@ -156,3 +156,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Scout discovery reward (gold + toast), minimap fog overlay, goal "explore".
 - Checked headless: seeding 22→~90, save ok, resume ok, no page errors. Map size unchanged.
 - Next: 0.99.30 naval exploration + first overseas kingdom.
+
+## 0.99.29 r2 — Scout fix
+- Scout tile had no ICON entry (looked grey/blank) → telescope SVG added.
+- Added window.scSelectScout + floating "Scout" button under "Idle workers" (selects/cycles scouts).
+- Next: 0.99.30 naval exploration/overseas kingdom (see above); owner asked for suggestions.
