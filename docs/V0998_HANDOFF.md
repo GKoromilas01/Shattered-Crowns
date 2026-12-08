@@ -173,3 +173,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 ## 0.99.30 r2 — goal click fix
 - Owner (Chang'an save) clicked keep but bottom-left stayed on a labourer, so couldn't open the ruler's tale. Tested sc66World.inspect(keep) in home/briar-3/brookstead: ruler link present in all. Fix: goal banner "Click your Keep…" is now clickable (calls inspect(keep)), shows "— click here". Root cause of the mis-click (worker under cursor) not reproduced.
 - Loading screen dark bottom band: likely transient fullscreen resize; overlay is position:fixed inset:0; not changed.
+
+## 0.99.30 r3 — keep panel stale fix
+- Owner: clicking keep (Celts, continue-from-save) left bottom-left on a labourer; ruler link only appeared after training a Scout (i.e. after a UI refresh). Not reproducible headless (tested home, briar-3, briar-4, brookstead, saffron-3, also after resume). Fix: 250ms watcher in main closure calls updateUI() whenever inspectedBuilding/selected change, and clears unit selection when a keep is newly inspected. Also fixed CSS "u2014" literal in the clickable goal.
