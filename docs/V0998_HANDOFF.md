@@ -104,3 +104,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - r2: Armory card cost+icon (cost tables keyed by label exist in 6 scripts; keys map in sc27; commandIcon branch), tale goal text shortened and banner clickable (pointer-events set per goal).
 - r3/r4: New Game used window.confirm() when a save exists; the browser dialog drops the page out of full screen and the menu reset to home. r3 used a two-click in-page confirm (owner disliked it); r4 removes the confirm entirely (New Game only opens the culture screen, nothing is destroyed). Never use window.confirm/alert in this game.
 - OPEN: owner asks whether more builders speed construction (code: 1/1.6/2.1/2.5 per game-s for 1/2/3/4+ builders, only workers within radius+13 count); my headless test could not select different workers per site — measure properly next version.
+
+## 0.99.23 r5 — start screen + single advisor (owner request)
+- Start menu: New Game (one click) / Continue previous game (latest save) / Load saved game (file picker, same codec as Save & resume).
+- Advisor: only the "New player" advisor remains (Tester option removed, scAdvisorMode forced to 'player'). On/off lives in-game: checkbox "Open the Advisor when I start a new game" next to the advisor panel (localStorage shattered-crowns-advisor-on-v1).
+- Headless test /tmp/t9941.py: 3 buttons, culture dialog opens, no dialogs/errors. Full screen button untouched.

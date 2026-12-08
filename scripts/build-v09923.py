@@ -69,6 +69,19 @@ rep("if(key==='school'){const k=size/80;","if(key==='armory'){const k=size/80;g.
 
 # ---- New Game: in-page confirmation instead of window.confirm (the browser dialog kicks the page out of full screen and the menu resets) ----
 rep("&&!window.confirm('Start a new game? Unsaved changes will be replaced. Existing saves will be kept. Its future autosaves may rotate the three autosave slots; your manual save stays separate.'))return;stage='new';render()","){}stage='new';render()")
+
+# ---- start screen: New Game / Continue previous game / Load saved game; single (new-player) Advisor, switchable inside the game ----
+rep("){}stage='new';render()","){}map(window.scAdvisorOn?window.scAdvisorOn():true)")
+rep("button('Return to Game','sc50Return',resumeLatest)","button('Continue previous game','sc50Return',resumeLatest),button('Load saved game','sc50Load',loadFile)")
+rep("function resumeLatest(){","function loadFile(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,.txt,text/plain,application/json';inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const text=await f.text();const data=api.codec.decode(text);const result=engine.restore(data);if(!result.ok){message=result.message||'That file is not a valid saved game.';paintStatus();return}armed=true;budget=0;last=performance.now();message='Loaded your saved game.';dismiss();resumeCity()}catch(_){message='That file is not a valid saved game.';paintStatus()}};inp.click()}function resumeLatest(){")
+rep("if(m==='tester'||m==='player')scAdvisorMode=m","scAdvisorMode='player'")
+rep('<option value="player">Advisor: New player</option><option value="tester">Advisor: Tester</option>','<option value="player">Advisor: New player</option>')
+js2='''<script id="sc9924Script">(function(){
+window.scAdvisorOn=()=>{try{return localStorage.getItem('shattered-crowns-advisor-on-v1')!=='0'}catch(_){return true}};
+setInterval(()=>{try{const sel=document.getElementById('advisorMode');if(!sel)return;sel.style.display='none';if(document.getElementById('sc9924AdvOpt'))return;const l=document.createElement('label');l.id='sc9924AdvOpt';l.style.cssText='display:block;margin:6px 0;font:600 12px system-ui;color:#f3e6b0';const c=document.createElement('input');c.type='checkbox';c.checked=window.scAdvisorOn();c.onchange=()=>{try{localStorage.setItem('shattered-crowns-advisor-on-v1',c.checked?'1':'0')}catch(_){}};l.append(c,document.createTextNode(' Open the Advisor when I start a new game'));sel.after(l)}catch(_){}},1000);
+})();</script>
+'''
+rep("</body>",js2+"</body>")
 # ---- goals: two more checks ----
 rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1}];")
 rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});")
