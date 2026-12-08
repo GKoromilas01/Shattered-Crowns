@@ -62,3 +62,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Fix: after the 'kept' filter in the city start, top-up to min tree 10, stone 6, gold 4 by cloning around existing same-type nodes (ring 36-116 px, 60-250 px from keep, spacing checks). Result: all 6 cities >= 10/6/4.
 - Goal banner 4th step 'Gather 20 stone' (cumulative gains of #resStone from baseline; hook window.sc9919Feed(v)).
 - Portraits: waiting for a Leonardo image of the 6 rulers (owner to supply). Output sha 075af6085be4d82b813068409434afc96d38571253b37480115e70443c0a3ea2.
+
+## 0.99.19 REVISED: balanced profiles (replaces the plain top-up above)
+- Generic step before el('pause') in city start; targets [tree,stone,gold] 22 nodes each, node amounts tree 700/stone 650/gold 750 (totals ~15.1-15.6k): home 8/10/4 (stone), briar-4 Celts 12/6/4 (wood), saffron-3 Arabs 7/6/9 (gold), briar-3 Vikings 11/8/3 (wood+stone), stormhaven-2 Greeks 8/8/6, brookstead Chinese 10/6/6. Excess nodes removed farthest-first; shortfall cloned near existing nodes. Verified all 6 via window.scRTSNodes.
+- Owner decision pending his images: ruler portraits go in the keep panel (main) + small on the start banner next to the flag. Output sha ad20385f37cd2246def4cb0d33b3a5137d1e43785659289bfb1e2c5a960465a6.
