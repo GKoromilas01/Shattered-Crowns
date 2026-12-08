@@ -43,6 +43,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Worker belt bigger (torus 3.4/1.15) with emissive. Owner: music OK in 0.99.15; war postponed ("later"), Online mode design deferred.
 
 ## 0.99.17 (2026-12-08)
-- Owner furious: 0.99.16 veil left 2-3 s of dark UI-with-empty-scene. Now: full-screen black overlay "Loading game…" with moving bar (#sc9917Load, z-index 100000) from sc-city-started/restored until #sc73Gl.__shown===true (failsafe 9 s), hidden while intro film plays. Veil conditions shortened (ready textures, >90 frames, >1.2 s, failsafe 6 s) and no longer re-waits after intro; frames render under the intro. renderer.initTexture + renderer.compile pre-warm at frames 5 and 40.
-- "Year 765" badge = old governance real-time calendar (localStorage key sc_calendar_v110, shared across all file:// previews, season=week by default but owner's stored duration was short). Removed key at every page load (script right after <head>). Calendar is cosmetic, independent of sim clock.
-- Black-model/texture glitch root cause still unconfirmed on owner's GPU. Do not claim fixed until owner confirms.
+- ROOT CAUSE of start-up flash: the intro film (and the game's own startup cover) end on window event 'sc73-painted', dispatched by sc73 wrapper as soon as the first 3D frame returns drawn. That is before terrain/ground textures/shadows are ready on owner's PC -> 1-3 s of black models / empty scene. NOTE headless (navigator.webdriver) SKIPS the intro unless ?intro=1 — all earlier headless tests never exercised this path.
+- Fix: 'sc73-painted' now held until the 3D canvas veil reports ready (#sc73Gl.__shown===true: ground textures loaded, >90 frames, >1.2 s; failsafe 9 s in wrapper, 6 s in veil). Veil from 0.99.16 kept; renderer.initTexture/compile pre-warm at frames 5/40.
+- Verified headless both normal and ?intro=1 (skip click): painted flips only when canvas opacity reaches 1.
+- A separate black "Loading game" overlay was tried and dropped (z-index below game UI; redundant).
+- "Year 765" badge = old governance real-time calendar (localStorage sc_calendar_v110, shared across file:// previews). Key removed on every load via script right after <head>.
+- Not yet confirmed on owner PC. Do not claim fixed.
