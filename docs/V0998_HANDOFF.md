@@ -56,3 +56,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - First-goal banner #sc9918Goal: goals house x2, farm, road, counted from baseline taken 6 s after entering the game (starter buildings also fire sc:built). Hidden on entry/intro screens. Hook: window.sc9918Goal.status().
 - Output sha 562c8cd7e5c6408491a746f1a9d8eb8a105da925608551b46b712bef17af29ee. Tested headless (popup at ~25 s, goal sequence, no page errors). Not tested with ?intro=1 (no intro code touched).
 - Next ideas: green valleys in the southern map (needs art), culture buildings/music, ruler portrait in keep panel, Against computer / Online (coming soon) buttons. War and online stay postponed by owner.
+
+## 0.99.19 (build09919.py, base 0.99.18)
+- Audit of all 6 cities (window.scRTSNodes): home 20 tree/14 stone/7 gold, brookstead 20/12/5 were fine; briar-4, briar-3 had 5/2/2, stormhaven-2 4/2/2, saffron-3 2 trees/2/2. Owner rule: no city may lack any of the 3 basics (wood/stone/gold); amounts may vary by map.
+- Fix: after the 'kept' filter in the city start, top-up to min tree 10, stone 6, gold 4 by cloning around existing same-type nodes (ring 36-116 px, 60-250 px from keep, spacing checks). Result: all 6 cities >= 10/6/4.
+- Goal banner 4th step 'Gather 20 stone' (cumulative gains of #resStone from baseline; hook window.sc9919Feed(v)).
+- Portraits: waiting for a Leonardo image of the 6 rulers (owner to supply). Output sha 075af6085be4d82b813068409434afc96d38571253b37480115e70443c0a3ea2.
