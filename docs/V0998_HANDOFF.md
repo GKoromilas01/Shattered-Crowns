@@ -126,3 +126,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - NEW: idle workers auto-join the nearest unfinished foundation (max 4 per site), checked every ~1 s in scConstructionTick.
 - Test (direct ticks): 3 workers, 1 gathering -> 2 assigned at placement; when the gatherer became idle it joined (3). Version string 0.99.25 set by hand after build (build script outputs 0.99.23).
 - Open: gather-speed meaning of "all resources" unclarified; Armory Meshy model; advisors/generals; Academy.
+
+## 0.99.26 — Advisor hire in the Armory
+- Armory panel: "Hire Advisor" (150 gold, 20 game-s, max 1 per city) -> +25% construction speed (multiplier in scConstructionTick). Persisted in localStorage `sc9926-adv:<cityId>`. New goal 'hire'.
+- Test via direct ticks: hire pays 150, after 25 s window.scAdvisorHired true, panel shows "Advisor hired". No JS errors.
+- BLOCKER: sandbox cannot reach api.meshy.ai (proxy 403, no key). Armory Meshy 3D model needs owner to generate in Meshy and attach GLB (or a network allowlist for api.meshy.ai + key). Proverb cards need Leonardo (owner) too.
+- Next: Spy, Generals (Academy), ships movement/graphics phase 1, more proverb cards, culture castles.

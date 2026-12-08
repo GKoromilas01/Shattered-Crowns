@@ -91,9 +91,15 @@ rep("([0,1,1.6,2.1,2.5][Math.min(4,workers.length)])*dt","([0,1,2,3,4][Math.min(
 rep("progress:0,required:scConstructionTimes[type],","progress:0,required:Math.round(scConstructionTimes[type]*5/3),")
 rep("scConstructionSites.push(site);if(!scConstructionAssign(site.id))","scConstructionSites.push(site);if(!selected.some(u=>u.team===0&&u.type==='worker'&&alive(u))){const pool=units.filter(u=>u.team===0&&u.type==='worker'&&alive(u)&&!u.order).sort((a,b)=>dist(a,site)-dist(b,site)).slice(0,4);if(pool.length)selected=pool;}if(!scConstructionAssign(site.id))")
 rep("function scConstructionTick(dt){\n","function scConstructionTick(dt){\n window.__scAT=(window.__scAT||0)+dt;if(window.__scAT>1&&scConstructionSites.length){window.__scAT=0;for(const u of units){if(u.team!==0||u.type!=='worker'||!alive(u)||u.order)continue;const open=scConstructionSites.filter(s=>units.filter(w=>w.order?.type==='build'&&w.order.target===s).length<4).sort((a,b)=>dist(a,u)-dist(b,u))[0];if(open){u.order={type:'build',target:open};u.target=null}}}\n")
+
+rep(r"""([0,1,2,3,4][Math.min(4,workers.length)])*dt""",r"""([0,1,2,3,4][Math.min(4,workers.length)])*dt*(window.scAdvisorHired?1.25:1)""")
+rep("function scConstructionTick(dt){\n",r"""function scConstructionTick(dt){
+ if(window.__advCity!==scCityIdentity){window.__advCity=scCityIdentity;window.__advHire=0;try{window.scAdvisorHired=localStorage.getItem('sc9926-adv:'+scCityIdentity)==='1'}catch(_){window.scAdvisorHired=false}}
+ if(window.__advHire>0){window.__advHire-=dt;if(window.__advHire<=0){window.__advHire=0;window.scAdvisorHired=true;try{localStorage.setItem('sc9926-adv:'+scCityIdentity,'1')}catch(_){}msg('Your Advisor has arrived: buildings now go up 25% faster.');window.dispatchEvent(new Event('sc9926-hire'));try{window.scBuildingMenus&&window.scBuildingMenus.render(true)}catch(_){}}}
+""")
 # ---- goals: two more checks ----
-rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1},{t:'Place any building: idle workers come to build it by themselves',k:'crew',n:1}];")
-rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});window.addEventListener('sc9924-crew',()=>{cnt.crew++;if(based)adv()});")
+rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1},{t:'Place any building: idle workers come to build it by themselves',k:'crew',n:1},{t:'Click the Armory, then hire an Advisor (+25% build speed)',k:'hire',n:1}];")
+rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0,crew:0,hire:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});window.addEventListener('sc9924-crew',()=>{cnt.crew++;if(based)adv()});window.addEventListener('sc9926-hire',()=>{cnt.hire++;if(based)adv()});")
 
 # ---- Armory panel + free-count label ----
 js=r"""
@@ -117,6 +123,11 @@ window.addEventListener('sc-city-started',()=>{window.scFreeMil=3});
 })();</script>
 """
 rep("</body>",js+"</body>")
+rep("function menu(b){",r"""function advHtml(){if(window.scAdvisorHired)return `<div class="lock" style="opacity:1">🧭 Advisor hired · buildings +25% faster</div>`;if(window.__advHire>0)return `<div class="lock" style="opacity:1">🧭 Advisor arriving…</div>`;const r=W().res();return `<button id="sc9926Hire"${r.gold>=150?'':' disabled'}>🧭 Hire Advisor · 150 gold · +25% build speed · 20 s</button>`}
+function menu(b){""")
+rep("""+'<div class="lock">🧭 Advisor — coming later</div>""","+advHtml()+'")
+rep("bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))",r"""bind:h=>{const hb=h.querySelector('#sc9926Hire');if(hb)hb.onclick=()=>{if(window.scAdvisorHired||window.__advHire>0)return;if(!W().pay({gold:150}))return;window.__advHire=20;window.scBuildingMenus.render(true)};for(const bt of h.querySelectorAll('button[data-t]'))""")
+
 # soldiers/archers must not be selectable building labels etc: nothing else
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
