@@ -41,3 +41,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Mitigation (unverified on his PC): #sc73Gl canvas opacity 0 until ground textures loaded AND intro finished AND >150 frames AND >2.5 s since (failsafe 8 s), then .7 s fade. Retriggers on sc-city-started/restored. Shadow-intensity ramp from 0.99.15 kept.
 - If glitch persists: ask owner for phone video; next idea = renderer.initTexture() on all model textures + renderer.compile() during intro.
 - Worker belt bigger (torus 3.4/1.15) with emissive. Owner: music OK in 0.99.15; war postponed ("later"), Online mode design deferred.
+
+## 0.99.17 (2026-12-08)
+- Owner furious: 0.99.16 veil left 2-3 s of dark UI-with-empty-scene. Now: full-screen black overlay "Loading game…" with moving bar (#sc9917Load, z-index 100000) from sc-city-started/restored until #sc73Gl.__shown===true (failsafe 9 s), hidden while intro film plays. Veil conditions shortened (ready textures, >90 frames, >1.2 s, failsafe 6 s) and no longer re-waits after intro; frames render under the intro. renderer.initTexture + renderer.compile pre-warm at frames 5 and 40.
+- "Year 765" badge = old governance real-time calendar (localStorage key sc_calendar_v110, shared across all file:// previews, season=week by default but owner's stored duration was short). Removed key at every page load (script right after <head>). Calendar is cosmetic, independent of sim clock.
+- Black-model/texture glitch root cause still unconfirmed on owner's GPU. Do not claim fixed until owner confirms.
