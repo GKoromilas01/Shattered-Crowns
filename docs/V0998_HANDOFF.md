@@ -83,3 +83,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.21 re-issue 2 — sha 4af5b2c1d92f4158218d77e61832efb125ecc8b6da087784463cb65f26b830c3
 - The selection screen is a modal <dialog id=scKingdomPanel>: everything outside it is inert, so the tale modal must be appended INSIDE the open dialog (no popover) with inline display:flex/visibility:visible !important; outside a dialog it uses popover=manual. Close button verified. Known quirk: Esc closes the whole selection dialog (page's own handler fires first); Close button is the intended way.
+
+## 0.99.22 (build09922.py, base 0.99.21) — sha 75d9cd3f07f9b95289931599ba46c4c4ac7f1d4a294dc2c394d49ee8943443a8
+- Owner wants version checks delivered as the on-screen GOALS (not Advisor Tester). Goals now: read ruler tale, 2 houses, farm, road, gather 20 stone, well, market. Banner top follows #sc73Gl top (header height varies).
+- #sc65Banner (old 3-banner picker in keep menu) hidden via CSS; culture flag is the banner.
+- Music: setMusicStyle reset playlistIndex=0 and scPickNext was sequential, so only host/byzantine/celtic ever played. Now random start + shuffle bag over all 21 tracks (verified 21 distinct in 45 nexts). Owner will split music by culture later when more tracks exist.
+- ARMORY (owner decisions pending design agreement): new building type 'armory' needs ~25 touch points (quickDock button, civicCosts, scConstructionTimes/Radii, addBuilding hp/radius, paint tables, buildingTypes list, scBuildingMenus.register, 3D model mapping, train queue spawn at armory). Plan: soldiers/archers trained only at Armory after a starting allowance of 3; later advisors/spies/queens/generals and Academy.
