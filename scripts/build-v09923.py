@@ -56,6 +56,16 @@ rep('"chapel": {\n    "video": "chapel",','"armory": {\n    "video": "armory",\n
 rep("if(!['school','chapel','theater','shipyard','monastery'].includes(type))return;","if(!['school','chapel','theater','shipyard','monastery','armory'].includes(type))return;if(type==='armory'&&!window.sc47Video?.armory)return;")
 
 rep('"theater":"media/video/theater.webm",','"theater":"media/video/theater.webm","armory":"media/video/armory.webm",')
+
+# ---- tale goal: clearer text + the goal pill itself opens the tale when clicked ----
+rep("Click your ruler\\u2019s name (bottom left) to read his tale","Click your Keep, then your ruler\\u2019s name (bottom left) to read his tale")
+rep("const el=document.createElement('div');el.id='sc9918Goal';document.body.append(el);","const el=document.createElement('div');el.id='sc9918Goal';document.body.append(el);el.addEventListener('click',()=>{if(goals[gi]&&goals[gi].k==='tale'){try{window.sc9920Tale(window.scCampaign.status().originId)}catch(_){}}});")
+rep("if(el.__h!==h){el.innerHTML=h;el.__h=h}el.style.display='block';","if(el.__h!==h){el.innerHTML=h;el.__h=h}el.style.display='block';{const tl=goals[gi]&&goals[gi].k==='tale';el.style.pointerEvents=tl?'auto':'none';el.style.cursor=tl?'pointer':'default'}")
+
+# ---- Construction cards: cost line + icon for the Armory (cost tables are keyed by label in 6 scripts) ----
+rep("Theater:[80,90,25],","Theater:[80,90,25],Armory:[100,80,40],",6)
+rep("Theater:'theater',School:'school',Chapel:'chapel'","Theater:'theater',School:'school',Armory:'armory',Chapel:'chapel'")
+rep("if(key==='school'){const k=size/80;","if(key==='armory'){const k=size/80;g.translate(size/2,size*.78);g.scale(k*1.15,k*1.15);armoryArt(g,0,0);return true;}if(key==='school'){const k=size/80;")
 # ---- goals: two more checks ----
 rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1}];")
 rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});")
