@@ -35,3 +35,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Intro music: owner opens file:// so nativeFileMusic path; fileEl.volume used smoothed music gain (.32 for non-playlist styles -> 1.2), causing quiet start. Now constant 1.2 while file track plays. UNVERIFIED by ear.
 - Start-screen banner (#scStartBanner) replaced by culture flag image.
 - Owner praised flags/colours. King image idea: advised against for now (card already has camp art + flag).
+
+## 0.99.16 (2026-12-08)
+- Owner screenshot of glitch (persisted in 0.99.15): all GLB models (trees, keep) BLACK, terrain without grass texture, a lighter rectangle at top-left; i.e. likely terrain/model textures (async-decoded images, U.tG/tR/tD via texIn) not yet uploaded -> WebGL samples incomplete textures as black, plus shadow map allocation on his GPU. Headless cannot reproduce (swiftshader loads instantly).
+- Mitigation (unverified on his PC): #sc73Gl canvas opacity 0 until ground textures loaded AND intro finished AND >150 frames AND >2.5 s since (failsafe 8 s), then .7 s fade. Retriggers on sc-city-started/restored. Shadow-intensity ramp from 0.99.15 kept.
+- If glitch persists: ask owner for phone video; next idea = renderer.initTexture() on all model textures + renderer.compile() during intro.
+- Worker belt bigger (torus 3.4/1.15) with emissive. Owner: music OK in 0.99.15; war postponed ("later"), Online mode design deferred.
