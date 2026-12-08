@@ -109,3 +109,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Start menu: New Game (one click) / Continue previous game (latest save) / Load saved game (file picker, same codec as Save & resume).
 - Advisor: only the "New player" advisor remains (Tester option removed, scAdvisorMode forced to 'player'). On/off lives in-game: checkbox "Open the Advisor when I start a new game" next to the advisor panel (localStorage shattered-crowns-advisor-on-v1).
 - Headless test /tmp/t9941.py: 3 buttons, culture dialog opens, no dialogs/errors. Full screen button untouched.
+
+## 0.99.24 — builders time-left readout
+- Measured with direct ticks (not real time; headless runs ~0.01x speed): 1 builder 4.5 progress/5s, 2 builders 7.2-8.1 (1.6x), 3 builders ~2.1x, cap 4 builders (2.5x). House needs 36 progress. So the engine DOES scale; owner's impression of equal speed is likely because only 1-2 workers were actually assigned (selection) or travel time dominates.
+- Added: assign message and Worksites panel show "about Ns left (more builders = faster, up to 4)". Version string 0.99.24. Same patch script (build-v09923.py, ends with the 0.99.24 reps; bump string done by hand after build).
+- Still open: Armory 3D Meshy model, advisors/spies/generals, Academy, culture castles, more proverb cards/films.

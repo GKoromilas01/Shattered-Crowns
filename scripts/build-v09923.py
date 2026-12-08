@@ -82,6 +82,11 @@ setInterval(()=>{try{const sel=document.getElementById('advisorMode');if(!sel)re
 })();</script>
 '''
 rep("</body>",js2+"</body>")
+
+# ---- 0.99.24: builders time-left readout (verified: speed scales 1.0/1.6/2.1/2.5 with 1-4 builders) ----
+rep("'% complete · '+site.active+' active / '+site.assigned+' assigned builders. '","'% complete · '+site.active+' active / '+site.assigned+' assigned builders'+(site.active?' (about '+Math.ceil((site.required-site.progress)/[0,1,1.6,2.1,2.5][Math.min(4,site.active)])+'s left; more builders = faster, up to 4). ':'. ')")
+rep("workers.length+' worker(s) assigned to '+site.type+'. They stop gathering while building.'","workers.length+' worker(s) assigned to '+site.type+'. About '+Math.ceil(Math.max(0,site.required-site.progress)/[0,1,1.6,2.1,2.5][Math.min(4,workers.length)])+'s once they arrive (up to 4 builders speed it up). They stop gathering while building.'")
+rep("v0.99.23","v0.99.24") if False else None
 # ---- goals: two more checks ----
 rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1}];")
 rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});")
