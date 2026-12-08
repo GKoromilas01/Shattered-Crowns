@@ -43,10 +43,10 @@ rep("BUILD.chapel = P =>","BUILD.armory = P => { P.add(MAT.stone, boxG(9, 3.2, 6
 rep("loadingyard: 'granary', shipyard: 'dock' };","loadingyard: 'granary', shipyard: 'dock', armory: 'armory' };")
 rep("school: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };","school: 66, armory: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };")
 # ---- help text in the inspector ----
-rep("school:'Schoolhouse: a resident adult","armory:'Armory: trains soldiers and archers. The Keep trains only the first 3; every further soldier or archer needs an Armory. Advisors and spies will come here later.',school:'Schoolhouse: a resident adult")
+rep("school:'Schoolhouse: a resident adult","armory:'Armory: trains soldiers and archers. Every soldier and archer is trained here; the Keep no longer trains them. Advisors and spies come later.',school:'Schoolhouse: a resident adult")
 # ---- Keep: 3 free soldiers/archers, then an Armory is required ----
 rep("function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30]}[type];","window.scMilInfo=()=>({free:window.scFreeMil??3,armories:buildings.filter(b=>b.team===0&&b.type==='armory'&&alive(b)).length});function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30]}[type];")
-rep("return msg('Not enough resources.');let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];","return msg('Not enough resources.');if((type==='soldier'||type==='archer')&&!buildings.some(b=>b.team===0&&b.type==='armory'&&alive(b))){window.scFreeMil=window.scFreeMil??3;if(window.scFreeMil<=0)return msg('The Keep trains only 3 soldiers or archers. Build an Armory to train more.');window.scFreeMil--;}let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];")
+rep("return msg('Not enough resources.');let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];","return msg('Not enough resources.');if((type==='soldier'||type==='archer')&&!window.__armoryTrain){return msg(buildings.some(b=>b.team===0&&b.type==='armory'&&alive(b))?'Soldiers and archers are trained in the Armory. Click it.':'Soldiers and archers are trained in the Armory. Build one first.');}let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];")
 # new recruits appear at the Armory when one exists
 rep("let k=buildings.find(b=>b.team===0&&b.type==='keep');if(k)addUnit(0,trainQueue.shift(),k.x+60+Math.random()*25,k.y-40+Math.random()*80);else trainQueue=[];","let k=buildings.find(b=>b.team===0&&b.type==='keep'),ar=(trainQueue[0]==='soldier'||trainQueue[0]==='archer')?buildings.find(b=>b.team===0&&b.type==='armory'&&alive(b)):null;if(ar)addUnit(0,trainQueue.shift(),ar.x+10+Math.random()*30,ar.y+34+Math.random()*16);else if(k)addUnit(0,trainQueue.shift(),k.x+60+Math.random()*25,k.y-40+Math.random()*80);else trainQueue=[];")
 
@@ -114,7 +114,7 @@ function menu(b){
    +'<button data-t="soldier"'+(can(80,0)?'':' disabled')+'>⚔ Soldier · 80 gold · 18 s'+(n('soldier')?'  (queued '+n('soldier')+')':'')+'</button>'
    +'<button data-t="archer"'+(can(100,30)?'':' disabled')+'>🏹 Archer · 100 gold, 30 wood · 24 s'+(n('archer')?'  (queued '+n('archer')+')':'')+'</button>'
    +'<div class="lock">🧭 Advisor — coming later</div><div class="lock">🕵 Spy — coming later</div><div class="lock">🎓 Generals — Academy, later</div></div>',
-   bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))bt.onclick=()=>{const before=(window.sc63Training.snapshot().queue||[]).length;document.getElementById(bt.dataset.t).click();const after=(window.sc63Training.snapshot().queue||[]).length;if(after>before)window.dispatchEvent(new Event('sc9923-train'));window.scBuildingMenus.render(true)}}};
+   bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))bt.onclick=()=>{const before=(window.sc63Training.snapshot().queue||[]).length;window.__armoryTrain=true;try{document.getElementById(bt.dataset.t).click()}finally{window.__armoryTrain=false}const after=(window.sc63Training.snapshot().queue||[]).length;if(after>before)window.dispatchEvent(new Event('sc9923-train'));window.scBuildingMenus.render(true)}}};
 }
 window.scBuildingMenus.register('armory',menu);
 // small label next to the Keep's soldier/archer buttons
@@ -128,6 +128,8 @@ function menu(b){""")
 rep("""+'<div class="lock">🧭 Advisor — coming later</div>""","+advHtml()+'")
 rep("bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))",r"""bind:h=>{const hb=h.querySelector('#sc9926Hire');if(hb)hb.onclick=()=>{if(window.scAdvisorHired||window.__advHire>0)return;if(!W().pay({gold:150}))return;window.__advHire=20;window.scBuildingMenus.render(true)};for(const bt of h.querySelectorAll('button[data-t]'))""")
 
+rep("b.required!==scConstructionTimes[b.type])fail();","b.required!==scConstructionTimes[b.type]&&b.required!==Math.round(scConstructionTimes[b.type]*5/3))fail();")
+rep("</body>",'<style id="sc9927Style">#sc140Commands button[data-sc31=soldier],#sc140Commands button[data-sc31=archer]{display:none!important}</style></body>')
 # soldiers/archers must not be selectable building labels etc: nothing else
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())

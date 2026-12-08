@@ -132,3 +132,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Test via direct ticks: hire pays 150, after 25 s window.scAdvisorHired true, panel shows "Advisor hired". No JS errors.
 - BLOCKER: sandbox cannot reach api.meshy.ai (proxy 403, no key). Armory Meshy 3D model needs owner to generate in Meshy and attach GLB (or a network allowlist for api.meshy.ai + key). Proverb cards need Leonardo (owner) too.
 - Next: Spy, Generals (Academy), ships movement/graphics phase 1, more proverb cards, culture castles.
+
+## 0.99.27 — save fix, Armory-only army, slower film
+- BUG (owner screenshot "Autosave failed… invalid or unsupported city data"): scPrepareCity required b.required===scConstructionTimes[type]; my x5/3 build-time change broke it. Validator now accepts old or round(x5/3).
+- Keep no longer trains soldiers/archers (tiles hidden via CSS in #sc140Commands; spawn() blocked unless window.__armoryTrain set by Armory panel). 3 starting units remain. Owner idea: Keep later gets Advisors/Spies; Advisor currently hired in Armory.
+- Armory film slowed 2x with ffmpeg (setpts=2*PTS, minterpolate blend, vp9 crf33): assets/videos/armory.webm now 10.2 s.
+- Test: save() ok with armory+house sites, Keep soldier click spends 0, Armory queues soldier, Keep tiles display none.
