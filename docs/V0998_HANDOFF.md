@@ -49,3 +49,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - A separate black "Loading game" overlay was tried and dropped (z-index below game UI; redundant).
 - "Year 765" badge = old governance real-time calendar (localStorage sc_calendar_v110, shared across file:// previews). Key removed on every load via script right after <head>.
 - Not yet confirmed on owner PC. Do not claim fixed.
+
+## 0.99.18 (build09918.py, base 0.99.17 sha 24fdb08a…)
+- Farm popup icons: Leonardo image assets/farm-icons/farm_icons_source.jpg (Lucid Origin), background keyed out -> 128px transparent PNG data URIs (icon_wheat/corn/animals.png).
+- Farm popup is delayed: a farm is first asked about 30 s after it is first seen (window.__scFarmSeen), then every 90 s as before.
+- First-goal banner #sc9918Goal: goals house x2, farm, road, counted from baseline taken 6 s after entering the game (starter buildings also fire sc:built). Hidden on entry/intro screens. Hook: window.sc9918Goal.status().
+- Output sha 562c8cd7e5c6408491a746f1a9d8eb8a105da925608551b46b712bef17af29ee. Tested headless (popup at ~25 s, goal sequence, no page errors). Not tested with ?intro=1 (no intro code touched).
+- Next ideas: green valleys in the southern map (needs art), culture buildings/music, ruler portrait in keep panel, Against computer / Online (coming soon) buttons. War and online stay postponed by owner.
