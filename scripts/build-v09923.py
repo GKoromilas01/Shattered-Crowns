@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""0.99.23: Armory (build menu, cost, placement, 2D+3D art, own panel that trains soldiers/archers). Keep trains only 3 free. argv: in out"""
+import sys
+s=open(sys.argv[1],encoding='utf8').read()
+def rep(old,new,n=1):
+    global s
+    assert s.count(old)==n,(s.count(old),old[:80]); s=s.replace(old,new)
+rep("window.scGameVersion='0.99.22'","window.scGameVersion='0.99.23'")
+
+# ---- build menu entries (quick dock + palette) ----
+rep('<button data-action="school" title="90 wood, 60 gold, 30 stone">🎓 School</button>','<button data-action="school" title="90 wood, 60 gold, 30 stone">🎓 School</button><button data-action="armory" title="100 wood, 80 gold, 40 stone. Trains soldiers and archers">⚔ Armory</button>')
+rep("['🎓','School','school'],","['🎓','School','school'],['⚔️','Armory','armory'],")
+# ---- cost / time / radius / placement ----
+rep("plaza:{stone:25,gold:35}};","plaza:{stone:25,gold:35},armory:{wood:100,gold:80,stone:40}};")
+rep("school:60,chapel:60,clinic:60,tower:45","school:60,armory:60,chapel:60,clinic:60,tower:45")
+rep("school:24,chapel:24","school:24,armory:26,chapel:24")
+rep("'theater','school','chapel', 'workshop','shipyard'].includes(mode)","'theater','school','armory','chapel', 'workshop','shipyard'].includes(mode)")
+rep("'theater','school','chapel','workshop','shipyard'].includes(mode)&&wallPointer","'theater','school','armory','chapel','workshop','shipyard'].includes(mode)&&wallPointer")
+rep("'theater','school','chapel','workshop'].includes(mode)&&wallPointer","'theater','school','armory','chapel','workshop'].includes(mode)&&wallPointer")
+rep("'bakery','theater','school','chapel','clinic','garden','plaza','tower'","'bakery','theater','school','armory','chapel','clinic','garden','plaza','tower'")
+rep("school:[66,54]","school:[66,54],armory:[66,54]",2)
+rep("school:66,chapel:62","school:66,armory:66,chapel:62",2)
+# ---- 2D art ----
+rep("'bakery','theater','school'].includes(b.type))continue;let x=b.x,y=b.y;","'bakery','theater','school','armory'].includes(b.type))continue;let x=b.x,y=b.y;")
+rep("if(['garden','plaza','clinic','granary','bakery','theater','school'].includes(b.type)){","if(['garden','plaza','clinic','granary','bakery','theater','school','armory'].includes(b.type)){")
+rep("}else if(b.type==='school'){\n  // Schoolhouse","""}else if(b.type==='armory'){
+  // Armory: stone base, timber hall, dark slate roof, red shields by the door, spears and a pennant.
+  ctx.fillStyle='#7d7a6e';ctx.fillRect(x-25,y-4,50,16);
+  ctx.fillStyle='#a8895c';ctx.fillRect(x-23,y-15,46,11);
+  ctx.fillStyle='#3d3226';ctx.fillRect(x-24,y-16,48,2);
+  ctx.fillStyle='#4f4650';ctx.beginPath();ctx.moveTo(x-29,y-15);ctx.lineTo(x,y-31);ctx.lineTo(x+29,y-15);ctx.fill();
+  ctx.fillStyle='#2d241b';ctx.fillRect(x-4,y-9,8,13);
+  ctx.fillStyle='#b23a30';ctx.fillRect(x-20,y-12,8,10);ctx.fillRect(x+12,y-12,8,10);
+  ctx.fillStyle='#d9a93c';ctx.fillRect(x-17,y-9,3,4);ctx.fillRect(x+15,y-9,3,4);
+  ctx.strokeStyle='#8a603e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+27,y+9);ctx.lineTo(x+31,y-28);ctx.moveTo(x-27,y+9);ctx.lineTo(x-31,y-24);ctx.stroke();
+  ctx.fillStyle='#b23a30';ctx.beginPath();ctx.moveTo(x+31,y-28);ctx.lineTo(x+40,y-25);ctx.lineTo(x+31,y-21);ctx.fill();
+ }else if(b.type==='school'){
+  // Schoolhouse""")
+rep("}else if(b.type==='school'){if(!(window.sc47Paint","}else if(b.type==='armory'){armoryArt(g,b.x,b.y+8);health(g,b,s,b.y-38,Math.min(60,width));}else if(b.type==='school'){if(!(window.sc47Paint")
+rep("function schoolArt(g,x,y){","function armoryArt(g,x,y){g.save();g.fillStyle='#7d7a6e';g.fillRect(x-25,y-4,50,16);g.fillStyle='#a8895c';g.fillRect(x-23,y-15,46,11);g.fillStyle='#3d3226';g.fillRect(x-24,y-16,48,2);g.fillStyle='#4f4650';g.beginPath();g.moveTo(x-29,y-15);g.lineTo(x,y-31);g.lineTo(x+29,y-15);g.fill();g.fillStyle='#2d241b';g.fillRect(x-4,y-9,8,13);g.fillStyle='#b23a30';g.fillRect(x-20,y-12,8,10);g.fillRect(x+12,y-12,8,10);g.fillStyle='#d9a93c';g.fillRect(x-17,y-9,3,4);g.fillRect(x+15,y-9,3,4);g.strokeStyle='#8a603e';g.lineWidth=2;g.beginPath();g.moveTo(x+27,y+9);g.lineTo(x+31,y-28);g.moveTo(x-27,y+9);g.lineTo(x-31,y-24);g.stroke();g.fillStyle='#b23a30';g.beginPath();g.moveTo(x+31,y-28);g.lineTo(x+40,y-25);g.lineTo(x+31,y-21);g.fill();g.restore();}\nfunction schoolArt(g,x,y){")
+# ---- 3D model (inside the JSON-escaped game3d blob: single line, single quotes, no backslashes) ----
+rep("BUILD.chapel = P =>","BUILD.armory = P => { P.add(MAT.stone, boxG(9, 3.2, 6.5), 0, 1.6, 0); P.add(MAT.wood, boxG(9.4, .4, 6.9), 0, 3.4, 0); P.add(MAT.plaster, boxG(8.6, 1.9, 6.1), 0, 4.55, 0); const r = 2.5; P.add(MAT.tile, roofG(9, 6.5, r, .55), 0, 5.5, 0); P.add(MAT.plaster, gableG(6.5, 9, r), 0, 5.5, 0); P.add(MAT.dark, boxG(1.6, 2.4, .14), 0, 1.2, 3.3); for (const sx of [-1, 1]) { P.add(MAT.red, boxG(1.3, 1.6, .16), sx * 2.9, 2.4, 3.3); P.add(MAT.gold, boxG(.34, .34, .16), sx * 2.9, 2.35, 3.34); P.add(MAT.wood, boxG(.1, 4.2, .1), sx * 4.9, 2.1, 3.6, 0, 1, 1, 1, 0, -sx * .18); P.add(MAT.stone, boxG(.22, .6, .12), sx * 5.4, 4.3, 3.6, 0, 1, 1, 1, 0, -sx * .18); } P.add(MAT.wood, boxG(.08, 3.4, .08), 4.1, 7.6, 0); P.add(MAT.red, boxG(1.3, .8, .04), 4.8, 8.7, 0); return { name: 'Armory', r: 5.5, flag: new Vector3(4.8, 8.7, 0) }; };\\nBUILD.chapel = P =>")
+rep("loadingyard: 'granary', shipyard: 'dock' };","loadingyard: 'granary', shipyard: 'dock', armory: 'armory' };")
+rep("school: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };","school: 66, armory: 66, chapel: 62, workshop: 64, loadingyard: 64, shipyard: 92 };")
+# ---- help text in the inspector ----
+rep("school:'Schoolhouse: a resident adult","armory:'Armory: trains soldiers and archers. The Keep trains only the first 3; every further soldier or archer needs an Armory. Advisors and spies will come here later.',school:'Schoolhouse: a resident adult")
+# ---- Keep: 3 free soldiers/archers, then an Armory is required ----
+rep("function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30]}[type];","window.scMilInfo=()=>({free:window.scFreeMil??3,armories:buildings.filter(b=>b.team===0&&b.type==='armory'&&alive(b)).length});function spawn(type){let cost={worker:[50,0],soldier:[80,0],archer:[100,30]}[type];")
+rep("return msg('Not enough resources.');let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];","return msg('Not enough resources.');if((type==='soldier'||type==='archer')&&!buildings.some(b=>b.team===0&&b.type==='armory'&&alive(b))){window.scFreeMil=window.scFreeMil??3;if(window.scFreeMil<=0)return msg('The Keep trains only 3 soldiers or archers. Build an Armory to train more.');window.scFreeMil--;}let keep=buildings.find(b=>b.team===0&&b.type==='keep');if(!alive(keep))return;gold-=cost[0];")
+# new recruits appear at the Armory when one exists
+rep("let k=buildings.find(b=>b.team===0&&b.type==='keep');if(k)addUnit(0,trainQueue.shift(),k.x+60+Math.random()*25,k.y-40+Math.random()*80);else trainQueue=[];","let k=buildings.find(b=>b.team===0&&b.type==='keep'),ar=(trainQueue[0]==='soldier'||trainQueue[0]==='archer')?buildings.find(b=>b.team===0&&b.type==='armory'&&alive(b)):null;if(ar)addUnit(0,trainQueue.shift(),ar.x+10+Math.random()*30,ar.y+34+Math.random()*16);else if(k)addUnit(0,trainQueue.shift(),k.x+60+Math.random()*25,k.y-40+Math.random()*80);else trainQueue=[];")
+
+
+# ---- first-Armory film hook (video file arrives later; plays only when media/video/armory.webm is registered) ----
+rep('"chapel": {\n    "video": "chapel",','"armory": {\n    "video": "armory",\n    "title": "What We Forge to Keep the Peace",\n    "caption": "Steel kept for peace.",\n    "lines": [\n      "Let steel be forged where honour keeps her watch;",\n      "May every blade defend, and none provoke."\n    ]\n  },\n  "chapel": {\n    "video": "chapel",')
+rep("if(!['school','chapel','theater','shipyard','monastery'].includes(type))return;","if(!['school','chapel','theater','shipyard','monastery','armory'].includes(type))return;if(type==='armory'&&!window.sc47Video?.armory)return;")
+
+rep('"theater":"media/video/theater.webm",','"theater":"media/video/theater.webm","armory":"media/video/armory.webm",')
+# ---- goals: two more checks ----
+rep("{t:'Build a market',k:'market',n:1}];","{t:'Build a market',k:'market',n:1},{t:'Build an Armory (\\u2694 in the build bar)',k:'armory',n:1},{t:'Click the Armory, then train a soldier inside it',k:'train',n:1}];")
+rep("const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0};","const cnt={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0},base={tale:0,house:0,farm:0,road:0,stone:0,well:0,market:0,armory:0,train:0};window.addEventListener('sc9923-train',()=>{cnt.train++;if(based)adv()});")
+
+# ---- Armory panel + free-count label ----
+js=r"""
+<style id="sc9923Style">#sc9923Free{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;background:rgba(20,40,32,.8);border:1px solid #d9c27a;color:#f3e6b0;font:600 11px system-ui}#sc9923Menu button{width:100%;text-align:left;margin:3px 0!important;padding:6px 8px!important;font:600 13px system-ui!important}#sc9923Menu .lock{opacity:.5;margin:4px 0;font:12px system-ui}</style>
+<script id="sc9923Script">(function(){
+const W=()=>window.sc66World;
+function mil(){return window.scMilInfo?window.scMilInfo():{free:3,armories:0}}
+function menu(b){
+  const q=(window.sc63Training&&window.sc63Training.snapshot().queue)||[],r=W().res(),n=(a)=>q.filter(x=>x===a).length;
+  const can=(g,w)=>r.gold>=g&&r.wood>=w;
+  return {html:'<div id="sc9923Menu"><b>⚔ Armory · train your army</b>'
+   +'<button data-t="soldier"'+(can(80,0)?'':' disabled')+'>⚔ Soldier · 80 gold · 18 s'+(n('soldier')?'  (queued '+n('soldier')+')':'')+'</button>'
+   +'<button data-t="archer"'+(can(100,30)?'':' disabled')+'>🏹 Archer · 100 gold, 30 wood · 24 s'+(n('archer')?'  (queued '+n('archer')+')':'')+'</button>'
+   +'<div class="lock">🧭 Advisor — coming later</div><div class="lock">🕵 Spy — coming later</div><div class="lock">🎓 Generals — Academy, later</div></div>',
+   bind:h=>{for(const bt of h.querySelectorAll('button[data-t]'))bt.onclick=()=>{const before=(window.sc63Training.snapshot().queue||[]).length;document.getElementById(bt.dataset.t).click();const after=(window.sc63Training.snapshot().queue||[]).length;if(after>before)window.dispatchEvent(new Event('sc9923-train'));window.scBuildingMenus.render(true)}}};
+}
+window.scBuildingMenus.register('armory',menu);
+// small label next to the Keep's soldier/archer buttons
+setInterval(()=>{try{const a=document.getElementById('archer');if(!a)return;let l=document.getElementById('sc9923Free');if(!l){l=document.createElement('span');l.id='sc9923Free';a.after(l)}const m=mil();const t=m.armories?'Armory: unlimited':'Keep: '+Math.max(0,m.free)+' free left';if(l.textContent!==t)l.textContent=t}catch(_){}},800);
+window.addEventListener('sc-city-started',()=>{window.scFreeMil=3});
+})();</script>
+"""
+rep("</body>",js+"</body>")
+# soldiers/archers must not be selectable building labels etc: nothing else
+open(sys.argv[2],'w',encoding='utf8').write(s)
+import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
