@@ -149,3 +149,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 ### 0.99.28 r2 — Scout feedback fix (owner: "Scout does nothing, no click sound")
 - Cause: the Scout tile had no click-sound/affordability wiring, and the 'Not enough resources' / 'queued' messages only went to #status (not visible). Owner had ~53-77 gold (Scout 60).
 - Fix: sound handler regex now /Worker|Scout/; sc31 'scout' for affordability colour; new window.scToast (bottom-centre toast) used by spawn() for queued / not enough resources.
+
+## 0.99.29 — Η Άγνωστη Γη
+- Dark map: only Scout reveals fog; workers don't. Resources in dark are gated until found.
+- ~90 gather nodes seeded deterministically (cityId hash) on far land (x100–2300, y120–690) once per city; old saves get them too. Node objects keep strict keys (found-state in WeakSet, not on node).
+- Scout discovery reward (gold + toast), minimap fog overlay, goal "explore".
+- Checked headless: seeding 22→~90, save ok, resume ok, no page errors. Map size unchanged.
+- Next: 0.99.30 naval exploration + first overseas kingdom.
