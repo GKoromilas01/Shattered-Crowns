@@ -114,3 +114,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Measured with direct ticks (not real time; headless runs ~0.01x speed): 1 builder 4.5 progress/5s, 2 builders 7.2-8.1 (1.6x), 3 builders ~2.1x, cap 4 builders (2.5x). House needs 36 progress. So the engine DOES scale; owner's impression of equal speed is likely because only 1-2 workers were actually assigned (selection) or travel time dominates.
 - Added: assign message and Worksites panel show "about Ns left (more builders = faster, up to 4)". Version string 0.99.24. Same patch script (build-v09923.py, ends with the 0.99.24 reps; bump string done by hand after build).
 - Still open: Armory 3D Meshy model, advisors/spies/generals, Academy, culture castles, more proverb cards/films.
+
+## 0.99.24 (final) — "The Builders"
+- Owner request: linear build speed, house 60s/1 worker, 30s/2, 15s/4, all buildings. Done: rate [0,1,2,3,4], required = old time ×5/3 (scStartConstruction). Verified by ticks: 1 worker 9.5/10s, 2 workers 19/10s, 3 workers 28.6/10s (60 needed).
+- NEW: auto-crew — placing a building with no worker selected sends the 4 nearest non-building workers. Goal added. Time-left readout kept.
+- Gathering rates NOT changed (owner said "all resources" — clarify whether he meant gather speed; ask).
+- Existing saved foundations keep old required time.
