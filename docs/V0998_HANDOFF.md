@@ -1,0 +1,6 @@
+# 0.99.8 - culture colours on the six-homelands screen
+Built by Claude on 2026-12-08 as a small patch of the EXACT accepted owner 0.99.7 (HTML sha256 34e197c2ee505207d272dd8369eb63590cdd766f6b7c2cfd559aed1f9c381a3c). Output sha256 fbd8494767a1b70fe0f0484246333b5d5161a2fe942a832b57e20e12e8739117.
+- Change: Romans red, Celts green, Arabs gold, Vikings blue, Greeks teal, Chinese rose on the selection card, village glow and Begin button. Reproduce: `python3 scripts/build-v0998.py <0.99.7 index.html> <out index.html>`.
+- Tested in headless Chromium: version 0.99.8, all six selections set the right colour, no page errors, screenshot checked (Vikings). NOT run through the full CI or the long save/road/audio/3D tests. Owner ZIP: Shattered_Crowns_0.99.8_Preview.zip.
+- Owner decision: continue on the Codex 0.99.x line. My older 0.93 line (rocks, mining effects, branch work/v073-3d, PR #97) is NOT merged into 0.99.x; PR #97 CI timed out (see private ATLAS-HANDOFF section 9). Decide with the owner whether to port the 0.93 rocks/effects.
+- Not done (needs art/credits, owner has not supplied): green valleys in the snowy south of the map; farm-window icons (wait for Leonardo wheat image); culture-specific buildings and music.
