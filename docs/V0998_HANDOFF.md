@@ -202,3 +202,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - Owner: workers at the keep door could not be selected (clicking them opened the keep/ruler instead). Cause: my 0.99.31 rule `if(u&&dist(u,p)>22&&building within b.radius)u=null` (wrong hypothesis for the keep-click bug; real cause was the Construction-menu guard fixed in r2). Rule removed. Keep pick radius now 100 (was 130 in r5, 66 originally).
 - Could NOT verify by headless click test (click grid hit nothing because the camera/screen mapping differs); needs owner confirmation.
 - LESSON: don't change unit/building pick logic without a real-click test that selects a worker at the door.
+
+## 0.99.31 r7 — selection fixes (root causes)
+- The two selection paths: (a) legacy 2D `locate()`+pointerup handler in sc140UI (uses 2D canvas coords, garbage in 3D) — neutralised (`const hit=null`); (b) `sc150SelectionSync` sync() for 'sc-selection-changed' — keep branch called showKeep() without force, which returns early when menu==='build' (state after selecting a worker). Now showKeep(true). Reproduced state headless (menu=build) and verified Royal Keep appears.
+- Owner request: big right "Selected building" panel (#scCityInspection: taxes, First Winter, etc.) no longer opens by itself (CSS display none); "Details" button (bottom right) toggles class sc9931Open. Tax controls live there, so they are one click away.
+- Pick radius for keep: 100. u=null rule removed (r6).

@@ -216,6 +216,11 @@ rep("</body>",'<script id="sc9931Hide">(function(){const hide=()=>{const c=docum
 
 rep("dist(b,p)<Math.max(62,b.radius+28)||(b.type==='farm'","dist(b,p)<((b.type==='keep'||b.type==='fortress')?100:Math.max(62,b.radius+28))||(b.type==='farm'",1)
 
+rep("const hit=locate(e);if(hit?.kind==='building')showBuilding(hit.item);else if(hit?.kind==='unit'){selected=hit.item;hit.item.type==='worker'?showWorker():showMilitary();}","const hit=null;",1)
+rep("if(building.type==='keep'||building.type==='fortress')ui.showKeep();\n   else {ui.showConstruction();","if(building.type==='keep'||building.type==='fortress')ui.showKeep(true);\n   else {ui.showConstruction();",1)
+
+rep("</body>",'<style id="sc9931PanelStyle">#scCityInspection{display:none!important}#scCityInspection.sc9931Open{display:block!important}</style><script id="sc9931Panel">(function(){const b=document.createElement("button");b.id="sc9931Details";b.textContent="\\u2139 Details";b.style.cssText="position:fixed;right:14px;bottom:100px;z-index:60;display:none;padding:6px 12px;border-radius:10px;border:1px solid #a07250;background:#1f3b36;color:#f1e6c8;font:600 13px system-ui,sans-serif;cursor:pointer";document.body.appendChild(b);b.onclick=()=>{const p=document.getElementById("scCityInspection");if(p)p.classList.toggle("sc9931Open")};let last=null;setInterval(()=>{try{const ib=window.scRTSInspectedBuilding;const id=ib&&ib.id;if(id!==last){last=id;const p=document.getElementById("scCityInspection");if(p)p.classList.remove("sc9931Open")}b.style.display=ib&&!document.getElementById("sc47Intro")?.offsetParent?"block":"none"}catch(_){}},300)})()</script></body>',1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
