@@ -233,3 +233,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 ## 0.99.34
 - Aldmark island group hidden (isl.visible=false) until window.__kingSeen (set when scout/ship explores KX,KY or on load if saved). Verified headless. Owner asked: not in the sea at the start; if shown, show on land (open: still an island once visible).
 - NEXT PROPOSAL (owner to agree): second rival kingdom on land + Spy; scout-arrives-at-Aldmark film (owner generates in Leonardo, same style).
+
+## 2026-12-09 Armory model plan
+- Armory is still a code-built placeholder (BUILD.armory); building/ship GLBs in assets/v073/glb are NOT loaded by the 3D engine (only people GLBs), so a static-GLB loader is needed. Owner generating a neutral Armory concept in Leonardo; culture variants planned in docs/ARMORY_CULTURE_PROMPTS.md (pilot Vikings+Arabs after the neutral one passes). Style rule: keep existing style/palette.
