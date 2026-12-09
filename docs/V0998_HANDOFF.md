@@ -207,3 +207,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - The two selection paths: (a) legacy 2D `locate()`+pointerup handler in sc140UI (uses 2D canvas coords, garbage in 3D) — neutralised (`const hit=null`); (b) `sc150SelectionSync` sync() for 'sc-selection-changed' — keep branch called showKeep() without force, which returns early when menu==='build' (state after selecting a worker). Now showKeep(true). Reproduced state headless (menu=build) and verified Royal Keep appears.
 - Owner request: big right "Selected building" panel (#scCityInspection: taxes, First Winter, etc.) no longer opens by itself (CSS display none); "Details" button (bottom right) toggles class sc9931Open. Tax controls live there, so they are one click away.
 - Pick radius for keep: 100. u=null rule removed (r6).
+
+## 0.99.31 r8 — Advisor no longer auto-opens
+- Root cause: sc50 entry `start()` callback after the intro film did `if(advisor)document.getElementById('sc1310AdvisorBtn')?.click()`. Replaced by explicitly hiding the panel. Verified headless (new game, 6/10/16 s: panel hidden; button still opens it).

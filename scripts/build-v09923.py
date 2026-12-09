@@ -221,6 +221,8 @@ rep("if(building.type==='keep'||building.type==='fortress')ui.showKeep();\n   el
 
 rep("</body>",'<style id="sc9931PanelStyle">#scCityInspection{display:none!important}#scCityInspection.sc9931Open{display:block!important}</style><script id="sc9931Panel">(function(){const b=document.createElement("button");b.id="sc9931Details";b.textContent="\\u2139 Details";b.style.cssText="position:fixed;right:14px;bottom:100px;z-index:60;display:none;padding:6px 12px;border-radius:10px;border:1px solid #a07250;background:#1f3b36;color:#f1e6c8;font:600 13px system-ui,sans-serif;cursor:pointer";document.body.appendChild(b);b.onclick=()=>{const p=document.getElementById("scCityInspection");if(p)p.classList.toggle("sc9931Open")};let last=null;setInterval(()=>{try{const ib=window.scRTSInspectedBuilding;const id=ib&&ib.id;if(id!==last){last=id;const p=document.getElementById("scCityInspection");if(p)p.classList.remove("sc9931Open")}b.style.display=ib&&!document.getElementById("sc47Intro")?.offsetParent?"block":"none"}catch(_){}},300)})()</script></body>',1)
 
+rep("frameSettlement();if(advisor)document.getElementById('sc1310AdvisorBtn')?.click()})}finally{busy=false}}","frameSettlement();document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');document.getElementById('sc1310AdvisorBtn')?.setAttribute('aria-expanded','false')})}finally{busy=false}}",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
