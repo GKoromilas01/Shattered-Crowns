@@ -222,3 +222,10 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.33 — opening film 11th shot
 - Owner confirmed raiders.webm (19.75 s) is the missing final intro scene. No original subtitles found anywhere, so new Shakespearean cues written (owner approved writing them): "Sweet peace is but a candle in the gale; / The wolf doth wait beyond the farthest vale." (1.2-9.4 s) and "For danger ever lurketh at the door, / And watchful must we be for evermore." (10.6-18.6 s), title "The Shadow Beyond the Hills". Appended to window.sc50OpeningStory. Intro does not run under webdriver (needs ?intro=1), so only story length 11 + media key verified, not visually.
+
+## 0.99.33 additions (2026-12-09)
+- Aldmark island: added a large sand/grass ellipse (radius 300x180) with 46 cone trees around the castle (in the 3D island group, sc9930 patch). Still surrounded by sea: a real separate continent needs terrain work. Cone trees are basic; improve with proper tree models later.
+- Music: after the opening film's callback `window.scMusic.next()` picks a random track (leo_host anthem only plays during the intro). Verified headless: start -> leo_march; 45 nexts cover 21 distinct tracks.
+- OWNER STYLE RULE (2026-12-09): all new videos, graphics, sounds and character animation must keep the same style/palette as the existing ones. Owner uses Leonardo.ai and Meshy for generation and will make whatever assets Claude asks for; Claude should propose assets (opening film scenes, graphics, sounds, character movements) and list them in this hands-off doc.
+- Armory: owner confirmed soldier/archer are built only at the Armory (done); nothing more for now.
+- NEXT: more kingdoms; Spy (needs rival kingdoms); Academy/generals; real continent terrain; culture castles; ship graphics; proverb cards.

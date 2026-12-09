@@ -245,6 +245,10 @@ rep(r"""Let none who seek our fire be cast away.'}]}
   {start:10.6,end:18.6,text:'For danger ever lurketh at the door,\nAnd watchful must we be for evermore.'}]}
 ];""",1)
 
+rep("base.position.y = WL - 8; isl.add(base);","base.position.y = WL - 8; isl.add(base); { const cs = new Mesh(new THREE.CylinderGeometry(300, 360, 34, 44), sand); cs.scale.z = .6; cs.position.y = WL - 8; isl.add(cs); const ct = new Mesh(new THREE.CylinderGeometry(280, 332, 6, 44), grass); ct.scale.z = .6; ct.position.y = WL + 8.5; isl.add(ct); const pm = new MeshStandardMaterial({ color: 0x2f5a2c, roughness: 1 }), tm = new MeshStandardMaterial({ color: 0x5a3d22 }); let sd = 7; const rn = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }; for (let i = 0; i < 46; i++) { const a = rn() * 6.283, rr = Math.sqrt(rn()); const x = Math.cos(a) * rr * 270, z = Math.sin(a) * rr * 270 * .6; if (Math.hypot(x, z) < 85) continue; const tr = new Mesh(new THREE.ConeGeometry(11 + rn() * 6, 34 + rn() * 18, 8), pm); tr.position.set(x, WL + 28, z); isl.add(tr); const tk = new Mesh(new THREE.CylinderGeometry(2, 2.5, 10, 6), tm); tk.position.set(x, WL + 13, z); isl.add(tk); } }",1)
+
+rep("resumeCity();frameSettlement();document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');","resumeCity();frameSettlement();try{window.scMusic&&window.scMusic.next()}catch(_){}document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
