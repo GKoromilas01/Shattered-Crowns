@@ -229,3 +229,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 - OWNER STYLE RULE (2026-12-09): all new videos, graphics, sounds and character animation must keep the same style/palette as the existing ones. Owner uses Leonardo.ai and Meshy for generation and will make whatever assets Claude asks for; Claude should propose assets (opening film scenes, graphics, sounds, character movements) and list them in this hands-off doc.
 - Armory: owner confirmed soldier/archer are built only at the Armory (done); nothing more for now.
 - NEXT: more kingdoms; Spy (needs rival kingdoms); Academy/generals; real continent terrain; culture castles; ship graphics; proverb cards.
+
+## 0.99.34
+- Aldmark island group hidden (isl.visible=false) until window.__kingSeen (set when scout/ship explores KX,KY or on load if saved). Verified headless. Owner asked: not in the sea at the start; if shown, show on land (open: still an island once visible).
+- NEXT PROPOSAL (owner to agree): second rival kingdom on land + Spy; scout-arrives-at-Aldmark film (owner generates in Leonardo, same style).

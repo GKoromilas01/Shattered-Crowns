@@ -249,6 +249,8 @@ rep("base.position.y = WL - 8; isl.add(base);","base.position.y = WL - 8; isl.ad
 
 rep("resumeCity();frameSettlement();document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');","resumeCity();frameSettlement();try{window.scMusic&&window.scMusic.next()}catch(_){}document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');",1)
 
+rep("isl.position.set(1500, 0, 1180); scene.add(isl);","isl.position.set(1500, 0, 1180); isl.visible = false; window.__isl = isl; setInterval(() => { if (window.__kingSeen && !isl.visible) isl.visible = true; }, 600); scene.add(isl);",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
