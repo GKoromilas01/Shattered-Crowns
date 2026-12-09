@@ -213,6 +213,8 @@ rep("function showBuilding(b){if(menu==='build')return;selected=b;menu='building
 
 rep("const prices={worker:'\U0001FA99 50',soldier:'\U0001FA99 80',archer:'\U0001FA99 100 · \U0001F332 30'};","const prices={worker:'\U0001FA99 50',soldier:'\U0001FA99 80',archer:'\U0001FA99 100 · \U0001F332 30',scout:'\U0001FA99 60'};",1)
 
+rep("</body>",'<script id="sc9931Hide">(function(){const hide=()=>{const c=document.getElementById("sc140Commands");if(!c)return;for(const b of c.querySelectorAll("button")){const t=(b.textContent||"").trim().toLowerCase();if(/^(soldier|archer)\\b/.test(t)&&b.style.display!=="none")b.style.display="none"}};const start=()=>{const c=document.getElementById("sc140Commands");if(!c){setTimeout(start,300);return}new MutationObserver(hide).observe(c,{childList:true,subtree:true,characterData:true});hide()};start()})()</script></body>',1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
