@@ -238,6 +238,13 @@ rep('b.onclick=()=>{const p=document.getElementById("scCityInspection");if(p)p.c
 
 rep("const rich=()=>n('resGold')>=10000&&n('resStone')>=10000&&n('resWood')>=10000;","const rich=()=>{try{const r=window.sc66World.res();const v=typeof r==='function'?r():r;if(v&&v.gold!=null)return v.gold>=10000&&v.stone>=10000&&v.wood>=10000}catch(_){}return n('resGold')>=10000&&n('resStone')>=10000&&n('resWood')>=10000};",1)
 
+rep(r"""Let none who seek our fire be cast away.'}]}
+];""",r"""Let none who seek our fire be cast away.'}]},
+ {video:'raiders',title:'The Shadow Beyond the Hills',lines:[],cues:[
+  {start:1.2,end:9.4,text:'Sweet peace is but a candle in the gale;\nThe wolf doth watch beyond the farthest vale.'},
+  {start:10.6,end:18.6,text:'For danger ever lurketh at the door,\nAnd watchful must we be for evermore.'}]}
+];""",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
