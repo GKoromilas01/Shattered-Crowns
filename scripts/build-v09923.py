@@ -215,6 +215,8 @@ rep("const prices={worker:'\U0001FA99 50',soldier:'\U0001FA99 80',archer:'\U0001
 
 rep("</body>",'<script id="sc9931Hide">(function(){const hide=()=>{const c=document.getElementById("sc140Commands");if(!c)return;for(const b of c.querySelectorAll("button")){const t=(b.textContent||"").trim().toLowerCase();if(/^(soldier|archer)\\b/.test(t)&&b.style.display!=="none")b.style.display="none"}};const start=()=>{const c=document.getElementById("sc140Commands");if(!c){setTimeout(start,300);return}new MutationObserver(hide).observe(c,{childList:true,subtree:true,characterData:true});hide()};start()})()</script></body>',1)
 
+rep("dist(b,p)<Math.max(62,b.radius+28)||(b.type==='farm'","dist(b,p)<((b.type==='keep'||b.type==='fortress')?130:Math.max(62,b.radius+28))||(b.type==='farm'",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 

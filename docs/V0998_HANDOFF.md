@@ -194,3 +194,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.31 r4 — soldier/archer flash
 - Cause (by code reading, flash not reproduced headless): Keep soldier/archer tiles were hidden via CSS on data-sc31, which paint() sets after the panel re-renders, so for a frame they showed. Fix: MutationObserver on #sc140Commands hides tiles whose label starts with Soldier/Archer synchronously (before paint). Verified per-frame log: only Worker, Scout visible after clicking Worker.
+
+## 0.99.31 r5 — keep click area
+- Owner: clicking the keep body failed, clicking the flag worked. Cause (inferred): building pick uses distance on the ground plane (<max(62,radius+28)=66 for keep radius 38) while the castle's upper parts project further. Fix: keep/fortress pick radius 130. Headless clicks at centre/top-tower/left-wall/right-tower all open the keep.
