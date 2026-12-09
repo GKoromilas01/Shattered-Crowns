@@ -210,3 +210,6 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.31 r8 — Advisor no longer auto-opens
 - Root cause: sc50 entry `start()` callback after the intro film did `if(advisor)document.getElementById('sc1310AdvisorBtn')?.click()`. Replaced by explicitly hiding the panel. Verified headless (new game, 6/10/16 s: panel hidden; button still opens it).
+
+## 0.99.31 r9 — Keep Units palette
+- Removed Soldier/Archer/Upgrade from the `keep` array in sc140UnifiedUI (units palette = Worker, Scout). 'Upgrade Keep' (upgradeKeep) appended to `building` (Construction palette). Verified headless: no Soldier/Archer/Upgrade ever visible while toggling Units/Construction 3x.

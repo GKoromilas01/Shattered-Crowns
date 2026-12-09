@@ -223,6 +223,11 @@ rep("</body>",'<style id="sc9931PanelStyle">#scCityInspection{display:none!impor
 
 rep("frameSettlement();if(advisor)document.getElementById('sc1310AdvisorBtn')?.click()})}finally{busy=false}}","frameSettlement();document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');document.getElementById('sc1310AdvisorBtn')?.setAttribute('aria-expanded','false')})}finally{busy=false}}",1)
 
+rep("['🔭','Scout','scout'],['🛡️','Upgrade','upgradeKeep']];","['🔭','Scout','scout']];",1)
+rep("['⚓','Shipyard','shipyard']];","['⚓','Shipyard','shipyard'],['🛡️','Upgrade Keep','upgradeKeep']];",1)
+
+rep("['⚔️','Soldier','soldier'],['🏹','Archer','archer'],['🔭','Scout','scout']];","['🔭','Scout','scout']];",1)
+
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
 
