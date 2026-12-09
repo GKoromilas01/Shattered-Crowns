@@ -290,3 +290,8 @@ Agreed order for building menus: Shipyard (trade ship, galley, frigate) -> Acade
 - Embedded as GLB entries `shipyard` (width 110) and `trade_ship`; `KIT.shipyard` now uses own model (loop `['school','clinic','theater','shipyard']`); `mkVessel` uses `trade_ship` for kind 'trade' (galley fallback).
 - Verified in-engine: shipyard built, 3 ships ordered, new models render. Bow direction assumed same as galley (left in viewer) — not visually confirmed while sailing.
 - Meshy credits left ~2,343. Still no reference art for Academy/spy/general/culture buildings; ask owner/Leonardo before spending.
+
+## 0.99.44 — Build road feedback
+- Root cause of "no message": feedback `<p data-road-feedback>` in `#sc69Road` was hidden by `#scCityInspection:not(.sc9939More) #sc69Road>p` (compact view). Fixed with a higher-specificity CSS override.
+- `scSettlementAccess` gained `stone()`; `sc69` panel `refresh()` disables the road button (greyed) and shows "Not enough stone: the road needs N, you have M." when stone < cost. Applies to every building (single shared panel).
+- Test: shipyard selected with negative stone → button disabled, message visible. Other buildings' own "not enough resources" buttons not audited.
