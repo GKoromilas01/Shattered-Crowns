@@ -187,3 +187,7 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 ## 0.99.31 r2
 - Real root cause of keep click ignored: building-panel code `showBuilding(b){if(menu==='build')return;...}` and `showKeep(force)` skip when Construction menu is active (menu==='build'), which is the state after selecting a worker. Fix: keep/fortress now bypass that guard and call showKeep(true). (Not reproduced headless; verified by code reading + owner symptom: Units tab showed the ruler.)
 - Scout tile now shows price via the sc1362 prices map.
+
+## 0.99.31 r3 — map-edge shadow
+- Owner's long-standing "shadow before the game starts": fog veil only covered the 2450x1600 map; terrain outside stayed bright, giving a hard diagonal edge. Added 4 dark outer planes (opacity .6, renderOrder 998) around the veil. Fog now also ticks every 600ms via the minimap interval (paused start used to leave the keep area dark).
+- Not confirmed: whether this is the same "shadow" the owner sees on the loading screen (dark band at bottom 20% during 'Preparing your settlement'); loading overlay is position:fixed inset:0 and fills the viewport in headless.
