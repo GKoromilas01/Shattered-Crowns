@@ -295,3 +295,8 @@ Agreed order for building menus: Shipyard (trade ship, galley, frigate) -> Acade
 - Root cause of "no message": feedback `<p data-road-feedback>` in `#sc69Road` was hidden by `#scCityInspection:not(.sc9939More) #sc69Road>p` (compact view). Fixed with a higher-specificity CSS override.
 - `scSettlementAccess` gained `stone()`; `sc69` panel `refresh()` disables the road button (greyed) and shows "Not enough stone: the road needs N, you have M." when stone < cost. Applies to every building (single shared panel).
 - Test: shipyard selected with negative stone → button disabled, message visible. Other buildings' own "not enough resources" buttons not audited.
+
+## 0.99.45 — progress bars
+- 3D HUD (sc73Game, site loop in `reg.s`): construction bar enlarged (>=72px, 13px high, border, % inside), no longer faded to .25 when occluded (.6).
+- Shipyard production bar (blue) over `shipyard` buildings from new `scHarbour.orders()` ({yardId,kind,p}); label "<Kind> NN%".
+- Other producers (farms, bakery, etc.) have no production bar; add only if useful.
