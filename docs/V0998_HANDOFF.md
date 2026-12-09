@@ -197,3 +197,8 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.31 r5 — keep click area
 - Owner: clicking the keep body failed, clicking the flag worked. Cause (inferred): building pick uses distance on the ground plane (<max(62,radius+28)=66 for keep radius 38) while the castle's upper parts project further. Fix: keep/fortress pick radius 130. Headless clicks at centre/top-tower/left-wall/right-tower all open the keep.
+
+## 0.99.31 r6 — revert worker-pick regression
+- Owner: workers at the keep door could not be selected (clicking them opened the keep/ruler instead). Cause: my 0.99.31 rule `if(u&&dist(u,p)>22&&building within b.radius)u=null` (wrong hypothesis for the keep-click bug; real cause was the Construction-menu guard fixed in r2). Rule removed. Keep pick radius now 100 (was 130 in r5, 66 originally).
+- Could NOT verify by headless click test (click grid hit nothing because the camera/screen mapping differs); needs owner confirmation.
+- LESSON: don't change unit/building pick logic without a real-click test that selects a worker at the door.
