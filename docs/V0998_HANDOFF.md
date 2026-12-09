@@ -213,3 +213,9 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 0.99.31 r9 — Keep Units palette
 - Removed Soldier/Archer/Upgrade from the `keep` array in sc140UnifiedUI (units palette = Worker, Scout). 'Upgrade Keep' (upgradeKeep) appended to `building` (Construction palette). Verified headless: no Soldier/Archer/Upgrade ever visible while toggling Units/Construction 3x.
+
+## 0.99.32
+- Upgrade Keep ('upgradeKeep', cost 10k wood/gold/stone already in engine) lives only in the keep palette (Worker, Scout, Upgrade Keep); sc9915 upd() now greys+disables it (disabled, grayscale) instead of hiding; MutationObserver on #sc140Commands so no flash. Soldier/Archer removed from keep array (Armory trains them; first 3 free per handoff).
+- Close X on #scCityInspection: CSS now `.sc9931Open:not([hidden])`, click handler removes class + sets hidden. Details button reopens (note: livingCityInspection `dismissed` id means same building stays closed until reselected).
+- sc9931Trade: pending trip stored in localStorage 'sc9931-pending' {until,gain,city}; resumed after reload if same city.
+- OWNER OPEN ITEMS (2026-12-09): (a) opening film: owner says a last scene is missing (warning: "beware, they come, danger is far away") after founding_fire (families sharing by the river). Code has 10 shots ending founding_fire; no 11th step found in git/docs/media. Ask owner for the wording; raiders.webm exists unused in intro. (b) overseas kingdom island appears in the sea; owner wants it on land on another continent across the sea (needs terrain). (c) owner wants more kingdoms. (d) Music: intro keeps leo_host anthem; in-game random start + shuffle all ~21 tracks (already implemented 0.99.2x; owner wants to verify by ear). (e) Owner asked Armory to build all menu items/military units except first 3 soldiers: unclear what 'menu items' means; soldiers/archers already Armory-only.

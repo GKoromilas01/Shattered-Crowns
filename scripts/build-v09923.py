@@ -223,10 +223,20 @@ rep("</body>",'<style id="sc9931PanelStyle">#scCityInspection{display:none!impor
 
 rep("frameSettlement();if(advisor)document.getElementById('sc1310AdvisorBtn')?.click()})}finally{busy=false}}","frameSettlement();document.getElementById('sc1310AdvisorPanel')?.setAttribute('hidden','');document.getElementById('sc1310AdvisorBtn')?.setAttribute('aria-expanded','false')})}finally{busy=false}}",1)
 
-rep("['🔭','Scout','scout'],['🛡️','Upgrade','upgradeKeep']];","['🔭','Scout','scout']];",1)
-rep("['⚓','Shipyard','shipyard']];","['⚓','Shipyard','shipyard'],['🛡️','Upgrade Keep','upgradeKeep']];",1)
 
-rep("['⚔️','Soldier','soldier'],['🏹','Archer','archer'],['🔭','Scout','scout']];","['🔭','Scout','scout']];",1)
+
+rep("['⚔️','Soldier','soldier'],['🏹','Archer','archer'],['🔭','Scout','scout'],['🛡️','Upgrade','upgradeKeep']];","['🔭','Scout','scout'],['🛡️','Upgrade Keep','upgradeKeep']];",1)
+rep("if(isUp)b.style.display=show?'':'none';","if(isUp){b.style.display='';b.disabled=!show;b.style.opacity=show?'':'.45';b.style.filter=show?'':'grayscale(1)';b.title=show?'Reinforce the keep: 10,000 wood, gold and stone':'Needs 10,000 wood, 10,000 gold and 10,000 stone';}",1)
+rep("setInterval(upd,400);upd();window.sc9915Check=upd;","setInterval(upd,400);upd();{const c=document.getElementById('sc140Commands');if(c)new MutationObserver(upd).observe(c,{childList:true});}window.sc9915Check=upd;",1)
+
+rep('busy=Date.now()+15000;render();','busy=Date.now()+15000;try{const cw=window.sc66World;localStorage.setItem("sc9931-pending",JSON.stringify({until:busy,gain:o[2],city:String(typeof cw.cityId==="function"?cw.cityId():cw.cityId)}))}catch(_){}render();',1)
+rep('try{w.gain(o[2]);w.refresh&&w.refresh();','try{w.gain(o[2]);try{localStorage.removeItem("sc9931-pending")}catch(_){}w.refresh&&w.refresh();',1)
+rep('})()</script><script id="sc9931Hide">',';(function r(){try{const raw=localStorage.getItem("sc9931-pending");if(!raw)return;const p=JSON.parse(raw);const w=window.sc66World;if(!window.__kingSeen||!w||!document.getElementById("sc140Commands")){setTimeout(r,1000);return}const cid=String(typeof w.cityId==="function"?w.cityId():w.cityId);localStorage.removeItem("sc9931-pending");if(p.city!==cid)return;busy=p.until;render();setTimeout(()=>{try{w.gain(p.gain);w.refresh&&w.refresh();window.scToast&&window.scToast("Your ship returns from Aldmark with the goods.")}catch(_){}busy=0;render()},Math.max(0,p.until-Date.now()))}catch(_){}})();})()</script><script id="sc9931Hide">',1)
+
+rep("#scCityInspection.sc9931Open{display:block!important}","#scCityInspection.sc9931Open:not([hidden]){display:block!important}",1)
+rep('b.onclick=()=>{const p=document.getElementById("scCityInspection");if(p)p.classList.toggle("sc9931Open")}','b.onclick=()=>{const p=document.getElementById("scCityInspection");if(p){const o=!p.classList.contains("sc9931Open");p.classList.toggle("sc9931Open",o);if(o)p.hidden=false}};document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("#scCityInspection button");if(x&&/close/i.test((x.getAttribute("aria-label")||"")+(x.title||""))){const p=document.getElementById("scCityInspection");if(p){p.classList.remove("sc9931Open");p.hidden=true}}},true)',1)
+
+rep("const rich=()=>n('resGold')>=10000&&n('resStone')>=10000&&n('resWood')>=10000;","const rich=()=>{try{const r=window.sc66World.res();const v=typeof r==='function'?r():r;if(v&&v.gold!=null)return v.gold>=10000&&v.stone>=10000&&v.wood>=10000}catch(_){}return n('resGold')>=10000&&n('resStone')>=10000&&n('resWood')>=10000};",1)
 
 open(sys.argv[2],'w',encoding='utf8').write(s)
 import hashlib;print(hashlib.sha256(s.encode()).hexdigest())
