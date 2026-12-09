@@ -300,3 +300,10 @@ Agreed order for building menus: Shipyard (trade ship, galley, frigate) -> Acade
 - 3D HUD (sc73Game, site loop in `reg.s`): construction bar enlarged (>=72px, 13px high, border, % inside), no longer faded to .25 when occluded (.6).
 - Shipyard production bar (blue) over `shipyard` buildings from new `scHarbour.orders()` ({yardId,kind,p}); label "<Kind> NN%".
 - Other producers (farms, bakery, etc.) have no production bar; add only if useful.
+
+## 0.99.46 — ship selection feedback, land guard, cost toast
+- 3D HUD draws ring + dashed line + destination ring for the ship selected via `scHarbourUI.selected()` (2D selection ellipse was invisible in 3D, so ships felt "randomly" ordered).
+- `sc73.isWater(x,y)` = hAt<WL+.6; used by `scNavalWater` (command validation) and the boat movement tick (stops with message when next step is land).
+- Unaffordable build buttons (class sc1350Unavailable) show a 6 s toast with cost and missing amounts on click.
+- Road button no longer shows "(N blocked spots skipped)".
+- OPEN: owner screenshot 3 ("Aldmark trade" low-poly island view) reportedly shows a ship entering enemy land — could not reproduce on city map (south of y=800 all water on 'home' and 'briar-3'); likely the sea-trade/world view. Need owner to say which screen.
