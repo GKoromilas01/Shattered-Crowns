@@ -236,3 +236,4 @@ scripts/build-v09912.py patches exact 0.99.11 HTML. Pennant on every team-0 hous
 
 ## 2026-12-09 Armory model plan
 - Armory is still a code-built placeholder (BUILD.armory); building/ship GLBs in assets/v073/glb are NOT loaded by the 3D engine (only people GLBs), so a static-GLB loader is needed. Owner generating a neutral Armory concept in Leonardo; culture variants planned in docs/ARMORY_CULTURE_PROMPTS.md (pilot Vikings+Arabs after the neutral one passes). Style rule: keep existing style/palette.
+- 2026-12-09: Armory concept image chosen (see ASSET_INVENTORY). Next step: owner runs Meshy image-to-3D with armory_concept_cleaned_for_meshy.png; then Claude needs a static-GLB loader for buildings (engine loads only people GLBs) and must remove the ground slab from the model.

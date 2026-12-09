@@ -54,3 +54,4 @@ Six received originals and silent runtime derivatives in assets/v099 (realm-dawn
 
 ## Owner Leonardo upload 2026-12-09
 `assets/leonardo-uploads-2026-12-09/blacksmith_concept_from_first_armory_try.jpg`: first Armory attempt (Lucid Origin, 1024x1024). Does not read as an armory (looks like a half-timbered house/blacksmith with anvil, barrels, spear rack) but the style/palette is good. KEEP as the concept for a future BLACKSMITH building. Not integrated.
+`assets/leonardo-uploads-2026-12-09/armory_concept_original.jpg` + `armory_concept_cleaned_for_meshy.png`: second Armory try (second prompt, Lucid Origin 1024x1024). Owner finds it close; Claude agrees (crenellated stone depot, red shields with gold emblem, banners, weapon racks). Cleaned copy has the flying bird and a leaf removed. Known issues: includes a ground slab with grass, front props are cluttered, a parapet wraps around the roof. Next: Meshy image-to-3D. Not integrated.
