@@ -51,3 +51,6 @@ Owner generated realm-dawn.mp4 in Leonardo from the approved village reference: 
 
 ## 0.99 film and wisdom candidate
 Six received originals and silent runtime derivatives in assets/v099 (realm-dawn,empty-throne,founding-fire,first-caravan,monastery-hospitality,school-learning), each owner source about10.125seconds. Two original still busts: Aristotle and Confucius. Sources/receipts in same directory; no new generation by agent. Current integration/verification/publication state: docs/CONTINUATION_V099_FILMS_WISDOM.md. All old films/music retained; monastery movie does not imply new terrain-placement mechanics.
+
+## Owner Leonardo upload 2026-12-09
+`assets/leonardo-uploads-2026-12-09/blacksmith_concept_from_first_armory_try.jpg`: first Armory attempt (Lucid Origin, 1024x1024). Does not read as an armory (looks like a half-timbered house/blacksmith with anvil, barrels, spear rack) but the style/palette is good. KEEP as the concept for a future BLACKSMITH building. Not integrated.
