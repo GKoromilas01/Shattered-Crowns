@@ -278,3 +278,8 @@ Agreed order for building menus: Shipyard (trade ship, galley, frigate) -> Acade
 - Verified headless: 3 build buttons in shipyard panel, frigate + galley built, both accept guard, save export/import round trip keeps both ships and missions, no console errors.
 - Post-processing NOT shipped: three 0.187 EffectComposer/UnrealBloomPass produced an empty canvas in swiftshader (even at strength 0); GTAOPass drew dark streaks on the gold glow sprites. Code present behind ?post=1 (assets in script#sc73Post, sc41Render in sc73Game). Needs testing on the owner's GPU or a different bloom approach before enabling by default.
 - Next agreed order: Academy (advisors, generals, spy, research) then School (3 education levels).
+
+## 0.99.42 — 3D ships
+- Owner found ships were a blurry 2D sprite ~3x the shipyard. Now boats are 3D in sc73Game: mkVessel/updVessel + reg.v, using GLB galley (warship), frigate, fishing_boat; trade uses galley scaled .94 (NO trade-ship model exists). Bow assumed at model -x; heading math atan2(-dy,dx)+PI (not visually verified in motion). 2D sprite skipped when window.sc42Boats3D is true. Lengths: frigate 64, galley 52, trade 48, fishing 32.
+- Shipyard: WIDTH.shipyard 92->130, but GLB `dock` is only a small pier with a tarp (renders like a tent). Real shipyard art exists as Leonardo image assets/v047/originals/shipyard.jpg (slipway with ship in frame). NEEDS Meshy image-to-3D by owner (sandbox cannot reach api.meshy.ai). Replace assets/v073/glb/dock.glb mapping (KIT shipyard:'dock') with new 'shipyard' GLB when supplied.
+- three.js post-processing still hidden behind ?post=1 (bloom blanks canvas in swiftshader, GTAO streaks on glow sprites).
