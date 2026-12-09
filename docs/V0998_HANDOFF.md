@@ -283,3 +283,10 @@ Agreed order for building menus: Shipyard (trade ship, galley, frigate) -> Acade
 - Owner found ships were a blurry 2D sprite ~3x the shipyard. Now boats are 3D in sc73Game: mkVessel/updVessel + reg.v, using GLB galley (warship), frigate, fishing_boat; trade uses galley scaled .94 (NO trade-ship model exists). Bow assumed at model -x; heading math atan2(-dy,dx)+PI (not visually verified in motion). 2D sprite skipped when window.sc42Boats3D is true. Lengths: frigate 64, galley 52, trade 48, fishing 32.
 - Shipyard: WIDTH.shipyard 92->130, but GLB `dock` is only a small pier with a tarp (renders like a tent). Real shipyard art exists as Leonardo image assets/v047/originals/shipyard.jpg (slipway with ship in frame). NEEDS Meshy image-to-3D by owner (sandbox cannot reach api.meshy.ai). Replace assets/v073/glb/dock.glb mapping (KIT shipyard:'dock') with new 'shipyard' GLB when supplied.
 - three.js post-processing still hidden behind ?post=1 (bloom blanks canvas in swiftshader, GTAO streaks on glow sprites).
+
+
+## 0.99.43 — new shipyard + trade ship models (Meshy)
+- Meshy Image-to-3D (Meshy 7, 35 credits each, remeshed free to 10K tris): `assets/v0998/ships/shipyard.glb` (from assets/v047/originals/shipyard.jpg) and `trade_ship.glb` (cropped from assets/v047/originals/ship.jpg). Both optimized (base 1024 JPEG, normal 512 JPEG, metallic 0) ~1 MB each; originals ~15 MB were on owner's PC only.
+- Embedded as GLB entries `shipyard` (width 110) and `trade_ship`; `KIT.shipyard` now uses own model (loop `['school','clinic','theater','shipyard']`); `mkVessel` uses `trade_ship` for kind 'trade' (galley fallback).
+- Verified in-engine: shipyard built, 3 ships ordered, new models render. Bow direction assumed same as galley (left in viewer) — not visually confirmed while sailing.
+- Meshy credits left ~2,343. Still no reference art for Academy/spy/general/culture buildings; ask owner/Leonardo before spending.
