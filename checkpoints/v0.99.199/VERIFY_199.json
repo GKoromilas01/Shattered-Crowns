@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "inline": 250,
+  "unchanged_assets_media_data": 201,
+  "checks": [
+    "calendar arithmetic",
+    "city-only HUD",
+    "proverb detail portrait",
+    "Now Playing route to current-track card",
+    "3D near-target fallback only, direct ray preserved",
+    "audio/media/atlas/recruitment modules unchanged",
+    "3D syntax"
+  ],
+  "limits": "Static and VM tests, no live Chrome GPU or pointer test."
+}
